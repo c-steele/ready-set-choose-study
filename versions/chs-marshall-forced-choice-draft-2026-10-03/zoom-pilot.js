@@ -6,6 +6,7 @@
   const oldStorageKey = 'who-has-to-help-zoom-v3';
   const requestedNumber = params.get('assignment');
   const isRehearsal = params.get('rehearsal') === '1';
+  // Keep the storage key stable across protocol revisions so saved tabs can resume.
   const storageKey = requestedNumber === null ? oldStorageKey :
     'who-has-to-help-zoom-v5-' + (isRehearsal ? 'rehearsal-' : 'collection-') + requestedNumber;
   const presenter = window.ObligationZoomPresenter;
@@ -40,11 +41,17 @@
       const plan = ZoomAssignment.forNumber(run.assignmentNumber);
       const byPairing = new Map(ObligationPairings.pairings.map(pairing => [pairing.id,pairing]));
       const pairings = plan.stories.map(layout => ZoomSlideVisuals.numberedPairing(byPairing.get(layout.pairingId),layout.trialId));
-      const plannedSteps = pairings.flatMap((pairing,index) => ObligationSession.buildZoomStory(pairing,index,plan.care,plan.stories[index]));
+      const plannedSteps = pairings.flatMap((pairing,index) =>
+        ObligationSession.buildZoomStory(pairing,index,plan.care,plan.stories[index],{revisedEvaluations:run.version >= 6}));
       session = {plan, pairings, pairingOrder:plan.pairingOrder, steps:plannedSteps};
+      if (run.version >= 6) {
+        steps = plannedSteps.filter(step => step.localId !== 'predict-compare');
+        return;
+      }
     } else {
       session = ObligationSession.build(run.set, 'has-to-first', null, run.care, run.seed);
     }
+    // Keep slide indices, branches and score labels stable for saved earlier runs.
     steps = session.steps.filter(step =>
       step.pairing && step.storyIndex < run.count &&
       (!step.ratingBranch || (run.version >= 4 && step.ratingBranch === 'mean')) &&
@@ -90,7 +97,7 @@
     const plan = ZoomAssignment.forNumber(number);
     run = {
       id: Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(16).padStart(8,'0')).join(''),
-      version:5, assignmentNumber:plan.number, rehearsal:isRehearsal,
+      version:6, assignmentNumber:plan.number, rehearsal:isRehearsal,
       set:plan.set, care:plan.care, count:6, index:firstSlide, line:0, trail:[], ended:false
     };
     reconstruct();
@@ -284,6 +291,7 @@
     const prompt = run.ended ? byId('finish-title').textContent : page?.title || (step ? displayed(step) : 'Who Has to Help?');
     const cue = run.ended ? '' : page ? [page.text,page.cue].filter(Boolean).join(' ') :
       step?.ratingScale === 'meanness-degree' ? 'Read all three choices aloud.' :
+      step?.ratingScale === 'meanness-four' ? 'Read the choices from left to right: ' + options.join(', ') + '.' :
       step?.optionActors && session.plan ? step.choiceQuestion + '  Record the choice: 1 = left, 2 = right.' :
       step?.choiceQuestion || (!step ? 'Listen to the story, then answer the questions.' : '');
     presenter.update({active:!beforeStart && !run.ended, ended:run.ended, previewing:Boolean(sharedPreview),

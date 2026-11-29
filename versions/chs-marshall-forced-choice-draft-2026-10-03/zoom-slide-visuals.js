@@ -93,7 +93,7 @@
     const rated=helpers.find(h=>h.id===step.ratedActor);
     const highlight=rated?'<span class="rated-helper-cue" style="'+sideStyle(rated)+'" aria-hidden="true"></span>':'';
     const spokenId=step.outcomeCaptions?.[line] && helpers[line]?.id;
-    const cues=step.outcomeVisual?helpers.map(h=>'<span class="outcome-role-cue'+(!spokenId||h.id===spokenId?' narration-actor-current':'')+'" style="'+sideStyle(h)+'" aria-hidden="true"></span>').join(''):'';
+    const cues=step.outcomeVisual||step.witnessVisual?helpers.map(h=>'<span class="outcome-role-cue'+(!spokenId||h.id===spokenId?' narration-actor-current':'')+'" style="'+sideStyle(h)+'" aria-hidden="true"></span>').join(''):'';
     const visuals=window.ObligationStudyVisuals;
     const layout=step.pairing.geometryLayout;
     const physicalId=helper=>helper.side==='left'?'helper1':'helper2';

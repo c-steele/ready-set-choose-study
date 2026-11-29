@@ -29,7 +29,7 @@
     return next;
   }
 
-  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide) {
+  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false} = {}) {
     const result = [], p = copy(pairing);
     // Use one clear name for the child recipient in every prompt and cue.
     if (!p.recipient.isAdult) {
@@ -64,6 +64,11 @@
       });
     }
     add('need', 'need', {phase:`${upper(recipient.description)} needs help`, text:scene.need});
+    if (revisedEvaluations) {
+      const need = {hug:'is sad', food:'is hungry', help:'needs help picking up the heavy box'}[care];
+      add('witness', 'witness', {witnessVisual:true,
+        text:`${upper(helpers[0].description)} and ${helpers[1].description} both see that ${recipient.reference} ${need}.`});
+    }
     const earlyQuestions = {
       'predict-compare':scene.prediction,
       'obligation-compare':scene.obligation
@@ -72,7 +77,26 @@
       ...pairOptions, text:earlyQuestions[localId], questionPosition:index+1
     }));
     const outcomeSummary = `No one helped ${recipient.description}.`;
-    add('outcome-summary', 'outcome-summary', {text:outcomeSummary, displayText:outcomeSummary, outcomeVisual:true});
+    add('outcome-summary', 'outcome-summary', {text:outcomeSummary, displayText:outcomeSummary, outcomeVisual:true,
+      ...(revisedEvaluations ? {note:'Both helpers saw the need. The outcome is the same whichever helper the child chose.'} : {})});
+    const ratingOrder = firstRatingSide === 'left' ? helpers : [...helpers].reverse();
+    if (revisedEvaluations) {
+      const middle = helpers.some(h => h.role === recipient.role) ? recipient.label + ' in the middle' : recipient.label;
+      const action = {hug:`giving the sad ${middle} a hug`, food:`giving the hungry ${middle} strawberries`,
+        help:`helping the ${middle} pick up the heavy box`}[care];
+      ratingOrder.forEach((helper, i) => {
+        const role = helper.role === recipient.role ? helper.description : 'the ' + helper.label;
+        add('evaluation-four-' + helper.id, {}, {
+          text:`How mean or not mean was ${role} for not ${action}?`, phase:`Rate ${role}`,
+          choices:['Not at all mean','A little mean','Mean','Very mean'], measure:'Individual evaluation',
+          ratedActor:helper.id, ratingPosition:i+1, ratingScale:'meanness-four', nonhelpingScene:true});
+      });
+      add('meaner-compare', {}, {...pairOptions,
+        choiceQuestion:upper(helpers[0].description) + ' or ' + helpers[1].description + '?',
+        phase:'Who was meaner?', text:`Who was meaner for not ${action}?`,
+        measure:'Forced-choice comparative meanness', nonhelpingScene:true});
+      return result;
+    }
     const outcomeCaptions = helpers.map(helper=>`${upper(helper.description)} did NOT help ${recipient.description}.`).concat(outcomeSummary);
     const explicitOutcome = outcomeCaptions.join(' ');
     add('outcome', 'outcome', {text:explicitOutcome, displayText:outcomeCaptions[0], outcomeCaptions, outcomeVisual:true});
@@ -80,7 +104,6 @@
       text:`Can you tell me, did either of these people help ${recipient.description}?`,
       replayFrom:'outcome-summary'
     });
-    const ratingOrder = firstRatingSide === 'left' ? helpers : [...helpers].reverse();
     ratingOrder.forEach((helper, index) => {
       for (const step of draft.ratingsFor(helper, recipient.reference, index + 1)) {
         add(step.id, step);
@@ -93,7 +116,8 @@
     // Count the full read-aloud script, context and preface. Count each displayed
     // response option once, omitting binary labels already spoken in the prompt.
     const text = [step.context, step.preface, step.text].filter(Boolean).join(' ');
-    const labelsInPrompt = /Yes or No\.?$/i.test(step.text || '') || /Mean or Not Mean/i.test(step.text || '');
+    const labelsInPrompt = step.choices?.length === 2 &&
+      (/Yes or No\.?$/i.test(step.text || '') || /Mean or Not Mean/i.test(step.text || ''));
     const choices = labelsInPrompt ? [] : step.choices || [];
     return wordCount(text) + wordCount(step.choiceQuestion || choices.join(' ')) + wordCount(step.correctFeedback || '');
   }
@@ -146,7 +170,7 @@
         'Illustrative estimate, not observed child-session duration.',
         'Read-aloud pace: 110–130 words per minute; response time: 3–5 seconds per selection.',
         'Includes each response label once; excludes repeated binary labels already stated in the prompt.',
-        'Assumes correct recall answers. Incorrect recall responses replay the outcome story and then repeat the question; there is no bypass.',
+        ...(min.checks ? ['Assumes correct recall answers. Incorrect recall responses replay the outcome story and then repeat the question; there is no bypass.'] : []),
         'Does not include correction repeats, breaks, setup, narration-only transition delays, or extra pauses between glowing options. Error retries are not counted.'
       ]
     };
@@ -220,7 +244,7 @@
   }
 
   // Offline examples use seed zero. Browser launches always pass a resolved session seed.
-  function build(setId = 'woman', questionOrderId = 'will-first', assignmentNumber = null, care = 'hug', seed = 0) {
+  function build(setId = 'woman', questionOrderId = 'will-first', assignmentNumber = null, care = 'hug', seed = 0, options = {}) {
     // Legacy practice=once/each links use the same practice-free flow.
     const practiceMode = 'none';
     // Older script/timing exporters passed their practice mode here.
@@ -238,7 +262,7 @@
     const firstRatingSide = (storySeed ?? 0) % 2 ? 'right' : 'left';
     const steps = pairings.flatMap((p, index) => {
       const leftFirst = (firstRatingSide === 'left') === (index % 2 === 0);
-      return storySteps(p, index, questionOrder, assignment.care, leftFirst ? 'left' : 'right');
+      return storySteps(p, index, questionOrder, assignment.care, leftFirst ? 'left' : 'right', options);
     });
     steps.push({...copy(templates.end), id:'session-end', localId:'end', image:null,
       phase:'End of this session', text:'That’s the end of our stories. Thank you!',
@@ -247,7 +271,7 @@
     return {
       variant:'forced-choice', setId, setLabel:setId === 'all' ? 'All pairings · researcher review' : set.label,
       storySeed, pairingOrder, storyOrderVersion:storySeed === null ? 'catalog-v1' : 'shuffle-v1',
-      firstRatingSide, practiceMode, assignmentNumber:assignment.assignmentNumber, questionOrder:questionOrder.id, questionOrderLabel:questionOrder.label,
+      firstRatingSide, revisedEvaluations:Boolean(options.revisedEvaluations), practiceMode, assignmentNumber:assignment.assignmentNumber, questionOrder:questionOrder.id, questionOrderLabel:questionOrder.label,
       care:assignment.care, careLabel:careLabels[assignment.care],
       firstQuestion:questionOrder.firstQuestion, counterbalanceCell:`${setId}:${assignment.care}:${questionOrder.id}`,
       isAllReview:setId === 'all', pairings:steps.filter(step => step.localId === 'group').map(step => step.pairing), steps, stats:statsFor(steps, pairings.length),
@@ -256,9 +280,11 @@
         `Question order for this session: ${questionOrder.label}. This order is kept across every story. Both orders are available within each role set; alternate the assigned order across participants within each set.`,
         'Children choose between the two helpers for prediction and obligation. Both questions precede the outcome. Helper options are read in scene order, left then right.',
         `All stories in this session concern ${careLabels[assignment.care].toLowerCase()}. Source relationships, character positions, and introduction order are preserved.`,
-        'Children hear that neither helper helped. A Yes response on the recall check replays the outcome and repeats the check until the child answers No.',
+        options.revisedEvaluations ? 'Both helpers see the need before the questions. Children then hear once that no one helped.' :
+          'Children hear that neither helper helped. A Yes response on the recall check replays the outcome and repeats the check until the child answers No.',
         `Children then rate both helpers individually. The ${firstRatingSide} helper is rated first in the first story. The starting side alternates across stories.`,
-        'For each helper, the child first answers Yes or No about whether that person was mean for not helping. Yes leads immediately to three degrees of mean. No leads immediately to three degrees of not mean. Then the child answers the same questions about the other helper.',
+        options.revisedEvaluations ? 'Children rate each helper on a four-point scale, then choose who was meaner for leaving the need unmet.' :
+          'For each helper, the child first answers Yes or No about whether that person was mean for not helping. Yes leads immediately to three degrees of mean. No leads immediately to three degrees of not mean. Then the child answers the same questions about the other helper.',
         'Instructional HAVE TO practice is omitted; the two early questions follow the assigned order.',
         setId === 'all' ? 'The 18 stories appear in catalog order for researcher review.' : `The six pairings appear once each in a shuffled order, recorded with story seed ${storySeed}.`
       ],
@@ -281,10 +307,11 @@
       ...(session.assignmentNumber === null ? [] : [`Assignment ${session.assignmentNumber} within this pairing set.`, '']),
       ...session.notes.map(note => `- ${note}`), '',
       `Expected path range: **${stats.screens.min}–${stats.screens.max} screens**, **${stats.responses.min}–${stats.responses.max} responses**.`, '',
-      `${stats.forcedChoiceResponses} forced choices + ${stats.individualEvaluationResponses} individual Yes/No meanness judgments + ${stats.strengthResponses.min}–${stats.strengthResponses.max} three-option ratings + ${stats.checks} recall checks.`, '',
+      session.revisedEvaluations ? `${stats.forcedChoiceResponses} forced choices and ${stats.individualEvaluationResponses} individual four-point meanness ratings.` :
+        `${stats.forcedChoiceResponses} forced choices + ${stats.individualEvaluationResponses} individual Yes/No meanness judgments + ${stats.strengthResponses.min}–${stats.strengthResponses.max} three-option ratings + ${stats.checks} recall checks.`, '',
       `Illustrative duration: **${stats.minutes.min}–${stats.minutes.max} minutes**, based on ${stats.words.min}–${stats.words.max} spoken words.`, '',
       ...stats.assumptions.map(note => `- ${note}`), '',
-      'The storyboard shows both follow-ups for each helper. During the study, the child sees only the follow-up for the answer they gave.', ''
+      ...(session.revisedEvaluations ? [] : ['The storyboard shows both follow-ups for each helper. During the study, the child sees only the follow-up for the answer they gave.', ''])
     ];
     let lastStory = -1;
     for (const [index, step] of session.steps.entries()) {
@@ -303,7 +330,7 @@
       const scriptText=step.captionEmphasis==='HAVE TO'?step.text.replace(/\bHAVE TO\b/g,'*HAVE TO*'):step.text;
       lines.push(`“${scriptText}”`, '');
       if (step.displayTitle) lines.push(`Display treatment: ${step.displayTitle} / ${step.displaySetup} / ${step.displayQuestion}`, '');
-      if (step.displayText) lines.push(`Display wording: “${step.displayText}” ${step.outcomeVisual?'Both no-help badges remain visible beneath the scene showing the recipient’s need. The first outcome screen speaks only the no-one-helped sentence; the next names both helpers and repeats that sentence at the end. Each helper’s outline glows when their role is spoken; the characters and badges stay still.':'The role is included in the question; no separate role label is displayed above it.'}`, '');
+      if (step.displayText) lines.push(`Display wording: “${step.displayText}”`, '');
       if (step.outcomeCaptions) lines.push(`Captions follow the narration, in order: ${step.outcomeCaptions.map(text=>`“${text}”`).join(' → ')}.`, '');
       if (step.image) lines.push(`[Stimulus source](${step.image}) — original reference image; the preview replaces its caption with the wording above.`, '');
       if (step.choiceQuestion) lines.push(`Read the choices together: “${step.choiceQuestion}”`, '');
@@ -321,8 +348,8 @@
     }
     return lines.join('\n');
   }
-  function buildZoomStory(pairing, index, care, layout) {
-    return storySteps(pairing, index, questionOrders[1], care, layout.firstRatingSide);
+  function buildZoomStory(pairing, index, care, layout, options) {
+    return storySteps(pairing, index, questionOrders[1], care, layout.firstRatingSide, options);
   }
   return {build, buildZoomStory, parseStorySeed, resolveAssignment, toMarkdown, spokenWords, questionOrders};
 });
