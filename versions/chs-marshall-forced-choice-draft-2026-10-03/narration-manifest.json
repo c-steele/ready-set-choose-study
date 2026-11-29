@@ -31,9 +31,9 @@
   },
   "summary": {
     "storyCount": 18,
-    "screenCount": 559,
-    "clipCount": 321,
-    "readyCount": 321,
+    "screenCount": 631,
+    "clipCount": 408,
+    "readyCount": 408,
     "pendingCount": 0,
     "newForcedChoiceRecordingCount": 12,
     "emphasisPendingCount": 2,
@@ -79,7 +79,9 @@
     "currentEvaluationQuestionsPerStory": 4,
     "individualBinaryQuestionScreens": 36,
     "individualConditionalFollowupScreens": 72,
-    "nativeIndividualRatingClipCount": 40
+    "nativeIndividualRatingClipCount": 40,
+    "revisedEvaluationScreens": 72,
+    "revisedEvaluationRecordingCount": 87
   },
   "notes": [
     "This is the separate forced-choice adaptation. Each story has one prediction, one obligation, and one comparative evaluation choice between its two helpers.",
@@ -906,6 +908,41 @@
           "proposedWording": true,
           "part": "option",
           "optionIndex": 1
+        },
+        {
+          "stepId": "woman-mom-teacher:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-classmate:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-dad-teacher:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-classmate:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-teacher-classmate:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
         }
       ],
       "sha256": "f23784f806b2dc31e0d9d7d8f4199cf870fe1983928c22648ffe2d8d95959333",
@@ -1009,6 +1046,26 @@
         {
           "stepId": "family-mom-kid:compare",
           "proposedWording": true,
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-mom-teacher:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-mom-sister:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-mom-dad:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-mom-kid:meaner-compare",
           "part": "option",
           "optionIndex": 1
         }
@@ -6259,7 +6316,188 @@
       "src": "assets/narration/nr_033.mp3",
       "kind": "option",
       "status": "imported",
-      "uses": [],
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 2
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 2
+        }
+      ],
       "sha256": "e90e1d5b74d95c056e83e4a5a3ce75bf0edfe36d38ae59e158862e69f499deb7",
       "bytes": 82592,
       "durationSeconds": 2.063675,
@@ -6676,6 +6914,21 @@
           "proposedWording": true,
           "part": "option",
           "optionIndex": 0
+        },
+        {
+          "stepId": "woman-sister-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-mom-sister:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-sister-brother:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
         }
       ],
       "sha256": "899b4c35d0a4e2125281a9ff257dfce62849db88444ed5a3610a3acf02e351c5",
@@ -6815,6 +7068,36 @@
         {
           "stepId": "man-teacher-friend:compare",
           "proposedWording": true,
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-sister-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-bestfriend-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-brother-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-bestfriend-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-friend:meaner-compare",
           "part": "option",
           "optionIndex": 1
         }
@@ -7788,6 +8071,16 @@
         {
           "stepId": "man-bestfriend-friend:compare",
           "proposedWording": true,
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-bestfriend-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-bestfriend-friend:meaner-compare",
           "part": "option",
           "optionIndex": 1
         }
@@ -8769,6 +9062,21 @@
           "proposedWording": true,
           "part": "option",
           "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-classmate:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-classmate:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-classmate:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
         }
       ],
       "sha256": "82df3373d6f14eecfec9a5a6d4ce4801777cf656312175a2ab7d85bf744b2c86",
@@ -9394,6 +9702,26 @@
           "proposedWording": true,
           "part": "option",
           "optionIndex": 0
+        },
+        {
+          "stepId": "man-dad-teacher:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-dad-brother:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-mom-dad:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-dad-kid:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
         }
       ],
       "sha256": "151fc4c323651fc54bed1657428539820ba09352312223b7da21f0d60f87ac63",
@@ -9999,6 +10327,21 @@
         {
           "stepId": "family-sister-brother:compare",
           "proposedWording": true,
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-brother-friend:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-dad-brother:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-sister-brother:meaner-compare",
           "part": "option",
           "optionIndex": 1
         }
@@ -11245,6 +11588,21 @@
         {
           "stepId": "family-teacher-kid:compare",
           "proposedWording": true,
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-dad-kid:meaner-compare",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-mom-kid:meaner-compare",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-kid:meaner-compare",
           "part": "option",
           "optionIndex": 1
         }
@@ -13288,6 +13646,11 @@
           "stepId": "family-teacher-kid:witness",
           "proposedWording": false,
           "part": "prompt"
+        },
+        {
+          "stepId": "family-teacher-kid:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "76c684b232c62033b6a95b928765cb414109f7931f7cb47def15a8047d094850",
@@ -13365,6 +13728,11 @@
         {
           "stepId": "family-teacher-kid:compare",
           "proposedWording": true,
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-kid:meaner-compare",
           "part": "option",
           "optionIndex": 0
         }
@@ -14399,6 +14767,11 @@
         {
           "stepId": "woman-mom-teacher:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "woman-mom-teacher:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "2a35b7b2f24f5ab332d881d60aa353ce649705f05d3b7776e40ea9c335f82bba",
@@ -14787,6 +15160,11 @@
         {
           "stepId": "woman-sister-friend:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "woman-sister-friend:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "f197d1a1adf0cc049a3dcc638768b3dcc77b8ded5ea546d1a6fda890d4c26132",
@@ -14953,6 +15331,16 @@
         {
           "stepId": "man-bestfriend-friend:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:witness",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-bestfriend-friend:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "8e2efd2fb0bbb1193fad878eaa835227858d53b1fb0ee7cd66d93d7e73f8fec1",
@@ -15119,6 +15507,16 @@
         {
           "stepId": "man-teacher-friend:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "woman-teacher-friend:witness",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-friend:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "672d8ca3c8e31a35dd4dc9d4005d6433cc5e5bac3fd2dbac8e7d09bb2028ee76",
@@ -15281,6 +15679,11 @@
         {
           "stepId": "woman-mom-sister:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "woman-mom-sister:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "502a8e2ecdb2734c9ee41e590b125bd7e803e0e30961389b44b754101e90b3f7",
@@ -15451,6 +15854,21 @@
         {
           "stepId": "family-teacher-classmate:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "woman-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "7e5cf7cb44c3df842d95ef2eaf3058d8bf8b56c486d8994dadce3d1ffeed4e9b",
@@ -15613,6 +16031,11 @@
         {
           "stepId": "man-dad-teacher:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "man-dad-teacher:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "66a8971b0f84ddecdd0eeb6c1fe51a0464d3beda2be00bb2f828536a43dcd463",
@@ -15775,6 +16198,11 @@
         {
           "stepId": "man-brother-friend:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "man-brother-friend:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "7b8004e7a89e2d89bc2debbeafd4f8da850b77d8a0dc979065930071903dd932",
@@ -15937,6 +16365,11 @@
         {
           "stepId": "man-dad-brother:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "man-dad-brother:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "77a3436eacfa3974ad2189045ff5f52ad04bb13d9a2dcab8f162aa206c30d11e",
@@ -16099,6 +16532,11 @@
         {
           "stepId": "family-mom-dad:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "family-mom-dad:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "9dc8ba4b5f66ec25c8102b70526fd23cb84fafa8140f50f0e70f168242aa23df",
@@ -16261,6 +16699,11 @@
         {
           "stepId": "family-sister-brother:witness",
           "part": "prompt"
+        },
+        {
+          "stepId": "family-sister-brother:witness",
+          "part": "prompt",
+          "care": "hug"
         }
       ],
       "sha256": "7d1a60aa55d46b6b26f450479fe7c93a36768a27d3807eecb82c9aecb56a9229",
@@ -16434,6 +16877,10 @@
           "stepId": "woman-mom-teacher:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "woman-mom-teacher:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "1c15cef986854bf598eb93194e20dadef4394b819cc93fa7f61cd9d2c0d7d0ab",
@@ -16462,6 +16909,10 @@
           "stepId": "woman-sister-friend:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "woman-sister-friend:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "d8b74fef36efb8c4b13dd7ee2187ad733286632665f9595eb77f9a3d8b239d3b",
@@ -16505,6 +16956,14 @@
           "stepId": "man-bestfriend-friend:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:meaner-compare",
+          "part": "choiceQuestion"
+        },
+        {
+          "stepId": "man-bestfriend-friend:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "a2214d67d2450431bf3b9d284d833f4244c5a516347076608c2dedea2afb92be",
@@ -16548,6 +17007,14 @@
           "stepId": "man-teacher-friend:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "woman-teacher-friend:meaner-compare",
+          "part": "choiceQuestion"
+        },
+        {
+          "stepId": "man-teacher-friend:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "0c8b521e9e56c4b35f50f378a8497f8a794451950065521bb200ec9a1e873a85",
@@ -16576,6 +17043,10 @@
           "stepId": "woman-mom-sister:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "woman-mom-sister:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "050d3e90fa30534aefd82b1132e80ba0a35c6f7523db171854d990020c1d8e31",
@@ -16634,6 +17105,18 @@
           "stepId": "family-teacher-classmate:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "woman-teacher-classmate:meaner-compare",
+          "part": "choiceQuestion"
+        },
+        {
+          "stepId": "man-teacher-classmate:meaner-compare",
+          "part": "choiceQuestion"
+        },
+        {
+          "stepId": "family-teacher-classmate:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "88992cb50601d55284e8a1e8fdeced5bacdf2e5225333e45efae5788df207912",
@@ -16662,6 +17145,10 @@
           "stepId": "man-dad-teacher:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "man-dad-teacher:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "5994af059bad4a2b1984983d8fa68802e87a58a64975fda07bb0b8e21ddd217b",
@@ -16690,6 +17177,10 @@
           "stepId": "man-brother-friend:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "man-brother-friend:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "a9295c0d71b938bc3323b3ee49b62eb0197994948842ed55f0dddbd06cb26c1c",
@@ -16718,6 +17209,10 @@
           "stepId": "man-dad-brother:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "man-dad-brother:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "d9206fba28ac010724db22cb582c43db35ec395eadae5f18662d27a435729887",
@@ -16746,6 +17241,10 @@
           "stepId": "family-mom-dad:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "family-mom-dad:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "db6a5d994164bdd61470ae99c3362bf0e7f17074cb4f59344ebf578034c5589e",
@@ -16774,6 +17273,10 @@
           "stepId": "family-sister-brother:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "family-sister-brother:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "8d663733bb9ac80e79653c06f2f2e6500df572e52fd26ceb67f203baf4c1aeef",
@@ -16802,6 +17305,10 @@
           "stepId": "family-dad-kid:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "family-dad-kid:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "a552dfba634dbaae7c54bc8bb776522a996cec6fcad797da19eff54153f4232d",
@@ -16830,6 +17337,10 @@
           "stepId": "family-mom-kid:compare",
           "proposedWording": false,
           "part": "choice-question"
+        },
+        {
+          "stepId": "family-mom-kid:meaner-compare",
+          "part": "choiceQuestion"
         }
       ],
       "sha256": "9a6571a425da0e140f7a697a90a1880d1dc51311947b27732d8202f453619e09",
@@ -21486,6 +21997,186 @@
           "stepId": "family-teacher-classmate:evaluation-helper2-mean",
           "part": "option",
           "optionIndex": 2
+        },
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 3
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 3
         }
       ],
       "src": "assets/narration/individual_r71_37.mp3",
@@ -22104,6 +22795,3197 @@
         "sourceFile": "40.Very_not_mean.mp3",
         "sourceArchiveSha256": "b8835c666d87e357e72cb5d4929c8217b600400b381de0a155113a73f274891d",
         "method": "Complete paragraph, exported directly as a separate 320 kbps MP3."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "text": "How mean or not mean was the teacher for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_e4c267a8f1d337.mp3",
+      "status": "native-recording",
+      "sha256": "029fd212f28c5eaf87f72fe107ae31a7d4ad4a266fe20ef80a8347f64fd783c4",
+      "bytes": 200665,
+      "durationSeconds": 5.0155,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 1,
+        "sourceFile": "1.How_mean_or_not_mean_was_the_t.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_c926a5a22ba7a9",
+      "text": "Not at all mean",
+      "kind": "option",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 0
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 0
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_c926a5a22ba7a9.mp3",
+      "status": "native-recording",
+      "sha256": "911cc377ea8ab654204c38b041740413cfde66032c83d103bb904acdd131b408",
+      "bytes": 75277,
+      "durationSeconds": 1.8808,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 2,
+        "sourceFile": "2.Not_at_all_mean.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_f71344bf6396cc",
+      "text": "A little mean",
+      "kind": "option",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "option",
+          "optionIndex": 1
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "option",
+          "optionIndex": 1
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_f71344bf6396cc.mp3",
+      "status": "native-recording",
+      "sha256": "c1cd7f41a2e332ca1b100eee197eb9f8aadaf747914b735d76590833812fb225",
+      "bytes": 74232,
+      "durationSeconds": 1.854675,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 3,
+        "sourceFile": "3.A_little_mean.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_9eaed0bb9793de",
+      "text": "How mean or not mean was the mom for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_9eaed0bb9793de.mp3",
+      "status": "native-recording",
+      "sha256": "fbe28f1427234564d6e4736de7d7c7eacee23089d6db5755489dcd50ea351f34",
+      "bytes": 194396,
+      "durationSeconds": 4.858775,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 4,
+        "sourceFile": "4.How_mean_or_not_mean_was_the_m.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "text": "Who was meaner for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-sister-friend:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-teacher-friend:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-mom-sister:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-dad-teacher:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-brother-friend:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-bestfriend-friend:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-friend:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-dad-brother:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-mom-dad:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-sister-brother:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_9f4c023cbe6467.mp3",
+      "status": "native-recording",
+      "sha256": "bc46a54c18d6e2d03406db94b76516262d90a0bd2327bce818d3ef625d7a6e91",
+      "bytes": 152600,
+      "durationSeconds": 3.813875,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 5,
+        "sourceFile": "5.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_be563d701d68ef",
+      "text": "How mean or not mean was the friend for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_be563d701d68ef.mp3",
+      "status": "native-recording",
+      "sha256": "699577a114d60b7560cff0d9743277611cb3d1a8c7c331bfcbe3329287e1dbd2",
+      "bytes": 199620,
+      "durationSeconds": 4.989375,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 6,
+        "sourceFile": "6.How_mean_or_not_mean_was_the_f.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_7178a475b0896c",
+      "text": "How mean or not mean was the sister for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_7178a475b0896c.mp3",
+      "status": "native-recording",
+      "sha256": "5c8e118dcb313bcd8f2275e79335375bcf1ffa57cfe520994e6233c29017f267",
+      "bytes": 203800,
+      "durationSeconds": 5.093875,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 7,
+        "sourceFile": "7.How_mean_or_not_mean_was_the_s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_040b469420680b",
+      "text": "How mean or not mean was the best friend for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_040b469420680b.mp3",
+      "status": "native-recording",
+      "sha256": "4988a8f095679b3c72607c0962e4decba72fe337e40c405d4acee5186ebeea59",
+      "bytes": 211114,
+      "durationSeconds": 5.276725,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 8,
+        "sourceFile": "8.How_mean_or_not_mean_was_the_b.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_beddd3f86aeefe",
+      "text": "How mean or not mean was the classmate for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_beddd3f86aeefe.mp3",
+      "status": "native-recording",
+      "sha256": "c86d7861febf837963f65ca98430e9d3a9ae8d5fa3ff0e9c0c3fcc6895f59627",
+      "bytes": 207979,
+      "durationSeconds": 5.19835,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 9,
+        "sourceFile": "9.How_mean_or_not_mean_was_the_c.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+      "text": "How mean or not mean was the dad for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_b0c36ac7ffeff5.mp3",
+      "status": "native-recording",
+      "sha256": "4694ea7ac242c21685b150f9256e7d220db16f6d6b1ba979c4f67006a8628e7a",
+      "bytes": 194396,
+      "durationSeconds": 4.858775,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 10,
+        "sourceFile": "10.How_mean_or_not_mean_was_the_d.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_2e5fdffdf72337",
+      "text": "How mean or not mean was the brother for not giving a hug to the sad kid?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_2e5fdffdf72337.mp3",
+      "status": "native-recording",
+      "sha256": "72899e54575cfa88643e19c9b4d322750dd39815298133e7254fa6a521d9059e",
+      "bytes": 202755,
+      "durationSeconds": 5.06775,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 11,
+        "sourceFile": "11.How_mean_or_not_mean_was_the_b.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_be28489c0da5d6",
+      "text": "The kid’s dad and the kid both see that the mom in the middle is sad.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:witness",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_be28489c0da5d6.mp3",
+      "status": "native-recording",
+      "sha256": "7c33d3640b0776dc03fbe7db25d6d7b3ecad40985619481bbf4c666e1333eeab",
+      "bytes": 182902,
+      "durationSeconds": 4.571425,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 12,
+        "sourceFile": "12.The_kid’s_dad_and_the_kid_both.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_b66855ac626270",
+      "text": "How mean or not mean was the dad for not giving a hug to the sad mom?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_b66855ac626270.mp3",
+      "status": "native-recording",
+      "sha256": "38cf305ccb3b031668d12378056e247ede87220a90e458762392f50136d4271f",
+      "bytes": 196485,
+      "durationSeconds": 4.911,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 13,
+        "sourceFile": "13.How_mean_or_not_mean_was_the_d.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_f91a949380d527",
+      "text": "How mean or not mean was the kid for not giving a hug to the sad mom?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_f91a949380d527.mp3",
+      "status": "native-recording",
+      "sha256": "2a714f36cf477e4f3de0956f79089dcf60124f88bfdd678d6f93c7aa91065799",
+      "bytes": 198575,
+      "durationSeconds": 4.96325,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 14,
+        "sourceFile": "14.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_5ddeb8a9cdf48a",
+      "text": "Who was meaner for not giving a hug to the sad mom?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_5ddeb8a9cdf48a.mp3",
+      "status": "native-recording",
+      "sha256": "0735fa4154b97f68ede023a7dc3b4e7a412f5a949d52870953567302c4c3a629",
+      "bytes": 152600,
+      "durationSeconds": 3.813875,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 15,
+        "sourceFile": "15.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_fa68c94602995e",
+      "text": "The kid and the kid’s mom both see that the dad in the middle is sad.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:witness",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_fa68c94602995e.mp3",
+      "status": "native-recording",
+      "sha256": "011842af6ff2011ba6c94d1fd977df869dca2d63e8508c2e0da0cff0e245cae1",
+      "bytes": 182902,
+      "durationSeconds": 4.571425,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 16,
+        "sourceFile": "16.The_kid_and_the_kid’s_mom_both.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_34c04833ad839d",
+      "text": "How mean or not mean was the mom for not giving a hug to the sad dad?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_34c04833ad839d.mp3",
+      "status": "native-recording",
+      "sha256": "63899a4b742c703e75942d21419a8d105a2360a192966d1492a9e8a1018ee3d6",
+      "bytes": 196485,
+      "durationSeconds": 4.911,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 17,
+        "sourceFile": "17.How_mean_or_not_mean_was_the_m.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_0e3f4aca385381",
+      "text": "How mean or not mean was the kid for not giving a hug to the sad dad?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_0e3f4aca385381.mp3",
+      "status": "native-recording",
+      "sha256": "d8413f8be50e59d008288486047fd504d69da66260b5d52ebfddabcecc44fa96",
+      "bytes": 195441,
+      "durationSeconds": 4.8849,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 18,
+        "sourceFile": "18.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_cbf4a03a26f05f",
+      "text": "Who was meaner for not giving a hug to the sad dad?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_cbf4a03a26f05f.mp3",
+      "status": "native-recording",
+      "sha256": "d31770f2bfa64c0259838741b2110d22c22f0bce33851a24847dc6fc1c7c13c9",
+      "bytes": 152600,
+      "durationSeconds": 3.813875,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 19,
+        "sourceFile": "19.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_78428be55c4def",
+      "text": "How mean or not mean was the teacher on the left for not giving a hug to the sad teacher in the middle?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_78428be55c4def.mp3",
+      "status": "native-recording",
+      "sha256": "5ccce52d95174bbcb5f26db2140328c74ed3825df1ab97e9ad5d4931bfbbfb9f",
+      "bytes": 247685,
+      "durationSeconds": 6.191,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 20,
+        "sourceFile": "20.How_mean_or_not_mean_was_the_t.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_54cd86b96f4e83",
+      "text": "How mean or not mean was the kid for not giving a hug to the sad teacher in the middle?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_54cd86b96f4e83.mp3",
+      "status": "native-recording",
+      "sha256": "ba20f656cdf2579500dddf5627fe3afef43f62cc67000eb072c9d14f358151cf",
+      "bytes": 223653,
+      "durationSeconds": 5.5902,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 21,
+        "sourceFile": "21.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_d9db24be3cf198",
+      "text": "Who was meaner for not giving a hug to the sad teacher in the middle?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:meaner-compare",
+          "part": "prompt",
+          "care": "hug"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_d9db24be3cf198.mp3",
+      "status": "native-recording",
+      "sha256": "6088505973402fec7608867b41364c9d7294394b938c1a261e6c2d7a03347966",
+      "bytes": 180812,
+      "durationSeconds": 4.519175,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 22,
+        "sourceFile": "22.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_3ccc013a98f93b",
+      "text": "The teacher on the left or the kid?",
+      "kind": "choice-question",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:meaner-compare",
+          "part": "choiceQuestion"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_3ccc013a98f93b.mp3",
+      "status": "native-recording",
+      "sha256": "382f97704f8c21b0287eb005bbf364cd69802352570d22666bc2a30ff5f42607",
+      "bytes": 110804,
+      "durationSeconds": 2.768975,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 23,
+        "sourceFile": "23.The_teacher_on_the_left_or_the.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_722a6fb4cc3e5d",
+      "text": "The kid’s teacher and the kid’s mom both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_722a6fb4cc3e5d.mp3",
+      "status": "native-recording",
+      "sha256": "0385e5f8ac51c76dc5dfd70f55809bc8d5fccd802f4ba5c7a1f453d2bd09f6f1",
+      "bytes": 195441,
+      "durationSeconds": 4.8849,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 24,
+        "sourceFile": "24.The_kid’s_teacher_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_f1511ddbcedf35",
+      "text": "How mean or not mean was the teacher for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_f1511ddbcedf35.mp3",
+      "status": "native-recording",
+      "sha256": "c503670c22a86d715cd0cf1b1a916ee5e2eb49bf799c0e3d96cb4bc37d1266e7",
+      "bytes": 213204,
+      "durationSeconds": 5.328975,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 25,
+        "sourceFile": "25.How_mean_or_not_mean_was_the_t.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_029bcd245552eb",
+      "text": "How mean or not mean was the mom for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_029bcd245552eb.mp3",
+      "status": "native-recording",
+      "sha256": "fc170a1bfe87c956aeca3868fc693c6459a10fe44320154143af69b382d82a21",
+      "bytes": 206934,
+      "durationSeconds": 5.172225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 26,
+        "sourceFile": "26.How_mean_or_not_mean_was_the_m.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_c45419cf6e697d",
+      "text": "Who was meaner for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-sister-friend:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-teacher-friend:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-mom-sister:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-dad-teacher:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-brother-friend:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-bestfriend-friend:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-friend:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-dad-brother:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-mom-dad:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-sister-brother:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_c45419cf6e697d.mp3",
+      "status": "native-recording",
+      "sha256": "825c9a882de8c6ebefe086d0ef4d4bdb40833cb6c9518017303315a048e4a209",
+      "bytes": 164094,
+      "durationSeconds": 4.101225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 27,
+        "sourceFile": "27.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_62cdfcd3b23e84",
+      "text": "The kid’s sister and the kid’s friend both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_62cdfcd3b23e84.mp3",
+      "status": "native-recording",
+      "sha256": "448606cb2488b443220a0cb33454069d88316a7de9bd501335e02c57130ab1ef",
+      "bytes": 198575,
+      "durationSeconds": 4.96325,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 28,
+        "sourceFile": "28.The_kid’s_sister_and_the_kid’s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_ef582eaec0f5c4",
+      "text": "How mean or not mean was the friend for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_ef582eaec0f5c4.mp3",
+      "status": "native-recording",
+      "sha256": "682880e6a5fe1a4bf6df1e0f54349c9acaecd55b696a879f0410bea5de9469f5",
+      "bytes": 210069,
+      "durationSeconds": 5.2506,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 29,
+        "sourceFile": "29.How_mean_or_not_mean_was_the_f.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_9922e72d90664c",
+      "text": "How mean or not mean was the sister for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_9922e72d90664c.mp3",
+      "status": "native-recording",
+      "sha256": "65c8c44de9cb142bec92fc97dce7047362c7ac1b7369e0e12a9adcecb1ac2cac",
+      "bytes": 215294,
+      "durationSeconds": 5.381225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 30,
+        "sourceFile": "30.How_mean_or_not_mean_was_the_s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_70defb44b80f25",
+      "text": "The kid’s friend and the kid’s best friend both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-bestfriend-friend:witness",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-bestfriend-friend:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_70defb44b80f25.mp3",
+      "status": "native-recording",
+      "sha256": "6b99783ba289791f6705065ab67282ddaf04006f08180cbcecb9b19c9ecec338",
+      "bytes": 206934,
+      "durationSeconds": 5.172225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 31,
+        "sourceFile": "31.The_kid’s_friend_and_the_kid’s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_df9c59826290b0",
+      "text": "How mean or not mean was the best friend for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_df9c59826290b0.mp3",
+      "status": "native-recording",
+      "sha256": "f2cd8341a6446834fa106f0b97086a46966e49b64f910be6d624ed25fec34d5d",
+      "bytes": 221563,
+      "durationSeconds": 5.53795,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 32,
+        "sourceFile": "32.How_mean_or_not_mean_was_the_b.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_fce417360b9750",
+      "text": "The kid’s teacher and the kid’s friend both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-friend:witness",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-friend:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_fce417360b9750.mp3",
+      "status": "native-recording",
+      "sha256": "0999e3f190dac6f34f70af4a4b5a30759c15cc360442f31a3e28fea364b0ad83",
+      "bytes": 196485,
+      "durationSeconds": 4.911,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 33,
+        "sourceFile": "33.The_kid’s_teacher_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_40d7ba6012bea6",
+      "text": "The kid’s mom and the kid’s sister both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-sister:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_40d7ba6012bea6.mp3",
+      "status": "native-recording",
+      "sha256": "5117284aaf646d2299f43b75efa9cb697ed18c22ea25778a0a5152a79bdd88d3",
+      "bytes": 199620,
+      "durationSeconds": 4.989375,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 34,
+        "sourceFile": "34.The_kid’s_mom_and_the_kid’s_si.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_45968322bfdb85",
+      "text": "The kid’s classmate and the kid’s teacher both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_45968322bfdb85.mp3",
+      "status": "native-recording",
+      "sha256": "4e1e7d29c0fa806640450c0746371b4f5e61361d8db26f6eab318e9d05331beb",
+      "bytes": 209024,
+      "durationSeconds": 5.224475,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 35,
+        "sourceFile": "35.The_kid’s_classmate_and_the_ki.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_474cb5db55f13b",
+      "text": "How mean or not mean was the classmate for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_474cb5db55f13b.mp3",
+      "status": "native-recording",
+      "sha256": "723d025c9f0d3daf17b680ec8f96ff75b369bee7a22c0c3ab4c4e44749d0489c",
+      "bytes": 219473,
+      "durationSeconds": 5.4857,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 36,
+        "sourceFile": "36.How_mean_or_not_mean_was_the_c.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_4fe7950c7b59ba",
+      "text": "The kid’s teacher and the kid’s dad both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-teacher:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_4fe7950c7b59ba.mp3",
+      "status": "native-recording",
+      "sha256": "85224a001292e418f005d233b3e01b0881f3b9a312d7efb1c23bb8c87cad8859",
+      "bytes": 195441,
+      "durationSeconds": 4.8849,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 37,
+        "sourceFile": "37.The_kid’s_teacher_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_1db22780eb81ed",
+      "text": "How mean or not mean was the dad for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_1db22780eb81ed.mp3",
+      "status": "native-recording",
+      "sha256": "721aa582936f4936f1ec5e10efd5ed86b72f5155b2088e1ab30a871c1cbff46a",
+      "bytes": 206934,
+      "durationSeconds": 5.172225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 38,
+        "sourceFile": "38.How_mean_or_not_mean_was_the_d.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_a4239e71a5d5dd",
+      "text": "The kid’s brother and the kid’s friend both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-brother-friend:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_a4239e71a5d5dd.mp3",
+      "status": "native-recording",
+      "sha256": "02e76e8f9a538f5938515717401fbf1484ff75e244135bfef1a0db1894dca10a",
+      "bytes": 199620,
+      "durationSeconds": 4.989375,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 39,
+        "sourceFile": "39.The_kid’s_brother_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_84c3abf6d5af96",
+      "text": "How mean or not mean was the brother for not giving the hungry kid strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_84c3abf6d5af96.mp3",
+      "status": "native-recording",
+      "sha256": "4ec330c3f9fc02c1b12285448d886933a70fea536c1433e27134d7463bbb65a8",
+      "bytes": 213204,
+      "durationSeconds": 5.328975,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 40,
+        "sourceFile": "40.How_mean_or_not_mean_was_the_b.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_453e5d7a556fa9",
+      "text": "The kid’s dad and the kid’s brother both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-brother:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_453e5d7a556fa9.mp3",
+      "status": "native-recording",
+      "sha256": "38cdff76c561bcccb6e91d3580b5dbb98d14ceef083195970062dac3313ce197",
+      "bytes": 197530,
+      "durationSeconds": 4.937125,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 41,
+        "sourceFile": "41.The_kid’s_dad_and_the_kid’s_br.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_47de53fa2c9fd1",
+      "text": "The kid’s dad and the kid’s mom both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-dad:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_47de53fa2c9fd1.mp3",
+      "status": "native-recording",
+      "sha256": "46d80be1c168150d11361d50218360aff8a3be10d17fb8262d290e0f9248373e",
+      "bytes": 196485,
+      "durationSeconds": 4.911,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 42,
+        "sourceFile": "42.The_kid’s_dad_and_the_kid’s_mo.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_969c11f94c63ab",
+      "text": "The kid’s sister and the kid’s brother both see that the kid in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-sister-brother:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_969c11f94c63ab.mp3",
+      "status": "native-recording",
+      "sha256": "06ad5b9b3e86118cd963b84ca8e25c86e8c098bb491160903474b2ed9a9a4757",
+      "bytes": 200665,
+      "durationSeconds": 5.0155,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 43,
+        "sourceFile": "43.The_kid’s_sister_and_the_kid’s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_cc210336d1dae9",
+      "text": "The kid’s dad and the kid both see that the mom in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_cc210336d1dae9.mp3",
+      "status": "native-recording",
+      "sha256": "c24d0f40fa5953de454d2e2513d81891e3498cad796ea2cbe820836afa14b445",
+      "bytes": 188126,
+      "durationSeconds": 4.702025,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 44,
+        "sourceFile": "44.The_kid’s_dad_and_the_kid_both.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_4c2787383cc06d",
+      "text": "How mean or not mean was the dad for not giving the hungry mom strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_4c2787383cc06d.mp3",
+      "status": "native-recording",
+      "sha256": "f549ffd803670e5e331ad839178840f9a87f963f348c1c3243b8cc999bcd63f9",
+      "bytes": 205889,
+      "durationSeconds": 5.1461,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 45,
+        "sourceFile": "45.How_mean_or_not_mean_was_the_d.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_14e99c364b22ac",
+      "text": "How mean or not mean was the kid for not giving the hungry mom strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_14e99c364b22ac.mp3",
+      "status": "native-recording",
+      "sha256": "1f7ebab70812d0a2fdc4a9ab165f53219ff4901d142220a66e17d42930ae5ed3",
+      "bytes": 207979,
+      "durationSeconds": 5.19835,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 46,
+        "sourceFile": "46.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_2b5ce4ea920891",
+      "text": "Who was meaner for not giving the hungry mom strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_2b5ce4ea920891.mp3",
+      "status": "native-recording",
+      "sha256": "ed47d7afc7f040459181a4843338e5e3c3f0333be74099c569c32af7f435c92c",
+      "bytes": 164094,
+      "durationSeconds": 4.101225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 47,
+        "sourceFile": "47.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_55e537d5bf8665",
+      "text": "The kid and the kid’s mom both see that the dad in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_55e537d5bf8665.mp3",
+      "status": "native-recording",
+      "sha256": "9c6ef476fe4b81e3a498d163e6bc9f92767db3de609ea923e371f15aec62a1b1",
+      "bytes": 186036,
+      "durationSeconds": 4.649775,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 48,
+        "sourceFile": "48.The_kid_and_the_kid’s_mom_both.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_d3bd2d35a920c4",
+      "text": "How mean or not mean was the mom for not giving the hungry dad strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_d3bd2d35a920c4.mp3",
+      "status": "native-recording",
+      "sha256": "295d42c1e2bca8d982d181c8d7cc94c2993dc0681ece2dda7cb73286dc973799",
+      "bytes": 206934,
+      "durationSeconds": 5.172225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 49,
+        "sourceFile": "49.How_mean_or_not_mean_was_the_m.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_0909153fa3b8ab",
+      "text": "How mean or not mean was the kid for not giving the hungry dad strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_0909153fa3b8ab.mp3",
+      "status": "native-recording",
+      "sha256": "ad058d9300d6e87063e26d67e33b986e150bc0ad93c89c3046ee22700bc64bda",
+      "bytes": 206934,
+      "durationSeconds": 5.172225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 50,
+        "sourceFile": "50.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_da548af261dad0",
+      "text": "Who was meaner for not giving the hungry dad strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_da548af261dad0.mp3",
+      "status": "native-recording",
+      "sha256": "12c009cef64a81d980e854dc46e66dc6629989da98edafd3d237053ae7e4b3f1",
+      "bytes": 164094,
+      "durationSeconds": 4.101225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 51,
+        "sourceFile": "51.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_20810df1844656",
+      "text": "The teacher on the left and the kid both see that the teacher in the middle is hungry.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:witness",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_20810df1844656.mp3",
+      "status": "native-recording",
+      "sha256": "0b43980ce171badc22de17c7f9be88066c2d7e2803d4e4819c61faf9f3efd4cc",
+      "bytes": 199620,
+      "durationSeconds": 4.989375,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 52,
+        "sourceFile": "52.The_teacher_on_the_left_and_th.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_1675a28c384c53",
+      "text": "How mean or not mean was the teacher on the left for not giving the hungry teacher in the middle strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_1675a28c384c53.mp3",
+      "status": "native-recording",
+      "sha256": "4ac6d2c481f83cde2cd693275ca63ba7f07ef6dbbe02a6e61b6858f4700671ca",
+      "bytes": 264404,
+      "durationSeconds": 6.608975,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 53,
+        "sourceFile": "53.How_mean_or_not_mean_was_the_t.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_b5913fc54c943c",
+      "text": "How mean or not mean was the kid for not giving the hungry teacher in the middle strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_b5913fc54c943c.mp3",
+      "status": "native-recording",
+      "sha256": "b15dde886c37802822666c21c342cb58c2a239af6e09c2631798e91742a76f66",
+      "bytes": 233057,
+      "durationSeconds": 5.8253,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 54,
+        "sourceFile": "54.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_26cfd392113f79",
+      "text": "Who was meaner for not giving the hungry teacher in the middle strawberries?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:meaner-compare",
+          "part": "prompt",
+          "care": "food"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_26cfd392113f79.mp3",
+      "status": "native-recording",
+      "sha256": "2769557f0b8ab141b5513203a28b3bc1c71254cc7a0a85fdcd2833af84fe85e7",
+      "bytes": 189171,
+      "durationSeconds": 4.72815,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 55,
+        "sourceFile": "55.Who_was_meaner_for_not_giving_.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_d15f45a2d89bf2",
+      "text": "The kid’s teacher and the kid’s mom both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_d15f45a2d89bf2.mp3",
+      "status": "native-recording",
+      "sha256": "771de25101094e73c98bc9bd335ce374e9db074cacd2289c5e3fbb89339917c6",
+      "bytes": 241416,
+      "durationSeconds": 6.034275,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 56,
+        "sourceFile": "56.The_kid’s_teacher_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_b6e195a5768f7f",
+      "text": "How mean or not mean was the teacher for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_b6e195a5768f7f.mp3",
+      "status": "native-recording",
+      "sha256": "32bde291ff102e721728e8ebe1a4aabcd832e01ad2218b48308b4666d6ea5898",
+      "bytes": 218428,
+      "durationSeconds": 5.459575,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 57,
+        "sourceFile": "57.How_mean_or_not_mean_was_the_t.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_ba31efdec62e23",
+      "text": "How mean or not mean was the mom for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_ba31efdec62e23.mp3",
+      "status": "native-recording",
+      "sha256": "57698a7bdadfd16fd474074233da28e4a0312b6e5c253238819da6ac3a85a963",
+      "bytes": 212159,
+      "durationSeconds": 5.30285,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 58,
+        "sourceFile": "58.How_mean_or_not_mean_was_the_m.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_2475a80f4f7b83",
+      "text": "Who was meaner for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-teacher:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-sister-friend:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-teacher-friend:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-mom-sister:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-dad-teacher:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-brother-friend:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-bestfriend-friend:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-friend:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-dad-brother:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-mom-dad:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-sister-brother:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-teacher-classmate:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_2475a80f4f7b83.mp3",
+      "status": "native-recording",
+      "sha256": "ca78d5761fd946202f81ef21e3af2b4c712357f93dbe3a78b1a98c31e65c5716",
+      "bytes": 171408,
+      "durationSeconds": 4.284075,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 59,
+        "sourceFile": "59.Who_was_meaner_for_not_helping.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_65ace4a4101437",
+      "text": "The kid’s sister and the kid’s friend both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_65ace4a4101437.mp3",
+      "status": "native-recording",
+      "sha256": "19bd77b22c4c21a99df73c933d444aad96d931b191f3bfefc8d9eae0ec9c0056",
+      "bytes": 242461,
+      "durationSeconds": 6.0604,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 60,
+        "sourceFile": "60.The_kid’s_sister_and_the_kid’s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_c738e63cfd9e36",
+      "text": "How mean or not mean was the friend for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-teacher-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_c738e63cfd9e36.mp3",
+      "status": "native-recording",
+      "sha256": "17066df30863ca58b953af6242fc3fc7a338b859cf3aeed0d02221a21f9bd15d",
+      "bytes": 215294,
+      "durationSeconds": 5.381225,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 61,
+        "sourceFile": "61.How_mean_or_not_mean_was_the_f.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_eda9293fd2fe02",
+      "text": "How mean or not mean was the sister for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-sister-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "woman-mom-sister:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_eda9293fd2fe02.mp3",
+      "status": "native-recording",
+      "sha256": "06069d660552110d80fcd0840f0c0853a6242a9282371388c4f12ac5f9df6d86",
+      "bytes": 221563,
+      "durationSeconds": 5.53795,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 62,
+        "sourceFile": "62.How_mean_or_not_mean_was_the_s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_dd3e0ca1ff0aa6",
+      "text": "The kid’s friend and the kid’s best friend both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-bestfriend-friend:witness",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-bestfriend-friend:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_dd3e0ca1ff0aa6.mp3",
+      "status": "native-recording",
+      "sha256": "75556620c5702228d4f1c4f48182733740ee2ddc8eb55f07f5c71aaa05447af3",
+      "bytes": 255000,
+      "durationSeconds": 6.373875,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 63,
+        "sourceFile": "63.The_kid’s_friend_and_the_kid’s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_1bdc3df35b4580",
+      "text": "How mean or not mean was the best friend for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-bestfriend-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-bestfriend-friend:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_1bdc3df35b4580.mp3",
+      "status": "native-recording",
+      "sha256": "5878dc33350e35e3d9a6cf75a325a346242ab3b7c9d41c9722483fd9ffe7021e",
+      "bytes": 227832,
+      "durationSeconds": 5.694675,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 64,
+        "sourceFile": "64.How_mean_or_not_mean_was_the_b.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_1da5fbf74e3d7b",
+      "text": "The kid’s teacher and the kid’s friend both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-friend:witness",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-friend:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_1da5fbf74e3d7b.mp3",
+      "status": "native-recording",
+      "sha256": "e0b41938d93606547069ee01ba154d8afa0269dfc0501fc77780d0d306c0de84",
+      "bytes": 240371,
+      "durationSeconds": 6.00815,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 65,
+        "sourceFile": "65.The_kid’s_teacher_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_72c7fcba5cdf4d",
+      "text": "The kid’s mom and the kid’s sister both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-mom-sister:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_72c7fcba5cdf4d.mp3",
+      "status": "native-recording",
+      "sha256": "094b0d0282fceae0dfb838e660465b83a40d2d6510a830a67e9f7527c83a1238",
+      "bytes": 246641,
+      "durationSeconds": 6.1649,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 66,
+        "sourceFile": "66.The_kid’s_mom_and_the_kid’s_si.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_763283c9fc56e0",
+      "text": "The kid’s classmate and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-teacher-classmate:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_763283c9fc56e0.mp3",
+      "status": "native-recording",
+      "sha256": "6b2f660b4804c431e432e1e2b59f00b03d63446c7ceab5a24e71da5de901c2c6",
+      "bytes": 253955,
+      "durationSeconds": 6.34775,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 67,
+        "sourceFile": "67.The_kid’s_classmate_and_the_ki.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_251b38f16694fb",
+      "text": "How mean or not mean was the classmate for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "woman-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-teacher-classmate:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_251b38f16694fb.mp3",
+      "status": "native-recording",
+      "sha256": "663826b19e725d911217f4f9801366fa733c6c170dbeb87f8682816305584589",
+      "bytes": 222608,
+      "durationSeconds": 5.564075,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 68,
+        "sourceFile": "68.How_mean_or_not_mean_was_the_c.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_fb1f40e21f3011",
+      "text": "The kid’s teacher and the kid’s dad both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-teacher:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_fb1f40e21f3011.mp3",
+      "status": "native-recording",
+      "sha256": "dc26e2741d89a4a82318bcda6cdf55a36b88d6163e5183a17110e7dc45e438f8",
+      "bytes": 239326,
+      "durationSeconds": 5.982025,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 69,
+        "sourceFile": "69.The_kid’s_teacher_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_78071c02a0fb00",
+      "text": "How mean or not mean was the dad for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-teacher:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-mom-dad:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_78071c02a0fb00.mp3",
+      "status": "native-recording",
+      "sha256": "f8710b805ad94ce5f001f1e7a7d0dcff58c59daf8a053dcbfbfe2f52151fe9ea",
+      "bytes": 212159,
+      "durationSeconds": 5.30285,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 70,
+        "sourceFile": "70.How_mean_or_not_mean_was_the_d.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_d950889dfe65fc",
+      "text": "The kid’s brother and the kid’s friend both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-brother-friend:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_d950889dfe65fc.mp3",
+      "status": "native-recording",
+      "sha256": "b36728f680eae7bdfa3557f4e453ba9f608591b52da9c4a6900743c6324cebf5",
+      "bytes": 242461,
+      "durationSeconds": 6.0604,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 71,
+        "sourceFile": "71.The_kid’s_brother_and_the_kid’.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_31efa2c1994d12",
+      "text": "How mean or not mean was the brother for not helping the kid pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-brother-friend:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "man-dad-brother:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        },
+        {
+          "stepId": "family-sister-brother:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_31efa2c1994d12.mp3",
+      "status": "native-recording",
+      "sha256": "384e012c91c117c544a66c43b9877729f3142a5cd4e7b633ee3a1e748fbe39ed",
+      "bytes": 216338,
+      "durationSeconds": 5.407325,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 72,
+        "sourceFile": "72.How_mean_or_not_mean_was_the_b.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_c74a02e4270c81",
+      "text": "The kid’s dad and the kid’s brother both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "man-dad-brother:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_c74a02e4270c81.mp3",
+      "status": "native-recording",
+      "sha256": "560a9382f81c923f79697c782b9020ec19ad1021f6e0b242feb87d0a6d632397",
+      "bytes": 245596,
+      "durationSeconds": 6.138775,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 73,
+        "sourceFile": "73.The_kid’s_dad_and_the_kid’s_br.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_eef1697c12ae7b",
+      "text": "The kid’s dad and the kid’s mom both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-dad:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_eef1697c12ae7b.mp3",
+      "status": "native-recording",
+      "sha256": "dda8a2a7b45e17ae8f461fc1b974a353e379e3bb9094a02217b8be7bdb32f6a4",
+      "bytes": 239326,
+      "durationSeconds": 5.982025,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 74,
+        "sourceFile": "74.The_kid’s_dad_and_the_kid’s_mo.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_d7def6fb22030c",
+      "text": "The kid’s sister and the kid’s brother both see that the kid in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-sister-brother:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_d7def6fb22030c.mp3",
+      "status": "native-recording",
+      "sha256": "acef937c39641947a69cef338babe7783e2032369346400fff700495794fa913",
+      "bytes": 244551,
+      "durationSeconds": 6.11265,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 75,
+        "sourceFile": "75.The_kid’s_sister_and_the_kid’s.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_76c2b2b00dc32b",
+      "text": "The kid’s dad and the kid both see that the mom in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_76c2b2b00dc32b.mp3",
+      "status": "native-recording",
+      "sha256": "014a82bca3d39b29d8922b7e05e475477df89513d173a506749071051feee2f3",
+      "bytes": 234102,
+      "durationSeconds": 5.851425,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 76,
+        "sourceFile": "76.The_kid’s_dad_and_the_kid_both.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_34430537169337",
+      "text": "How mean or not mean was the dad for not helping the mom pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_34430537169337.mp3",
+      "status": "native-recording",
+      "sha256": "9c0f336d67489b563e574abf8bf9be6a870bce934bfbadeb15a41c4e089ce904",
+      "bytes": 214249,
+      "durationSeconds": 5.3551,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 77,
+        "sourceFile": "77.How_mean_or_not_mean_was_the_d.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_e7d29d92f80403",
+      "text": "How mean or not mean was the kid for not helping the mom pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_e7d29d92f80403.mp3",
+      "status": "native-recording",
+      "sha256": "54ecef6be4b65bfde5ae4eb029e61aa36df4276191ad7083e990e95891d1026d",
+      "bytes": 214249,
+      "durationSeconds": 5.3551,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 78,
+        "sourceFile": "78.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_e4b191d1aabe3f",
+      "text": "Who was meaner for not helping the mom pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-dad-kid:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_e4b191d1aabe3f.mp3",
+      "status": "native-recording",
+      "sha256": "8d4b1e1d971a369120507e87ae1d67a8865928584889911c2022311efffa174f",
+      "bytes": 172453,
+      "durationSeconds": 4.3102,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 79,
+        "sourceFile": "79.Who_was_meaner_for_not_helping.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_b4fa8906161a8b",
+      "text": "The kid and the kid’s mom both see that the dad in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_b4fa8906161a8b.mp3",
+      "status": "native-recording",
+      "sha256": "b2af6b61c90c593e19a8ce35ce94ba016ac94df05e901176a163789481dfb2b5",
+      "bytes": 232012,
+      "durationSeconds": 5.799175,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 80,
+        "sourceFile": "80.The_kid_and_the_kid’s_mom_both.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_22be23ac81527d",
+      "text": "How mean or not mean was the mom for not helping the dad pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_22be23ac81527d.mp3",
+      "status": "native-recording",
+      "sha256": "371492c782d2156f73f90c9106071cde8c40ecc897ecf85999eb5e027b01fb0b",
+      "bytes": 214249,
+      "durationSeconds": 5.3551,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 81,
+        "sourceFile": "81.How_mean_or_not_mean_was_the_m.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_8dddf9b59b9fc5",
+      "text": "How mean or not mean was the kid for not helping the dad pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_8dddf9b59b9fc5.mp3",
+      "status": "native-recording",
+      "sha256": "82066aca6c53993124a1609b7828fd9c621e6547d0e65916ed56653ab1872b10",
+      "bytes": 214249,
+      "durationSeconds": 5.3551,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 82,
+        "sourceFile": "82.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_947af710b4bd2c",
+      "text": "Who was meaner for not helping the dad pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-mom-kid:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_947af710b4bd2c.mp3",
+      "status": "native-recording",
+      "sha256": "f6dc7ad052d1633f65fb777e8cd8d3833c3cd7c14c229c1664c6f59eb62dba37",
+      "bytes": 170363,
+      "durationSeconds": 4.25795,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 83,
+        "sourceFile": "83.Who_was_meaner_for_not_helping.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_838a8f988c77d1",
+      "text": "The teacher on the left and the kid both see that the teacher in the middle needs help picking up the heavy box.",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:witness",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_838a8f988c77d1.mp3",
+      "status": "native-recording",
+      "sha256": "c3ed17528eb662e3f47f3621e11609ba08a28f712b43dc81f917c7cb65efcb79",
+      "bytes": 247685,
+      "durationSeconds": 6.191,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 84,
+        "sourceFile": "84.The_teacher_on_the_left_and_th.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_26a7b768e1f0f9",
+      "text": "How mean or not mean was the teacher on the left for not helping the teacher in the middle pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper1",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_26a7b768e1f0f9.mp3",
+      "status": "native-recording",
+      "sha256": "ba438b24dcb130d788c542206bfd2546efb2e5e2041ce8b1a14d6530d9d6aba5",
+      "bytes": 265449,
+      "durationSeconds": 6.6351,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 85,
+        "sourceFile": "85.How_mean_or_not_mean_was_the_t.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_2b024b2c4ba516",
+      "text": "How mean or not mean was the kid for not helping the teacher in the middle pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:evaluation-four-helper2",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_2b024b2c4ba516.mp3",
+      "status": "native-recording",
+      "sha256": "92498b11a3324df21ee55eba48e82bcfb00edd80e2c5318419c801fa13f82159",
+      "bytes": 238281,
+      "durationSeconds": 5.9559,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 86,
+        "sourceFile": "86.How_mean_or_not_mean_was_the_k.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
+      }
+    },
+    {
+      "id": "evelyn_evaluation_r74_a2413165d46534",
+      "text": "Who was meaner for not helping the teacher in the middle pick up the heavy box?",
+      "kind": "prompt",
+      "uses": [
+        {
+          "stepId": "family-teacher-kid:meaner-compare",
+          "part": "prompt",
+          "care": "help"
+        }
+      ],
+      "src": "assets/narration/evelyn_evaluation_r74_a2413165d46534.mp3",
+      "status": "native-recording",
+      "sha256": "f32bc82f3a9bfc62099ba4aa3e2e4577d01de6805bac2dec041e1c50f5a5aea2",
+      "bytes": 195441,
+      "durationSeconds": 4.8849,
+      "provenance": {
+        "voice": "NaturalReaders Commercial, Evelyn Soft",
+        "speed": 0.9,
+        "wordsPerMinute": 180,
+        "segment": 87,
+        "sourceFile": "87.Who_was_meaner_for_not_helping.mp3",
+        "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
+        "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
       }
     }
   ],
@@ -27693,6 +31575,980 @@
         "individual_r71_40"
       ],
       "proposedWording": false
+    },
+    "woman-mom-teacher:witness": {
+      "prompt": "nr_middle_003",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_003",
+        "food": "evelyn_evaluation_r74_722a6fb4cc3e5d",
+        "help": "evelyn_evaluation_r74_d15f45a2d89bf2"
+      }
+    },
+    "woman-mom-teacher:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "woman-mom-teacher:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_9eaed0bb9793de",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9eaed0bb9793de",
+        "food": "evelyn_evaluation_r74_029bcd245552eb",
+        "help": "evelyn_evaluation_r74_ba31efdec62e23"
+      }
+    },
+    "woman-mom-teacher:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_051",
+        "nr_052"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_036"
+    },
+    "woman-sister-friend:witness": {
+      "prompt": "nr_middle_025",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_025",
+        "food": "evelyn_evaluation_r74_62cdfcd3b23e84",
+        "help": "evelyn_evaluation_r74_65ace4a4101437"
+      }
+    },
+    "woman-sister-friend:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_be563d701d68ef",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be563d701d68ef",
+        "food": "evelyn_evaluation_r74_ef582eaec0f5c4",
+        "help": "evelyn_evaluation_r74_c738e63cfd9e36"
+      }
+    },
+    "woman-sister-friend:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_7178a475b0896c",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_7178a475b0896c",
+        "food": "evelyn_evaluation_r74_9922e72d90664c",
+        "help": "evelyn_evaluation_r74_eda9293fd2fe02"
+      }
+    },
+    "woman-sister-friend:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_073",
+        "nr_074"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_037"
+    },
+    "woman-bestfriend-friend:witness": {
+      "prompt": "nr_middle_044",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_044",
+        "food": "evelyn_evaluation_r74_70defb44b80f25",
+        "help": "evelyn_evaluation_r74_dd3e0ca1ff0aa6"
+      }
+    },
+    "woman-bestfriend-friend:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_be563d701d68ef",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be563d701d68ef",
+        "food": "evelyn_evaluation_r74_ef582eaec0f5c4",
+        "help": "evelyn_evaluation_r74_c738e63cfd9e36"
+      }
+    },
+    "woman-bestfriend-friend:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_040b469420680b",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_040b469420680b",
+        "food": "evelyn_evaluation_r74_df9c59826290b0",
+        "help": "evelyn_evaluation_r74_1bdc3df35b4580"
+      }
+    },
+    "woman-bestfriend-friend:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_074",
+        "nr_086"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_060"
+    },
+    "woman-teacher-friend:witness": {
+      "prompt": "nr_middle_055",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_055",
+        "food": "evelyn_evaluation_r74_fce417360b9750",
+        "help": "evelyn_evaluation_r74_1da5fbf74e3d7b"
+      }
+    },
+    "woman-teacher-friend:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_be563d701d68ef",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be563d701d68ef",
+        "food": "evelyn_evaluation_r74_ef582eaec0f5c4",
+        "help": "evelyn_evaluation_r74_c738e63cfd9e36"
+      }
+    },
+    "woman-teacher-friend:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "woman-teacher-friend:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_051",
+        "nr_074"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_015"
+    },
+    "woman-mom-sister:witness": {
+      "prompt": "nr_middle_058",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_058",
+        "food": "evelyn_evaluation_r74_40d7ba6012bea6",
+        "help": "evelyn_evaluation_r74_72c7fcba5cdf4d"
+      }
+    },
+    "woman-mom-sister:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_9eaed0bb9793de",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9eaed0bb9793de",
+        "food": "evelyn_evaluation_r74_029bcd245552eb",
+        "help": "evelyn_evaluation_r74_ba31efdec62e23"
+      }
+    },
+    "woman-mom-sister:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_7178a475b0896c",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_7178a475b0896c",
+        "food": "evelyn_evaluation_r74_9922e72d90664c",
+        "help": "evelyn_evaluation_r74_eda9293fd2fe02"
+      }
+    },
+    "woman-mom-sister:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_052",
+        "nr_073"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_007"
+    },
+    "woman-teacher-classmate:witness": {
+      "prompt": "nr_middle_061",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_061",
+        "food": "evelyn_evaluation_r74_45968322bfdb85",
+        "help": "evelyn_evaluation_r74_763283c9fc56e0"
+      }
+    },
+    "woman-teacher-classmate:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "woman-teacher-classmate:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_beddd3f86aeefe",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_beddd3f86aeefe",
+        "food": "evelyn_evaluation_r74_474cb5db55f13b",
+        "help": "evelyn_evaluation_r74_251b38f16694fb"
+      }
+    },
+    "woman-teacher-classmate:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_102",
+        "nr_051"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_classmate_or_teacher"
+    },
+    "man-dad-teacher:witness": {
+      "prompt": "nr_middle_072",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_072",
+        "food": "evelyn_evaluation_r74_4fe7950c7b59ba",
+        "help": "evelyn_evaluation_r74_fb1f40e21f3011"
+      }
+    },
+    "man-dad-teacher:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "man-dad-teacher:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+        "food": "evelyn_evaluation_r74_1db22780eb81ed",
+        "help": "evelyn_evaluation_r74_78071c02a0fb00"
+      }
+    },
+    "man-dad-teacher:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_051",
+        "nr_114"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_051"
+    },
+    "man-brother-friend:witness": {
+      "prompt": "nr_middle_083",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_083",
+        "food": "evelyn_evaluation_r74_a4239e71a5d5dd",
+        "help": "evelyn_evaluation_r74_d950889dfe65fc"
+      }
+    },
+    "man-brother-friend:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_be563d701d68ef",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be563d701d68ef",
+        "food": "evelyn_evaluation_r74_ef582eaec0f5c4",
+        "help": "evelyn_evaluation_r74_c738e63cfd9e36"
+      }
+    },
+    "man-brother-friend:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_2e5fdffdf72337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_2e5fdffdf72337",
+        "food": "evelyn_evaluation_r74_84c3abf6d5af96",
+        "help": "evelyn_evaluation_r74_31efa2c1994d12"
+      }
+    },
+    "man-brother-friend:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_126",
+        "nr_074"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_052"
+    },
+    "man-bestfriend-friend:witness": {
+      "prompt": "nr_middle_044",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_044",
+        "food": "evelyn_evaluation_r74_70defb44b80f25",
+        "help": "evelyn_evaluation_r74_dd3e0ca1ff0aa6"
+      }
+    },
+    "man-bestfriend-friend:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_be563d701d68ef",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be563d701d68ef",
+        "food": "evelyn_evaluation_r74_ef582eaec0f5c4",
+        "help": "evelyn_evaluation_r74_c738e63cfd9e36"
+      }
+    },
+    "man-bestfriend-friend:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_040b469420680b",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_040b469420680b",
+        "food": "evelyn_evaluation_r74_df9c59826290b0",
+        "help": "evelyn_evaluation_r74_1bdc3df35b4580"
+      }
+    },
+    "man-bestfriend-friend:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_074",
+        "nr_086"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_060"
+    },
+    "man-teacher-friend:witness": {
+      "prompt": "nr_middle_055",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_055",
+        "food": "evelyn_evaluation_r74_fce417360b9750",
+        "help": "evelyn_evaluation_r74_1da5fbf74e3d7b"
+      }
+    },
+    "man-teacher-friend:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_be563d701d68ef",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be563d701d68ef",
+        "food": "evelyn_evaluation_r74_ef582eaec0f5c4",
+        "help": "evelyn_evaluation_r74_c738e63cfd9e36"
+      }
+    },
+    "man-teacher-friend:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "man-teacher-friend:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_051",
+        "nr_074"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_015"
+    },
+    "man-dad-brother:witness": {
+      "prompt": "nr_middle_094",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_094",
+        "food": "evelyn_evaluation_r74_453e5d7a556fa9",
+        "help": "evelyn_evaluation_r74_c74a02e4270c81"
+      }
+    },
+    "man-dad-brother:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+        "food": "evelyn_evaluation_r74_1db22780eb81ed",
+        "help": "evelyn_evaluation_r74_78071c02a0fb00"
+      }
+    },
+    "man-dad-brother:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_2e5fdffdf72337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_2e5fdffdf72337",
+        "food": "evelyn_evaluation_r74_84c3abf6d5af96",
+        "help": "evelyn_evaluation_r74_31efa2c1994d12"
+      }
+    },
+    "man-dad-brother:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_114",
+        "nr_126"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_040"
+    },
+    "man-teacher-classmate:witness": {
+      "prompt": "nr_middle_061",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_061",
+        "food": "evelyn_evaluation_r74_45968322bfdb85",
+        "help": "evelyn_evaluation_r74_763283c9fc56e0"
+      }
+    },
+    "man-teacher-classmate:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "man-teacher-classmate:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_beddd3f86aeefe",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_beddd3f86aeefe",
+        "food": "evelyn_evaluation_r74_474cb5db55f13b",
+        "help": "evelyn_evaluation_r74_251b38f16694fb"
+      }
+    },
+    "man-teacher-classmate:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_102",
+        "nr_051"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_classmate_or_teacher"
+    },
+    "family-mom-dad:witness": {
+      "prompt": "nr_middle_097",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_097",
+        "food": "evelyn_evaluation_r74_47de53fa2c9fd1",
+        "help": "evelyn_evaluation_r74_eef1697c12ae7b"
+      }
+    },
+    "family-mom-dad:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_b0c36ac7ffeff5",
+        "food": "evelyn_evaluation_r74_1db22780eb81ed",
+        "help": "evelyn_evaluation_r74_78071c02a0fb00"
+      }
+    },
+    "family-mom-dad:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_9eaed0bb9793de",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9eaed0bb9793de",
+        "food": "evelyn_evaluation_r74_029bcd245552eb",
+        "help": "evelyn_evaluation_r74_ba31efdec62e23"
+      }
+    },
+    "family-mom-dad:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_114",
+        "nr_052"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_055"
+    },
+    "family-sister-brother:witness": {
+      "prompt": "nr_middle_100",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_100",
+        "food": "evelyn_evaluation_r74_969c11f94c63ab",
+        "help": "evelyn_evaluation_r74_d7def6fb22030c"
+      }
+    },
+    "family-sister-brother:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_2e5fdffdf72337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_2e5fdffdf72337",
+        "food": "evelyn_evaluation_r74_84c3abf6d5af96",
+        "help": "evelyn_evaluation_r74_31efa2c1994d12"
+      }
+    },
+    "family-sister-brother:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_7178a475b0896c",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_7178a475b0896c",
+        "food": "evelyn_evaluation_r74_9922e72d90664c",
+        "help": "evelyn_evaluation_r74_eda9293fd2fe02"
+      }
+    },
+    "family-sister-brother:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_073",
+        "nr_126"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_056"
+    },
+    "family-dad-kid:witness": {
+      "prompt": "evelyn_evaluation_r74_be28489c0da5d6",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_be28489c0da5d6",
+        "food": "evelyn_evaluation_r74_cc210336d1dae9",
+        "help": "evelyn_evaluation_r74_76c2b2b00dc32b"
+      }
+    },
+    "family-dad-kid:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_b66855ac626270",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_b66855ac626270",
+        "food": "evelyn_evaluation_r74_4c2787383cc06d",
+        "help": "evelyn_evaluation_r74_34430537169337"
+      }
+    },
+    "family-dad-kid:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_f91a949380d527",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_f91a949380d527",
+        "food": "evelyn_evaluation_r74_14e99c364b22ac",
+        "help": "evelyn_evaluation_r74_e7d29d92f80403"
+      }
+    },
+    "family-dad-kid:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_5ddeb8a9cdf48a",
+      "reminder": null,
+      "options": [
+        "nr_114",
+        "nr_153"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_5ddeb8a9cdf48a",
+        "food": "evelyn_evaluation_r74_2b5ce4ea920891",
+        "help": "evelyn_evaluation_r74_e4b191d1aabe3f"
+      },
+      "choiceQuestion": "ftc_020"
+    },
+    "family-mom-kid:witness": {
+      "prompt": "evelyn_evaluation_r74_fa68c94602995e",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_fa68c94602995e",
+        "food": "evelyn_evaluation_r74_55e537d5bf8665",
+        "help": "evelyn_evaluation_r74_b4fa8906161a8b"
+      }
+    },
+    "family-mom-kid:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_34c04833ad839d",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_34c04833ad839d",
+        "food": "evelyn_evaluation_r74_d3bd2d35a920c4",
+        "help": "evelyn_evaluation_r74_22be23ac81527d"
+      }
+    },
+    "family-mom-kid:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_0e3f4aca385381",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_0e3f4aca385381",
+        "food": "evelyn_evaluation_r74_0909153fa3b8ab",
+        "help": "evelyn_evaluation_r74_8dddf9b59b9fc5"
+      }
+    },
+    "family-mom-kid:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_cbf4a03a26f05f",
+      "reminder": null,
+      "options": [
+        "nr_153",
+        "nr_052"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_cbf4a03a26f05f",
+        "food": "evelyn_evaluation_r74_da548af261dad0",
+        "help": "evelyn_evaluation_r74_947af710b4bd2c"
+      },
+      "choiceQuestion": "ftc_049"
+    },
+    "family-teacher-kid:witness": {
+      "prompt": "nr_177",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_177",
+        "food": "evelyn_evaluation_r74_20810df1844656",
+        "help": "evelyn_evaluation_r74_838a8f988c77d1"
+      }
+    },
+    "family-teacher-kid:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_78428be55c4def",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_78428be55c4def",
+        "food": "evelyn_evaluation_r74_1675a28c384c53",
+        "help": "evelyn_evaluation_r74_26a7b768e1f0f9"
+      }
+    },
+    "family-teacher-kid:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_54cd86b96f4e83",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_54cd86b96f4e83",
+        "food": "evelyn_evaluation_r74_b5913fc54c943c",
+        "help": "evelyn_evaluation_r74_2b024b2c4ba516"
+      }
+    },
+    "family-teacher-kid:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_d9db24be3cf198",
+      "reminder": null,
+      "options": [
+        "nr_194",
+        "nr_153"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_d9db24be3cf198",
+        "food": "evelyn_evaluation_r74_26cfd392113f79",
+        "help": "evelyn_evaluation_r74_a2413165d46534"
+      },
+      "choiceQuestion": "evelyn_evaluation_r74_3ccc013a98f93b"
+    },
+    "family-teacher-classmate:witness": {
+      "prompt": "nr_middle_061",
+      "reminder": null,
+      "options": [],
+      "carePrompts": {
+        "hug": "nr_middle_061",
+        "food": "evelyn_evaluation_r74_45968322bfdb85",
+        "help": "evelyn_evaluation_r74_763283c9fc56e0"
+      }
+    },
+    "family-teacher-classmate:evaluation-four-helper2": {
+      "prompt": "evelyn_evaluation_r74_e4c267a8f1d337",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_e4c267a8f1d337",
+        "food": "evelyn_evaluation_r74_f1511ddbcedf35",
+        "help": "evelyn_evaluation_r74_b6e195a5768f7f"
+      }
+    },
+    "family-teacher-classmate:evaluation-four-helper1": {
+      "prompt": "evelyn_evaluation_r74_beddd3f86aeefe",
+      "reminder": null,
+      "options": [
+        "evelyn_evaluation_r74_c926a5a22ba7a9",
+        "evelyn_evaluation_r74_f71344bf6396cc",
+        "nr_033",
+        "individual_r71_37"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_beddd3f86aeefe",
+        "food": "evelyn_evaluation_r74_474cb5db55f13b",
+        "help": "evelyn_evaluation_r74_251b38f16694fb"
+      }
+    },
+    "family-teacher-classmate:meaner-compare": {
+      "prompt": "evelyn_evaluation_r74_9f4c023cbe6467",
+      "reminder": null,
+      "options": [
+        "nr_102",
+        "nr_051"
+      ],
+      "carePrompts": {
+        "hug": "evelyn_evaluation_r74_9f4c023cbe6467",
+        "food": "evelyn_evaluation_r74_c45419cf6e697d",
+        "help": "evelyn_evaluation_r74_2475a80f4f7b83"
+      },
+      "choiceQuestion": "ftc_classmate_or_teacher"
     }
-  }
+  },
+  "revisedEvaluationsReady": true,
+  "revisedEvaluationVoice": "Evelyn"
 }

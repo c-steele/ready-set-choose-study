@@ -82,7 +82,7 @@
     const ratingOrder = firstRatingSide === 'left' ? helpers : [...helpers].reverse();
     if (revisedEvaluations) {
       const middle = helpers.some(h => h.role === recipient.role) ? recipient.label + ' in the middle' : recipient.label;
-      const action = {hug:`giving the sad ${middle} a hug`, food:`giving the hungry ${middle} strawberries`,
+      const action = {hug:`giving a hug to the sad ${middle}`, food:`giving the hungry ${middle} strawberries`,
         help:`helping the ${middle} pick up the heavy box`}[care];
       ratingOrder.forEach((helper, i) => {
         const role = helper.role === recipient.role ? helper.description : 'the ' + helper.label;

@@ -20,7 +20,6 @@ const orderTemplate = document.getElementById('order-template');
 const setFilter = document.getElementById('set-filter');
 const careFilter = document.getElementById('care-filter');
 const orderFilter = document.getElementById('order-filter');
-
 function addHeading(parent, level, text) {
   const heading = document.createElement(level);
   heading.textContent = text;
@@ -52,7 +51,7 @@ for (const [set, setName] of sets) {
       const open = row.querySelector('.review-open');
       open.href = url.href;
       open.setAttribute('aria-label', 'Open narrated preview, ' + context);
-      const jump = row.querySelector('.jump-link');
+      const jump = row.querySelector('.first-choice-link');
       url.searchParams.set('choicePreview', '1');
       jump.href = url.href;
       jump.setAttribute('aria-label', 'Jump to first choice, ' + context);
@@ -61,6 +60,15 @@ for (const [set, setName] of sets) {
       const ratings = row.querySelector('.rating-link');
       ratings.href = url.href;
       ratings.setAttribute('aria-label', 'Jump to helper ratings, ' + context);
+      if (window.revisedNarratedEvaluations) {
+        for (const step of ['witness','meaner']) {
+          const link = row.querySelector('.' + step + '-link');
+          url.searchParams.set('previewStep',step);
+          link.href = url.href;
+          link.hidden = false;
+          link.setAttribute('aria-label',link.textContent + ', ' + context);
+        }
+      }
       card.append(row);
     }
     grid.append(card);

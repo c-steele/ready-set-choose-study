@@ -222,3 +222,23 @@
     animation: none;
   }
 }
+
+.rating-options.rating-options-four {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+.rating-options-four .rating-answer {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+}
+.rating-options-four .rating-answer > span:last-child {
+  display: grid;
+  place-items: center;
+  min-height: 2.2em;
+  line-height: 1.1;
+}
+@media (max-width: 460px) {
+  body.child-view .rating-options.rating-options-four { width: calc(100% - 10px); gap: 4px; }
+  body.child-view .rating-options-four .meanness-face { width: clamp(38px,13vw,60px); height: auto; }
+}
