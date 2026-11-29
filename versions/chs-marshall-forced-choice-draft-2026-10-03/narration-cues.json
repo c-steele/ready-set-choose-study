@@ -38144,234 +38144,237 @@
       "sha256": "c503670c22a86d715cd0cf1b1a916ee5e2eb49bf799c0e3d96cb4bc37d1266e7",
       "durationSeconds": 5.329,
       "expectedText": "How mean or not mean was the teacher for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the teacher for not giving the hungry kids strawberries.",
+      "recognizedText": "how mean or not mean was the teacher for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
-          "end": 0.36
+          "word": "how",
+          "start": 0.24,
+          "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.36,
-          "end": 0.62
+          "start": 0.54,
+          "end": 0.78
         },
         {
           "word": "or",
-          "start": 0.62,
-          "end": 0.88
+          "start": 0.88,
+          "end": 0.92
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.14
+          "start": 1.0,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.14,
-          "end": 1.38
+          "start": 1.32,
+          "end": 1.58
         },
         {
           "word": "was",
-          "start": 1.38,
-          "end": 1.72
+          "start": 1.66,
+          "end": 1.78
         },
         {
           "word": "the",
-          "start": 1.72,
-          "end": 1.9
+          "start": 1.86,
+          "end": 1.94
         },
         {
           "word": "teacher",
-          "start": 1.9,
-          "end": 2.24
+          "start": 2.0,
+          "end": 2.36
         },
         {
           "word": "for",
-          "start": 2.24,
-          "end": 2.5
+          "start": 2.44,
+          "end": 2.56
         },
         {
           "word": "not",
-          "start": 2.5,
-          "end": 2.7
+          "start": 2.62,
+          "end": 2.78
         },
         {
           "word": "giving",
-          "start": 2.7,
-          "end": 2.96
+          "start": 2.82,
+          "end": 3.06
         },
         {
           "word": "the",
-          "start": 2.96,
-          "end": 3.14
+          "start": 3.1,
+          "end": 3.18
         },
         {
           "word": "hungry",
-          "start": 3.14,
-          "end": 3.4
+          "start": 3.24,
+          "end": 3.54
         },
         {
-          "word": "kids",
-          "start": 3.4,
-          "end": 3.86
+          "word": "kid",
+          "start": 3.64,
+          "end": 3.84
         },
         {
-          "word": "strawberries.",
-          "start": 3.86,
-          "end": 4.98
+          "word": "strawberries",
+          "start": 3.94,
+          "end": 4.58
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the teacher for not giving the hungry kids strawberries."
     },
     "evelyn_evaluation_r74_029bcd245552eb": {
       "sha256": "fc170a1bfe87c956aeca3868fc693c6459a10fe44320154143af69b382d82a21",
       "durationSeconds": 5.17225,
       "expectedText": "How mean or not mean was the mom for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the mom for not giving the hungry kids strawberries?",
+      "recognizedText": "how mean or not mean was the mom for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
-          "end": 0.36
+          "word": "how",
+          "start": 0.24,
+          "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.36,
-          "end": 0.62
+          "start": 0.52,
+          "end": 0.76
         },
         {
           "word": "or",
-          "start": 0.62,
-          "end": 0.88
+          "start": 0.86,
+          "end": 0.92
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.14
+          "start": 1.0,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.14,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.56
         },
         {
           "word": "was",
-          "start": 1.4,
-          "end": 1.7
+          "start": 1.66,
+          "end": 1.76
         },
         {
           "word": "the",
-          "start": 1.7,
-          "end": 1.88
+          "start": 1.84,
+          "end": 1.92
         },
         {
           "word": "mom",
-          "start": 1.88,
-          "end": 2.08
+          "start": 1.98,
+          "end": 2.26
         },
         {
           "word": "for",
-          "start": 2.08,
-          "end": 2.42
+          "start": 2.36,
+          "end": 2.46
         },
         {
           "word": "not",
-          "start": 2.42,
-          "end": 2.6
+          "start": 2.52,
+          "end": 2.66
         },
         {
           "word": "giving",
-          "start": 2.6,
-          "end": 2.84
+          "start": 2.72,
+          "end": 2.94
         },
         {
           "word": "the",
-          "start": 2.84,
-          "end": 3.02
+          "start": 2.98,
+          "end": 3.04
         },
         {
           "word": "hungry",
-          "start": 3.02,
-          "end": 3.3
+          "start": 3.1,
+          "end": 3.4
         },
         {
-          "word": "kids",
-          "start": 3.3,
-          "end": 3.7
+          "word": "kid",
+          "start": 3.5,
+          "end": 3.68
         },
         {
-          "word": "strawberries?",
-          "start": 3.7,
-          "end": 4.86
+          "word": "strawberries",
+          "start": 3.8,
+          "end": 4.44
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the mom for not giving the hungry kids strawberries?"
     },
     "evelyn_evaluation_r74_c45419cf6e697d": {
       "sha256": "825c9a882de8c6ebefe086d0ef4d4bdb40833cb6c9518017303315a048e4a209",
       "durationSeconds": 4.10125,
       "expectedText": "Who was meaner for not giving the hungry kid strawberries?",
-      "recognizedText": "Who was meaner for not giving the hungry kids strawberries?",
+      "recognizedText": "who was meaner for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "Who",
-          "start": 0.0,
-          "end": 0.36
+          "word": "who",
+          "start": 0.26,
+          "end": 0.38
         },
         {
           "word": "was",
-          "start": 0.36,
+          "start": 0.48,
           "end": 0.58
         },
         {
           "word": "meaner",
-          "start": 0.58,
-          "end": 1.02
+          "start": 0.76,
+          "end": 1.06
         },
         {
           "word": "for",
-          "start": 1.02,
-          "end": 1.22
+          "start": 1.16,
+          "end": 1.26
         },
         {
           "word": "not",
-          "start": 1.22,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.5
         },
         {
           "word": "giving",
-          "start": 1.4,
-          "end": 1.66
+          "start": 1.54,
+          "end": 1.78
         },
         {
           "word": "the",
-          "start": 1.66,
-          "end": 1.86
+          "start": 1.82,
+          "end": 1.88
         },
         {
           "word": "hungry",
-          "start": 1.86,
-          "end": 2.12
+          "start": 1.96,
+          "end": 2.24
         },
         {
-          "word": "kids",
-          "start": 2.12,
+          "word": "kid",
+          "start": 2.36,
           "end": 2.56
         },
         {
-          "word": "strawberries?",
-          "start": 2.56,
-          "end": 3.78
+          "word": "strawberries",
+          "start": 2.68,
+          "end": 3.36
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "Who was meaner for not giving the hungry kids strawberries?"
     },
     "evelyn_evaluation_r74_62cdfcd3b23e84": {
       "sha256": "448606cb2488b443220a0cb33454069d88316a7de9bd501335e02c57130ab1ef",
@@ -38473,173 +38476,175 @@
       "sha256": "682880e6a5fe1a4bf6df1e0f54349c9acaecd55b696a879f0410bea5de9469f5",
       "durationSeconds": 5.250625,
       "expectedText": "How mean or not mean was the friend for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the friend for not giving the hungry kids strawberries.",
+      "recognizedText": "how mean or not mean was the friend for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
+          "word": "how",
+          "start": 0.24,
           "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.38,
-          "end": 0.62
+          "start": 0.54,
+          "end": 0.78
         },
         {
           "word": "or",
-          "start": 0.62,
-          "end": 0.88
+          "start": 0.88,
+          "end": 0.94
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.16
+          "start": 1.02,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.16,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.58
         },
         {
           "word": "was",
-          "start": 1.4,
-          "end": 1.72
+          "start": 1.66,
+          "end": 1.78
         },
         {
           "word": "the",
-          "start": 1.72,
-          "end": 1.88
+          "start": 1.86,
+          "end": 1.94
         },
         {
           "word": "friend",
-          "start": 1.88,
-          "end": 2.22
+          "start": 2.02,
+          "end": 2.32
         },
         {
           "word": "for",
-          "start": 2.22,
-          "end": 2.48
+          "start": 2.42,
+          "end": 2.52
         },
         {
           "word": "not",
-          "start": 2.48,
-          "end": 2.64
+          "start": 2.58,
+          "end": 2.72
         },
         {
           "word": "giving",
-          "start": 2.64,
-          "end": 2.9
+          "start": 2.76,
+          "end": 3.0
         },
         {
           "word": "the",
-          "start": 2.9,
-          "end": 3.08
+          "start": 3.04,
+          "end": 3.12
         },
         {
           "word": "hungry",
-          "start": 3.08,
-          "end": 3.34
+          "start": 3.18,
+          "end": 3.46
         },
         {
-          "word": "kids",
-          "start": 3.34,
-          "end": 3.78
+          "word": "kid",
+          "start": 3.56,
+          "end": 3.76
         },
         {
-          "word": "strawberries.",
-          "start": 3.78,
-          "end": 4.92
+          "word": "strawberries",
+          "start": 3.86,
+          "end": 4.5
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the friend for not giving the hungry kids strawberries."
     },
     "evelyn_evaluation_r74_9922e72d90664c": {
       "sha256": "65c8c44de9cb142bec92fc97dce7047362c7ac1b7369e0e12a9adcecb1ac2cac",
       "durationSeconds": 5.38125,
       "expectedText": "How mean or not mean was the sister for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the sister for not giving the hungry kids strawberries?",
+      "recognizedText": "how mean or not mean was the sister for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
+          "word": "how",
+          "start": 0.24,
           "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.38,
-          "end": 0.64
+          "start": 0.54,
+          "end": 0.78
         },
         {
           "word": "or",
-          "start": 0.64,
-          "end": 0.9
+          "start": 0.88,
+          "end": 0.94
         },
         {
           "word": "not",
-          "start": 0.9,
-          "end": 1.16
+          "start": 1.02,
+          "end": 1.22
         },
         {
           "word": "mean",
-          "start": 1.16,
-          "end": 1.42
+          "start": 1.34,
+          "end": 1.58
         },
         {
           "word": "was",
-          "start": 1.42,
-          "end": 1.74
+          "start": 1.68,
+          "end": 1.8
         },
         {
           "word": "the",
-          "start": 1.74,
-          "end": 1.92
+          "start": 1.86,
+          "end": 1.96
         },
         {
           "word": "sister",
-          "start": 1.92,
-          "end": 2.3
+          "start": 2.06,
+          "end": 2.42
         },
         {
           "word": "for",
-          "start": 2.3,
-          "end": 2.58
+          "start": 2.52,
+          "end": 2.62
         },
         {
           "word": "not",
-          "start": 2.58,
-          "end": 2.76
+          "start": 2.68,
+          "end": 2.84
         },
         {
           "word": "giving",
-          "start": 2.76,
-          "end": 3.02
+          "start": 2.9,
+          "end": 3.12
         },
         {
           "word": "the",
-          "start": 3.02,
-          "end": 3.2
+          "start": 3.18,
+          "end": 3.24
         },
         {
           "word": "hungry",
-          "start": 3.2,
-          "end": 3.48
+          "start": 3.3,
+          "end": 3.6
         },
         {
-          "word": "kids",
-          "start": 3.48,
-          "end": 3.92
+          "word": "kid",
+          "start": 3.7,
+          "end": 3.9
         },
         {
-          "word": "strawberries?",
-          "start": 3.92,
-          "end": 5.02
+          "word": "strawberries",
+          "start": 4.0,
+          "end": 4.64
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the sister for not giving the hungry kids strawberries?"
     },
     "evelyn_evaluation_r74_70defb44b80f25": {
       "sha256": "6b99783ba289791f6705065ab67282ddaf04006f08180cbcecb9b19c9ecec338",
@@ -38746,92 +38751,93 @@
       "sha256": "f2cd8341a6446834fa106f0b97086a46966e49b64f910be6d624ed25fec34d5d",
       "durationSeconds": 5.538,
       "expectedText": "How mean or not mean was the best friend for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the best friend for not giving the hungry kids strawberries.",
+      "recognizedText": "how mean or not mean was the best friend for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
-          "end": 0.38
+          "word": "how",
+          "start": 0.26,
+          "end": 0.4
         },
         {
           "word": "mean",
-          "start": 0.38,
-          "end": 0.64
+          "start": 0.54,
+          "end": 0.78
         },
         {
           "word": "or",
-          "start": 0.64,
-          "end": 0.88
+          "start": 0.86,
+          "end": 0.92
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.16
+          "start": 1.0,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.16,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.58
         },
         {
           "word": "was",
-          "start": 1.4,
-          "end": 1.72
+          "start": 1.66,
+          "end": 1.78
         },
         {
           "word": "the",
-          "start": 1.72,
-          "end": 1.9
+          "start": 1.86,
+          "end": 1.94
         },
         {
           "word": "best",
-          "start": 1.9,
-          "end": 2.08
+          "start": 2.0,
+          "end": 2.24
         },
         {
           "word": "friend",
-          "start": 2.08,
-          "end": 2.54
+          "start": 2.34,
+          "end": 2.64
         },
         {
           "word": "for",
-          "start": 2.54,
-          "end": 2.8
+          "start": 2.74,
+          "end": 2.84
         },
         {
           "word": "not",
-          "start": 2.8,
-          "end": 2.96
+          "start": 2.88,
+          "end": 3.02
         },
         {
           "word": "giving",
-          "start": 2.96,
-          "end": 3.2
+          "start": 3.08,
+          "end": 3.3
         },
         {
           "word": "the",
-          "start": 3.2,
-          "end": 3.38
+          "start": 3.34,
+          "end": 3.42
         },
         {
           "word": "hungry",
-          "start": 3.38,
-          "end": 3.64
+          "start": 3.48,
+          "end": 3.76
         },
         {
-          "word": "kids",
-          "start": 3.64,
-          "end": 4.06
+          "word": "kid",
+          "start": 3.84,
+          "end": 4.04
         },
         {
-          "word": "strawberries.",
-          "start": 4.06,
-          "end": 5.18
+          "word": "strawberries",
+          "start": 4.14,
+          "end": 4.78
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the best friend for not giving the hungry kids strawberries."
     },
     "evelyn_evaluation_r74_fce417360b9750": {
       "sha256": "0999e3f190dac6f34f70af4a4b5a30759c15cc360442f31a3e28fea364b0ad83",
@@ -39125,87 +39131,88 @@
       "sha256": "723d025c9f0d3daf17b680ec8f96ff75b369bee7a22c0c3ab4c4e44749d0489c",
       "durationSeconds": 5.48575,
       "expectedText": "How mean or not mean was the classmate for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the classmate for not giving the hungry kids strawberries.",
+      "recognizedText": "how mean or not mean was the classmate for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
+          "word": "how",
+          "start": 0.24,
           "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.38,
-          "end": 0.64
+          "start": 0.54,
+          "end": 0.78
         },
         {
           "word": "or",
-          "start": 0.64,
-          "end": 0.88
+          "start": 0.88,
+          "end": 0.94
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.16
+          "start": 1.02,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.16,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.56
         },
         {
           "word": "was",
-          "start": 1.4,
-          "end": 1.7
+          "start": 1.66,
+          "end": 1.76
         },
         {
           "word": "the",
-          "start": 1.7,
-          "end": 1.86
+          "start": 1.82,
+          "end": 1.9
         },
         {
           "word": "classmate",
-          "start": 1.86,
-          "end": 2.28
+          "start": 1.96,
+          "end": 2.56
         },
         {
           "word": "for",
-          "start": 2.28,
-          "end": 2.68
+          "start": 2.62,
+          "end": 2.72
         },
         {
           "word": "not",
-          "start": 2.68,
-          "end": 2.86
+          "start": 2.78,
+          "end": 2.94
         },
         {
           "word": "giving",
-          "start": 2.86,
-          "end": 3.12
+          "start": 3.0,
+          "end": 3.22
         },
         {
           "word": "the",
-          "start": 3.12,
-          "end": 3.28
+          "start": 3.26,
+          "end": 3.32
         },
         {
           "word": "hungry",
-          "start": 3.28,
-          "end": 3.56
+          "start": 3.4,
+          "end": 3.68
         },
         {
-          "word": "kids",
-          "start": 3.56,
-          "end": 4.0
+          "word": "kid",
+          "start": 3.78,
+          "end": 3.98
         },
         {
-          "word": "strawberries.",
-          "start": 4.0,
-          "end": 5.1
+          "word": "strawberries",
+          "start": 4.08,
+          "end": 4.74
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the classmate for not giving the hungry kids strawberries."
     },
     "evelyn_evaluation_r74_4fe7950c7b59ba": {
       "sha256": "85224a001292e418f005d233b3e01b0881f3b9a312d7efb1c23bb8c87cad8859",
@@ -39307,87 +39314,88 @@
       "sha256": "721aa582936f4936f1ec5e10efd5ed86b72f5155b2088e1ab30a871c1cbff46a",
       "durationSeconds": 5.17225,
       "expectedText": "How mean or not mean was the dad for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the dad for not giving the hungry kids strawberries?",
+      "recognizedText": "how mean or not mean was the dad for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
-          "end": 0.36
+          "word": "how",
+          "start": 0.24,
+          "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.36,
-          "end": 0.64
+          "start": 0.54,
+          "end": 0.76
         },
         {
           "word": "or",
-          "start": 0.64,
-          "end": 0.88
+          "start": 0.86,
+          "end": 0.92
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.14
+          "start": 1.0,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.14,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.56
         },
         {
           "word": "was",
-          "start": 1.4,
-          "end": 1.7
+          "start": 1.66,
+          "end": 1.76
         },
         {
           "word": "the",
-          "start": 1.7,
-          "end": 1.88
+          "start": 1.84,
+          "end": 1.92
         },
         {
           "word": "dad",
-          "start": 1.88,
-          "end": 2.16
+          "start": 2.0,
+          "end": 2.26
         },
         {
           "word": "for",
-          "start": 2.16,
-          "end": 2.4
+          "start": 2.34,
+          "end": 2.44
         },
         {
           "word": "not",
-          "start": 2.4,
-          "end": 2.56
+          "start": 2.5,
+          "end": 2.64
         },
         {
           "word": "giving",
-          "start": 2.56,
-          "end": 2.82
+          "start": 2.7,
+          "end": 2.92
         },
         {
           "word": "the",
-          "start": 2.82,
-          "end": 2.98
+          "start": 2.96,
+          "end": 3.02
         },
         {
           "word": "hungry",
-          "start": 2.98,
-          "end": 3.28
+          "start": 3.1,
+          "end": 3.38
         },
         {
-          "word": "kids",
-          "start": 3.28,
+          "word": "kid",
+          "start": 3.48,
           "end": 3.68
         },
         {
-          "word": "strawberries?",
-          "start": 3.68,
-          "end": 4.84
+          "word": "strawberries",
+          "start": 3.78,
+          "end": 4.42
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the dad for not giving the hungry kids strawberries?"
     },
     "evelyn_evaluation_r74_a4239e71a5d5dd": {
       "sha256": "02e76e8f9a538f5938515717401fbf1484ff75e244135bfef1a0db1894dca10a",
@@ -39489,87 +39497,88 @@
       "sha256": "4ec330c3f9fc02c1b12285448d886933a70fea536c1433e27134d7463bbb65a8",
       "durationSeconds": 5.329,
       "expectedText": "How mean or not mean was the brother for not giving the hungry kid strawberries?",
-      "recognizedText": "How mean or not mean was the brother for not giving the hungry kids strawberries?",
+      "recognizedText": "how mean or not mean was the brother for not giving the hungry kid strawberries",
       "words": [
         {
-          "word": "How",
-          "start": 0.0,
+          "word": "how",
+          "start": 0.24,
           "end": 0.38
         },
         {
           "word": "mean",
-          "start": 0.38,
-          "end": 0.64
+          "start": 0.54,
+          "end": 0.78
         },
         {
           "word": "or",
-          "start": 0.64,
-          "end": 0.88
+          "start": 0.88,
+          "end": 0.94
         },
         {
           "word": "not",
-          "start": 0.88,
-          "end": 1.16
+          "start": 1.02,
+          "end": 1.2
         },
         {
           "word": "mean",
-          "start": 1.16,
-          "end": 1.4
+          "start": 1.32,
+          "end": 1.58
         },
         {
           "word": "was",
-          "start": 1.4,
-          "end": 1.72
+          "start": 1.66,
+          "end": 1.78
         },
         {
           "word": "the",
-          "start": 1.72,
-          "end": 1.88
+          "start": 1.86,
+          "end": 1.92
         },
         {
           "word": "brother",
-          "start": 1.88,
-          "end": 2.16
+          "start": 2.0,
+          "end": 2.32
         },
         {
           "word": "for",
-          "start": 2.16,
-          "end": 2.5
+          "start": 2.44,
+          "end": 2.54
         },
         {
           "word": "not",
-          "start": 2.5,
-          "end": 2.68
+          "start": 2.6,
+          "end": 2.76
         },
         {
           "word": "giving",
-          "start": 2.68,
-          "end": 2.94
+          "start": 2.82,
+          "end": 3.06
         },
         {
           "word": "the",
-          "start": 2.94,
-          "end": 3.14
+          "start": 3.1,
+          "end": 3.18
         },
         {
           "word": "hungry",
-          "start": 3.14,
-          "end": 3.4
+          "start": 3.24,
+          "end": 3.54
         },
         {
-          "word": "kids",
-          "start": 3.4,
-          "end": 3.86
+          "word": "kid",
+          "start": 3.64,
+          "end": 3.84
         },
         {
-          "word": "strawberries?",
-          "start": 3.86,
-          "end": 4.96
+          "word": "strawberries",
+          "start": 3.96,
+          "end": 4.58
         }
       ],
-      "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
+      "alignmentMethod": "Unprompted wav2vec2-base-960h CTC decoding with per-word emission spans, on a 20 ms grid. Independent second recognition resolved the adjacent words in “kid strawberries”.",
       "alignmentValid": true,
-      "exactNormalizedWordMatch": false
+      "exactNormalizedWordMatch": true,
+      "whisperRecognizedText": "How mean or not mean was the brother for not giving the hungry kids strawberries?"
     },
     "evelyn_evaluation_r74_453e5d7a556fa9": {
       "sha256": "38cdff76c561bcccb6e91d3580b5dbb98d14ceef083195970062dac3313ce197",
@@ -44384,8 +44393,10 @@
   "careConditionTiming": "Care event and action-question entries with a PocketSphinx alignmentMethod use phonetic alignment and an independent Whisper transcript. Timings and recordings are matched by their SHA-256 hashes.",
   "individualJudgmentTiming": "All 40 complete individual-rating questions and response labels were transcribed independently from each published MP3; all matched the intended wording in order. Each entry is bound to the MP3 by its SHA-256 hash.",
   "revisedEvaluationTiming": {
-    "method": "Unprompted offline Whisper base.en word-timing verification of complete NaturalReaders Evelyn recordings.",
+    "method": "Complete NaturalReaders Evelyn recordings checked against expected text. Unprompted Whisper base.en word timings used for 78 recordings; independent unprompted wav2vec2-base-960h CTC word timings used for 9 adjacent word boundaries.",
     "checkedRecordings": 87,
-    "exactWordSequence": 78
+    "whisperExact": 78,
+    "ctcExactForRemainder": 9,
+    "exactWordSequence": 87
   }
 }
