@@ -31,15 +31,13 @@ for (let block = 0; block < 24; block++) {
       assert.equal(left.side,'left');
       assert.equal(right.side,'right');
       assert.deepEqual(Array.from(question.optionActors),[left.id,right.id]);
-      const names = layout.firstMentionSide === 'left' ? [left,right] : [right,left];
-      assert.equal(question.choiceQuestion.toLowerCase(),names.map(h=>h.description).join(' or ')+'?');
+      assert.equal(layout.firstMentionSide,'left');
+      assert.equal(question.choiceQuestion.toLowerCase(),[left,right].map(h=>h.description.replaceAll("'",'’')).join(' or ')+'?');
       const firstRating = story.find(s => s.ratedActor);
       assert.equal(firstRating.ratedActor,(layout.firstRatingSide === 'left' ? left : right).id);
     }
     assert.equal(colors.size,6);
-    for (const key of ['firstRatingSide','firstMentionSide']) {
-      assert.equal(plan.stories.filter(s => s[key] === 'left').length,3);
-    }
+    assert.equal(plan.stories.filter(s => s.firstRatingSide === 'left').length,3);
   }
   assert.equal(inBlock.size,9);
 }
@@ -56,8 +54,8 @@ for (const plans of cells.values()) {
   const positions = counts((p,i,s)=>[p.visualPlan,i,s.pairingId].join('/'));
   assert.equal(positions.length,4*6*6);
   assert(positions.every(n=>n===1));
-  const orders = counts((p,i,s)=>[s.pairingId,s.mirrored,s.firstMentionSide,s.firstRatingSide].join('/'));
-  assert.equal(orders.length,6*8);
-  assert(orders.every(n=>n===3));
+  const orders = counts((p,i,s)=>[s.pairingId,s.mirrored,s.firstRatingSide].join('/'));
+  assert.equal(orders.length,6*4);
+  assert(orders.every(n=>n===6));
 }
 console.log('Verified all nine cells, native colors, story positions, choices and helper orders across 216 Zoom assignments.');

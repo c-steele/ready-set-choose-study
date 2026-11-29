@@ -7,7 +7,7 @@
   root.ZoomAssignment = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (catalog) {
   'use strict';
-  const version = 'zoom-numbered-v1';
+  const version = 'zoom-numbered-v2';
   const sets = ['woman', 'man', 'family'];
   const cares = ['hug', 'food', 'help'];
   const roleSets = new Map(catalog.roleSets.map(set => [set.id,set]));
@@ -67,16 +67,10 @@
       const nativeLeft = letter => letter === 'a' || letter === 'b';
       const mirrored = nativeLeft(variant) !== nativeLeft(pair.variant);
 
-      // Within each original plan these masks select three of six stories.
-      // For a fixed story and side, its two native variants name opposite
-      // actors first. Reversing the mask with the row crosses mention order
-      // with the side rated first, including for Teacher–Classmate.
-      const rightMentionMask = pair.condition === 'TEACHER-CLASSMATE' ? 'bc' : 'bd';
-      const mentionRight = rightFirst ^ (orderRow >= 3) ^ rightMentionMask.includes(variant) ^ (cycle >> 1);
       return {
         pairingId, variant, trialId:pair.trialId.replace(/[a-d]$/,variant), mirrored,
         firstRatingSide:side(rightFirst ^ (index % 2)),
-        firstMentionSide:side(mentionRight)
+        firstMentionSide:'left'
       };
     });
     return {

@@ -153,6 +153,11 @@
     const helpers = step.pairing.helpers;
     const helper = helpers.find(h => h.id === (step.ratedActor || step.optionActors?.[picked]));
     const layout = session.plan?.stories[step.storyIndex];
+    // When resuming after a release, keep the caption order the child saw
+    // on this story's choice slide with its subsequent rating responses.
+    const priorChoice = layout && run.trail.find(visit =>
+      visit.record?.step_id === step.pairing.id + ':obligation-compare')?.record;
+    const firstMentionSide = priorChoice?.first_mentioned_side || layout?.firstMentionSide;
     let score = '';
     if (step.ratingScale === 'meanness-four') score = picked;
     if (step.ratingScale === 'meanness-degree') score = picked + 1;
@@ -161,7 +166,8 @@
       story:step.storyIndex+1, pairing_id:step.pairing.id, recipient:step.pairing.recipient.reference,
       ...(layout && {
         source_trial:layout.trialId, visual_variant:layout.variant, stimulus_color:step.pairing.visualHex,
-        first_mentioned_side:layout.firstMentionSide, first_mentioned_helper:helpers.find(h=>h.side===layout.firstMentionSide).description,
+        assignment_schedule:priorChoice ? (priorChoice.assignment_schedule || 'zoom-numbered-v1') : session.plan.version,
+        first_mentioned_side:firstMentionSide, first_mentioned_helper:helpers.find(h=>h.side===firstMentionSide).description,
         first_rated_side:layout.firstRatingSide, first_rated_helper:helpers.find(h=>h.side===layout.firstRatingSide).description
       }),
       left:step.pairing.helpers[0].description, right:step.pairing.helpers[1].description,
@@ -294,7 +300,8 @@
       verbal_permission_confirmed_at:run.trail.find(v=>v.index===-2)?.confirmedAt || '',
       ...(session.plan && {
         session_type:run.rehearsal ? 'rehearsal' : 'participant',
-        assignment_number:session.plan.number, assignment_schedule:session.plan.version,
+        // Earlier saved response rows predate per-response schedule tracking.
+        assignment_number:session.plan.number, assignment_schedule:'zoom-numbered-v1',
         cell_visit:session.plan.cellVisit, visual_plan:session.plan.visualPlan, story_order_row:session.plan.orderRow
       }),
       story_seed:run.seed ?? '', pairing_order:session.pairingOrder.slice(0,run.count).join(' | ')
