@@ -56,7 +56,7 @@
           </div>
           <div class="ksize-parent-flow-note">
             <strong>How the game moves</strong>
-            <span>Tap Continue after each story page. On a choice page, tap the picture your child picks.</span>
+            <span>Story pages move on after the sound finishes. On a choice page, tap the picture your child picks.</span>
           </div>
           <button class="ksize-parent-listen ksize-parent-welcome-audio" type="button"><span aria-hidden="true">▶</span><span>Listen</span></button>
           <footer class="ksize-setup-footer">
@@ -82,7 +82,7 @@
             <span>You and your child may stop at any time</span>
             <span>There are no right or wrong answers in this game</span>
             <span>The pages are read aloud, so your child does not need to read</span>
-            <span>Tap Continue after each story page. On a choice page, tap the picture your child picks.</span>
+            <span>Story pages move on after the sound finishes. On a choice page, tap the picture your child picks.</span>
           </div>
           <h2 class="ksize-quick-checks-heading">Three quick checks</h2>
           <div class="ksize-setup-list">
@@ -274,11 +274,11 @@
     `
   ];
 
-  function mount(host, onStart, onDecline) {
+  function mount(host, onStart, onDecline, {initialPage = 0, onPage} = {}) {
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'intro/intro.css?v=evelyn-intro-1';
+    stylesheet.href = 'intro/intro.css?v=review-cues-2';
     const screen = document.createElement('div');
     root.replaceChildren(stylesheet, screen);
 
@@ -300,6 +300,7 @@
       stopNarration();
       page = index;
       screen.innerHTML = pages[index];
+      if (onPage) onPage(index);
       const childPage = index === pages.length - 1;
       const text = narration[index];
       const listen = screen.querySelector('.ksize-parent-listen, .ksize-start-audio');
@@ -321,7 +322,10 @@
           return;
         }
         audio.play(text).then(played => {
-          if (!played && request === playRequest && page === index) {
+          if (request !== playRequest || page !== index || host.hidden) return;
+          if (played && parentAudio && index < 2 && !screen.querySelector('details[open]')) {
+            showPage(index + 1);
+          } else if (!played) {
             status.textContent = childPage ? 'Tap Replay to hear the instructions.' : 'Tap Listen to hear the instructions.';
           }
         });
@@ -357,7 +361,8 @@
       if (childPage || parentAudio) play();
     }
     host.hidden = false;
-    showPage(0);
+    showPage(initialPage);
+    return {show: showPage, stop: stopNarration};
   }
 
   window.KShareIntro = { mount };

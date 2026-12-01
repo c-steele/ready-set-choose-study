@@ -406,19 +406,19 @@
 }
 
 .ksize-eye-left {
-  left: 17px;
+  left: 22%;
 }
 
 .ksize-eye-right {
-  right: 17px;
+  right: 22%;
 }
 
 .ksize-welcome-screen .ksize-eye-left {
-  left: 27px;
+  left: 21%;
 }
 
 .ksize-welcome-screen .ksize-eye-right {
-  right: 27px;
+  right: 21%;
 }
 
 .ksize-mouth {
@@ -432,7 +432,8 @@
 }
 
 .ksize-welcome-screen .ksize-mouth {
-  left: 27px;
+  left: 50%;
+  transform: translateX(-50%);
   top: 50px;
   width: 28px;
   height: 15px;
