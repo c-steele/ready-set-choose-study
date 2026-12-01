@@ -249,9 +249,11 @@
           <div class="ksize-child-turn-badge">Child’s turn</div>
           <div class="ksize-helper ksize-helper-start" aria-hidden="true">
             <div class="ksize-helper-face">
-              <span class="ksize-eye ksize-eye-left"></span>
-              <span class="ksize-eye ksize-eye-right"></span>
-              <span class="ksize-mouth"></span>
+              <svg class="ksize-smile" viewBox="0 0 72 72" width="100%" height="100%" fill="#203040" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="29" r="4"/>
+                <circle cx="48" cy="29" r="4"/>
+                <path d="M22 45h28a14 13 0 0 1-28 0z"/>
+              </svg>
             </div>
             <div class="ksize-helper-bubble">Ready?</div>
         </div>
@@ -278,7 +280,7 @@
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'intro/intro.css?v=review-cues-2';
+    stylesheet.href = 'intro/intro.css?v=nav-helper-4';
     const screen = document.createElement('div');
     root.replaceChildren(stylesheet, screen);
 

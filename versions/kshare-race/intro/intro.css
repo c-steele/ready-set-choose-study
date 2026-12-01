@@ -390,55 +390,8 @@
   bottom: -10px;
 }
 
-.ksize-eye {
-  position: absolute;
-  top: 18px;
-  width: 7px;
-  height: 10px;
-  border-radius: 50%;
-  background: #203040;
-}
-
-.ksize-welcome-screen .ksize-eye {
-  top: 28px;
-  width: 10px;
-  height: 13px;
-}
-
-.ksize-eye-left {
-  left: 22%;
-}
-
-.ksize-eye-right {
-  right: 22%;
-}
-
-.ksize-welcome-screen .ksize-eye-left {
-  left: 21%;
-}
-
-.ksize-welcome-screen .ksize-eye-right {
-  right: 21%;
-}
-
-.ksize-mouth {
-  position: absolute;
-  left: 19px;
-  top: 35px;
-  width: 16px;
-  height: 4px;
-  border-radius: 4px;
-  background: #203040;
-}
-
-.ksize-welcome-screen .ksize-mouth {
-  left: 50%;
-  transform: translateX(-50%);
-  top: 50px;
-  width: 28px;
-  height: 15px;
-  background: #203040;
-  border-radius: 0 0 999px 999px;
+.ksize-smile {
+  display: block;
 }
 
 .ksize-helper-bubble {

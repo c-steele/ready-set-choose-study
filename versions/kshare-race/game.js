@@ -10,8 +10,13 @@
   const researcher = !embedded || search.get('staffReview') === '1';
   const introTitles = ['Grown-up welcome', 'Quick checks', 'Camera setup', 'Grown-up handoff', 'Child welcome'];
   const nav = document.getElementById('research-nav');
-  const navTools = document.getElementById('nav-tools');
-  const destination = document.getElementById('nav-destination');
+  const firstButton = document.getElementById('nav-start');
+  const backButton = document.getElementById('nav-back');
+  const skipButton = document.getElementById('nav-skip');
+  const endButton = document.getElementById('nav-end');
+  const compactToolbar = search.get('researcherToolbar') === 'back-skip';
+  firstButton.hidden = compactToolbar;
+  endButton.hidden = compactToolbar;
   const intro = document.getElementById('intro');
   const parentOrigin = options.get('parentOrigin');
   const response = options.get('response');
@@ -20,9 +25,8 @@
   let form = embedded ? options.get('form') : search.get('form') || options.get('form');
   let authenticated = false;
   let inspection = false;
-  let choosingDestination = false;
   let runSequence = 0;
-  let introControl, frameIndex = [], cursor = 0;
+  let introControl, lastScreen, cursor = 0;
   const firstStory = introTitles.length;
   let readyTimer, resendTimer, engine, terminal, stopping = false;
   function panelText(title, text) {
@@ -72,32 +76,15 @@
     cursor = index;
     if (!researcher) return;
     nav.hidden = false;
-    document.getElementById('nav-back').disabled = index === 0;
-    document.getElementById('nav-skip').disabled = index >= firstStory + frameIndex.length - 1;
-    const frame = frameIndex[index - firstStory];
-    document.getElementById('nav-position').textContent = form + ' · ' + (frame
-      ? frame.title + ' · Slide ' + frame.slide
-      : introTitles[index]);
-    if (!choosingDestination) destination.value = String(frame ? firstStory + frame.start : index);
+    firstButton.disabled = index === 0;
+    backButton.disabled = index === 0;
+    endButton.disabled = index === lastScreen;
   }
 
   function prepareForm(selected) {
     form = selected;
-    frameIndex = [];
-    destination.replaceChildren();
-    function addOption(value, title) {
-      const option = document.createElement('option');
-      option.value = String(value);
-      option.textContent = title;
-      destination.append(option);
-    }
-    introTitles.forEach((title, index) => addOption(index, title));
-    for (const item of KSHARE_RACE_CONTENT[form]) {
-      const start = frameIndex.length;
-      const title = item.number + '. ' + item.item;
-      addOption(firstStory + start, title);
-      for (const frame of item.frames) frameIndex.push({title, start, slide:frame.slide});
-    }
+    const storyScreens = KSHARE_RACE_CONTENT[form].reduce((count, item) => count + item.frames.length, 0);
+    lastScreen = firstStory + storyScreens;
     panel.hidden = true;
     window.scrollTo(0, 0);
     beginIntro(0);
@@ -141,20 +128,29 @@
     }
   }
 
+  function enterInspection() {
+    if (inspection) return;
+    inspection = true;
+    document.getElementById('nav-status').textContent = 'Researcher review only. Further choices are not recorded.';
+    if (embedded) send('KSHARE_INSPECTION');
+  }
+
+  function showReviewEnd() {
+    panelText('Thank you for playing!', 'You have reached the end of the picture game.');
+    action('Finish preview', stopRun, true);
+    updatePosition(lastScreen);
+  }
+
   function jump(index) {
-    choosingDestination = false;
-    if (!researcher || terminal || index === cursor || index < 0 || index >= firstStory + frameIndex.length) return;
-    if (!inspection) {
-      inspection = true;
-      document.getElementById('nav-inspection').textContent = 'Review only · Choices are no longer recorded.';
-      if (embedded) send('KSHARE_INSPECTION');
-    }
+    if (!researcher || terminal || index === cursor || index < 0 || index > lastScreen) return;
+    enterInspection();
     if (index < firstStory && introControl) {
       introControl.show(index);
       return;
     }
     disposeRun();
-    if (index < firstStory) beginIntro(index);
+    if (index === lastScreen) showReviewEnd();
+    else if (index < firstStory) beginIntro(index);
     else start(index - firstStory, true);
   }
 
@@ -165,28 +161,17 @@
     conclude();
   }
 
-  const toggle = document.getElementById('nav-toggle');
-  toggle.onclick = () => {
-    choosingDestination = false;
-    updatePosition(cursor);
-    navTools.hidden = !navTools.hidden;
-    toggle.setAttribute('aria-expanded', String(!navTools.hidden));
-  };
-  document.getElementById('nav-back').onclick = () => jump(cursor - 1);
-  document.getElementById('nav-skip').onclick = () => jump(cursor + 1);
-  destination.onchange = () => { choosingDestination = true; };
-  document.getElementById('nav-go').onclick = () => {
-    const target = Number(destination.value);
-    navTools.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    jump(target);
-  };
-  nav.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !navTools.hidden) {
-      toggle.click();
-      toggle.focus();
+  firstButton.onclick = () => jump(0);
+  backButton.onclick = () => jump(cursor - 1);
+  endButton.onclick = () => jump(lastScreen);
+  skipButton.onclick = () => {
+    if (!researcher || terminal) return;
+    if (cursor < lastScreen) jump(cursor + 1);
+    else {
+      enterInspection();
+      stopRun();
     }
-  });
+  };
 
   function collect(data){
     if(data.row_type!=='child_choice'||typeof data.selected_id!=='string'||stopping||inspection)return;
@@ -225,7 +210,11 @@
     engine = initJsPsych({
       display_element: 'task',
       on_trial_finish(data) { if (run === runSequence) collect(data); },
-      on_finish() { if (run === runSequence) conclude(); }
+      on_finish() {
+        if (run !== runSequence) return;
+        if (inspection) showReviewEnd();
+        else conclude();
+      }
     });
     const timeline = kshareRaceTrials(form, engine, embedded ? response : 'local-staff', {
       onFrame(frame) { if (run === runSequence) updatePosition(firstStory + frame.index); },
