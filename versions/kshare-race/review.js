@@ -14,7 +14,7 @@ window.KShareReview = (() => {
     host.className = 'review-shell';
     host.innerHTML = `
       <header class="review-hero"><div><p class="review-eyebrow">K-SHARE race study · Researcher preview</p>
-        <h1>Review all 8 forms</h1><p class="review-subtitle">Open a Sharing Stories form to hear Evelyn and review the character lineups, sound effects, and picture choices.</p></div>
+        <h1>Review all 8 forms</h1><p class="review-subtitle">Open a form to hear the family welcome. At the top, choose <strong>Slide navigator</strong> to jump to a thumbnail, or use <strong>Back</strong> and <strong>Skip</strong> to move one slide at a time.</p></div>
         <div class="review-progress-card" aria-live="polite"><strong data-total></strong><span>forms reviewed</span><div class="review-progress-track" aria-hidden="true"><i></i></div></div>
       </header>
       <section class="review-breakdown" aria-label="Questions in each form"><div><strong>12</strong><span>Sharing stories</span><small>Snacks, toys, and turns</small></div>

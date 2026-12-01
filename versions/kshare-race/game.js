@@ -3,20 +3,14 @@
   const forms = Object.keys(KSHARE_RACE_CONTENT);
   const panel = document.getElementById('panel');
   const task = document.getElementById('task');
-  const stop = document.getElementById('stop');
   const embedded = window.parent !== window;
   const options = new URLSearchParams(location.hash.slice(1));
   const search = new URLSearchParams(location.search);
   const researcher = !embedded || search.get('staffReview') === '1';
-  const introTitles = ['Grown-up welcome', 'Quick checks', 'Camera setup', 'Grown-up handoff', 'Child welcome'];
   const nav = document.getElementById('research-nav');
-  const firstButton = document.getElementById('nav-start');
+  const slideButton = document.getElementById('nav-slides');
   const backButton = document.getElementById('nav-back');
   const skipButton = document.getElementById('nav-skip');
-  const endButton = document.getElementById('nav-end');
-  const compactToolbar = search.get('researcherToolbar') === 'back-skip';
-  firstButton.hidden = compactToolbar;
-  endButton.hidden = compactToolbar;
   const intro = document.getElementById('intro');
   const parentOrigin = options.get('parentOrigin');
   const response = options.get('response');
@@ -26,15 +20,16 @@
   let authenticated = false;
   let inspection = false;
   let runSequence = 0;
-  let introControl, lastScreen, cursor = 0;
-  const firstStory = introTitles.length;
+  let introControl, screens, lastScreen, cursor = 0;
+  let navigatorDialog;
+  const firstStory = KShareSlideNavigator.welcomeCount;
   let readyTimer, resendTimer, engine, terminal, stopping = false;
   function panelText(title, text) {
     panel.replaceChildren();
     const heading = document.createElement('h1'); heading.textContent = title;
     const body = document.createElement('p'); body.textContent = text;
     panel.append(heading, body);
-    task.hidden = true; stop.hidden = true; panel.hidden = false;
+    task.hidden = true; panel.hidden = false;
   }
   function action(text, fn, primary) {
     const btn=document.createElement('button');
@@ -76,15 +71,17 @@
     cursor = index;
     if (!researcher) return;
     nav.hidden = false;
-    firstButton.disabled = index === 0;
     backButton.disabled = index === 0;
-    endButton.disabled = index === lastScreen;
+    skipButton.disabled = index === lastScreen;
   }
 
   function prepareForm(selected) {
     form = selected;
-    const storyScreens = KSHARE_RACE_CONTENT[form].reduce((count, item) => count + item.frames.length, 0);
-    lastScreen = firstStory + storyScreens;
+    if (researcher) {
+      screens = KShareSlideNavigator.screensFor(KSHARE_RACE_CONTENT[form]);
+      lastScreen = screens.length - 1;
+      document.body.classList.add('ks-staff-preview');
+    }
     panel.hidden = true;
     window.scrollTo(0, 0);
     beginIntro(0);
@@ -104,7 +101,6 @@
 
   function beginIntro(initialPage) {
     task.hidden = true;
-    stop.hidden = true;
     panel.hidden = true;
     introControl = KShareIntro.mount(intro, () => {
       introControl = null;
@@ -161,17 +157,12 @@
     conclude();
   }
 
-  firstButton.onclick = () => jump(0);
-  backButton.onclick = () => jump(cursor - 1);
-  endButton.onclick = () => jump(lastScreen);
-  skipButton.onclick = () => {
-    if (!researcher || terminal) return;
-    if (cursor < lastScreen) jump(cursor + 1);
-    else {
-      enterInspection();
-      stopRun();
-    }
+  slideButton.onclick = () => {
+    if (!researcher || terminal || navigatorDialog?.open) return;
+    navigatorDialog = KShareSlideNavigator.open(screens, cursor, jump, slideButton);
   };
+  backButton.onclick = () => jump(cursor - 1);
+  skipButton.onclick = () => jump(cursor + 1);
 
   function collect(data){
     if(data.row_type!=='child_choice'||typeof data.selected_id!=='string'||stopping||inspection)return;
@@ -183,7 +174,9 @@
   }
   function conclude(){
     if(terminal)return;
-    nav.hidden=true;intro.hidden=true;stop.hidden=true;task.hidden=true;panel.hidden=false;
+    navigatorDialog?.close();
+    document.body.classList.remove('ks-staff-preview');
+    nav.hidden=true;intro.hidden=true;task.hidden=true;panel.hidden=false;
     window.KShareEvelyn?.stop();
     const complete=!stopping && !inspection && rows.length===28;
     terminal=complete?'KSHARE_COMPLETE':'KSHARE_EXIT';
@@ -205,7 +198,6 @@
     panel.hidden = true;
     intro.hidden = true;
     task.hidden = false;
-    stop.hidden = false;
     const run = ++runSequence;
     engine = initJsPsych({
       display_element: 'task',
@@ -223,7 +215,6 @@
     });
     engine.run(timeline.slice(index));
   }
-  stop.onclick = stopRun;
   if (!embedded) window.addEventListener('popstate', () => location.reload());
   (async () => {
     if (embedded) waitForHost();

@@ -45,6 +45,8 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
         const events = window.KShareReferenceCues;
         let active = true;
         let attempt = 0;
+        let playback;
+        let pictureFailed = false;
         let lastCue = '';
         function showCue(role) {
           if (role === lastCue) return;
@@ -88,45 +90,56 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
           });
         }
         const replay = document.createElement('button');
-        replay.className = 'jspsych-btn ks-replay';
+        replay.className = 'ks-replay';
         replay.type = 'button';
-        replay.textContent = 'Hear again';
+        replay.setAttribute('aria-label', 'Replay');
+        replay.innerHTML = '<span class="ks-replay-symbol" aria-hidden="true">▶</span><span class="ks-replay-label">Replay</span>';
         const status = document.createElement('p');
         status.setAttribute('role', 'status');
         status.className = 'ks-media-status';
         stage.after(replay, status);
 
-        async function play(text) {
+        async function play(text, autoplay = false) {
           const nonce = ++attempt;
+          playback?.abort();
+          playback = new AbortController();
+          const {signal} = playback;
           audio.stop();
           showCue('');
           status.textContent = '';
           hitTargets.forEach(hit => {hit.disabled = true;});
           try {
+            if (pictureFailed) pictures.forEach(pic => { pic.src = pic.getAttribute('src'); });
             await Promise.all(pictures.map(pic => pic.decode()));
           } catch {
-            if (active && attempt === nonce) status.textContent = 'The picture could not load. Tap Hear again to retry.';
+            if (active && attempt === nonce) {
+              pictureFailed = true;
+              status.textContent = 'The picture could not load. Tap Replay to try again.';
+            }
             return;
           }
           if (!active || attempt !== nonce) return;
+          pictureFailed = false;
           stage.classList.add('ks-ready');
           if (text) {
+            if (autoplay && !await audio.delay(250, signal)) return;
             const effect = window.KShareEffects.pathFor(item, index);
             const ok = await audio.play(text, null, {onTime: audioTime, effect});
             if (!active || attempt !== nonce) return;
             if (!ok) {
-              status.textContent = 'Tap Hear again to play this page.';
+              status.textContent = 'Tap Replay to hear this page.';
               return;
             }
           }
           if (test) hitTargets.forEach(hit => {hit.disabled = false;});
-          else finish(null);
+          else if (await audio.delay(400, signal) && active && attempt === nonce) finish(null);
         }
         controller = {
           stop() {
             if (!active) return;
             active = false;
             attempt++;
+            playback?.abort();
             audio.stop();
             showCue('');
             hitTargets.forEach(hit => {hit.disabled = true;});
@@ -136,7 +149,7 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
         window.KShareTrialPlayback = controller;
         options.onFrame?.({index: position, slide: frame.slide, itemNumber: item.number, item: item.item, block: item.block, isChoice: test});
         replay.onclick = () => play(frame.text);
-        play(frame.narrate || (test && options.readChoiceOnEntry && position === options.entryIndex ? frame.text : ''));
+        play(frame.narrate || (test && options.readChoiceOnEntry && position === options.entryIndex ? frame.text : ''), true);
       },
       on_finish(data) {
         controller?.stop();

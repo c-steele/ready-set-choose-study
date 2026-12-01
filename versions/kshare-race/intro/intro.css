@@ -25,7 +25,7 @@
 }
 
 .ksize-screen {
-  min-height: calc(100vh - 42px);
+  min-height: calc(100vh - var(--ks-nav-height, 0px) - 42px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -178,7 +178,7 @@
 
 .ksize-sharing-welcome {
   
-  min-height: calc(100vh - 42px);
+  min-height: calc(100vh - var(--ks-nav-height, 0px) - 42px);
   background: linear-gradient(135deg, #eee5f5 0%, #fff9f3 52%, #f8ddd0 100%);
   border-color: #d9c5e1;
   box-shadow: 0 14px 34px rgba(86, 54, 111, 0.13);
@@ -413,7 +413,7 @@
 
 .ksize-setup-screen {
   justify-content: flex-start;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - var(--ks-nav-height, 0px) - 64px);
   padding: clamp(24px, 4vw, 46px);
   border: 0;
   border-radius: 18px;
@@ -1173,7 +1173,7 @@
 }
 
 .ksize-camera-screen {
-  min-height: calc(100vh - 48px);
+  min-height: calc(100vh - var(--ks-nav-height, 0px) - 48px);
 }
 
 .ksize-camera-layout {
@@ -1390,7 +1390,7 @@
   }
 
 .ksize-screen {
-    min-height: calc(100vh - 20px);
+    min-height: calc(100vh - var(--ks-nav-height, 0px) - 20px);
     padding: 10px;
   }
 
@@ -1517,7 +1517,7 @@
   transform: none;
 }
 
-:host { display: block; min-height: 100vh; line-height: 1.4; }
+:host { display: block; min-height: calc(100vh - var(--ks-nav-height, 0px)); line-height: 1.4; }
 *, *::before, *::after { box-sizing: border-box; }
 button { font-family: inherit; cursor: pointer; }
 button:focus-visible, summary:focus-visible { outline: 3px solid #16538f; outline-offset: 4px; }

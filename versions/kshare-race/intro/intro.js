@@ -280,7 +280,7 @@
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'intro/intro.css?v=nav-helper-4';
+    stylesheet.href = 'intro/intro.css?v=slide-navigator-5';
     const screen = document.createElement('div');
     root.replaceChildren(stylesheet, screen);
 
@@ -307,6 +307,12 @@
       const text = narration[index];
       const listen = screen.querySelector('.ksize-parent-listen, .ksize-start-audio');
       const forward = screen.querySelector('.ksize-setup-next, .ksize-next-btn');
+      function setStartReady(ready) {
+        if (!childPage) return;
+        forward.disabled = !ready;
+        forward.classList.toggle('ksize-prompt-glow', ready);
+      }
+      setStartReady(false);
       const heading = screen.querySelector('h1');
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
@@ -318,6 +324,7 @@
       listen.after(status);
       function play() {
         const request = ++playRequest;
+        setStartReady(false);
         status.textContent = '';
         if (!audio?.available(text)) {
           status.textContent = 'Narration for this page is pending in the staff preview.';
@@ -325,6 +332,7 @@
         }
         audio.play(text).then(played => {
           if (request !== playRequest || page !== index || host.hidden) return;
+          setStartReady(played);
           if (played && parentAudio && index < 2 && !screen.querySelector('details[open]')) {
             showPage(index + 1);
           } else if (!played) {
