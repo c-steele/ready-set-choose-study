@@ -278,7 +278,7 @@
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'intro/intro.css';
+    stylesheet.href = 'intro/intro.css?v=evelyn-intro-1';
     const screen = document.createElement('div');
     root.replaceChildren(stylesheet, screen);
 
