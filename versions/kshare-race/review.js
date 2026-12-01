@@ -20,8 +20,8 @@ window.KShareReview = (() => {
       <section class="review-breakdown" aria-label="Questions in each form"><div><strong>12</strong><span>Sharing stories</span><small>Snacks, toys, and turns</small></div>
         <div><strong>8</strong><span>Questions about the kids</span><small>Friendship, family, and more</small></div>
         <div><strong>8</strong><span>First-person questions</span><small>The child’s own choices</small></div></section>
-      <section class="review-controls" aria-label="Filter forms"><label><span>Character set</span><select data-set><option>All sets</option><option>Girls</option><option>Boys</option></select></label>
-        <label><span>Version</span><select data-plan><option>All versions</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <section class="review-controls" aria-label="Filter forms"><label><span>Character set</span><select aria-label="Character set" data-set><option>All sets</option><option>Girls</option><option>Boys</option></select></label>
+        <label><span>Version</span><select aria-label="Version" data-plan><option>All versions</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
         <label class="review-check-filter"><input type="checkbox" data-unchecked><span>Only show unchecked</span></label></section>
       <p class="review-summary" aria-live="polite"></p><section class="review-grid" aria-label="Available forms"></section>`;
 

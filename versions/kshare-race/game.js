@@ -175,7 +175,12 @@
   document.getElementById('nav-back').onclick = () => jump(cursor - 1);
   document.getElementById('nav-skip').onclick = () => jump(cursor + 1);
   destination.onchange = () => { choosingDestination = true; };
-  document.getElementById('nav-go').onclick = () => jump(Number(destination.value));
+  document.getElementById('nav-go').onclick = () => {
+    const target = Number(destination.value);
+    navTools.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    jump(target);
+  };
   nav.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !navTools.hidden) {
       toggle.click();
