@@ -61,16 +61,25 @@
   }
   function invite(){
     if(embedded){
-      panelText('Ready for the picture game?','Tap Start to hear the story. When you see a choice, tap the child you choose.');
+      beginIntro();
+      return;
     }else{
-      panelText('K-SHARE staff preview','Review the picture game using a device voice. Choose a form or start with the assigned form.');
+      panelText('K-SHARE staff preview','For lab staff review. Choose a form to walk through the stories and picture choices.');
       const field=document.createElement('div');field.className='field';
       const label=document.createElement('label');label.textContent='Review form ';
       const select=document.createElement('select');select.setAttribute('aria-label','Review form');
       for(const name of forms){const op=document.createElement('option');op.value=name;op.textContent=name;select.add(op);}
       select.value=form;select.onchange=()=>{form=select.value;};label.append(select);field.append(label);panel.append(field);
     }
-    action(embedded?'Start':'Start staff preview',start,true);
+    action('Start staff preview',beginIntro,true);
+  }
+  function beginIntro(){
+    panel.hidden = true;
+    const intro = document.getElementById('intro');
+    KShareIntro.mount(intro, start, () => {
+      stopping = true;
+      conclude();
+    });
   }
   function collect(data){
     if(data.row_type!=='child_choice'||typeof data.selected_id!=='string'||stopping)return;
@@ -83,7 +92,7 @@
   function conclude(){
     if(terminal)return;
     stop.hidden=true;task.hidden=true;panel.hidden=false;
-    if('speechSynthesis' in window)speechSynthesis.cancel();
+    window.KShareEvelyn?.stop();
     const complete=!stopping && rows.length===28;
     terminal=complete?'KSHARE_COMPLETE':'KSHARE_EXIT';
     if(embedded){

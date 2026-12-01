@@ -2,14 +2,6 @@ const KSHARE_RACE_CONTENT = {"Girls A":[{"number":1,"block":"Prop","item":"Ice c
 function kshareRaceTrials(form, jsPsych, responseId) {
   const content = KSHARE_RACE_CONTENT[form];
   if (!Array.isArray(content)) throw new Error('Missing race study form ' + form);
-  const speak = function (text) {
-    if (!('speechSynthesis' in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(text);
-    voice.lang = 'en-US';
-    voice.rate = 0.86;
-    window.speechSynthesis.speak(voice);
-  };
   const escape = (str) => String(str).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   return content.flatMap(item => item.frames.map((frame, index) => {
     const test = index === item.frames.length - 1;
@@ -38,16 +30,16 @@ function kshareRaceTrials(form, jsPsych, responseId) {
             stageEl.appendChild(hit);
           });
         }
-        if ('speechSynthesis' in window) {
+        if (window.KShareEvelyn && KShareEvelyn.available(frame.text)) {
           const replay = document.createElement('button');
           replay.type='button';replay.textContent='Hear again';replay.className='jspsych-btn';replay.style.margin='4px';
-          replay.onclick=()=>speak(frame.text);
+          replay.onclick=()=>KShareEvelyn.play(frame.text);
           stageEl.parentElement.appendChild(replay);
-          speak(frame.narrate);
+          if (frame.narrate) KShareEvelyn.play(frame.narrate);
         }
       },
       on_finish: function(data){
-        if('speechSynthesis' in window)window.speechSynthesis.cancel();
+        if (window.KShareEvelyn) KShareEvelyn.stop();
         if(test && data.response!=null && (Number(data.response)===0 || Number(data.response)===1)) {
           const top=Number(data.response)===0;
           data.selected_position=top?'top':'bottom';
