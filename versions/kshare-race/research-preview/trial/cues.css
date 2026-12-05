@@ -1,0 +1,80 @@
+.ks-stage {
+  position: relative;
+  width: min(77vh, 94vw, 740px, calc(100vh - var(--ks-nav-height, 0px) - 104px));
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  line-height: 0;
+}
+.ks-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ks-stage .ks-clean-scene {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(7% 0 7%);
+  pointer-events: none;
+}
+.ks-cue, .ks-choice {
+  box-sizing: border-box;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border-radius: 5%;
+}
+.ks-cue {
+  pointer-events: none;
+  border: clamp(3px, .6vw, 6px) solid #ffdc39;
+  box-shadow: 0 0 0 1px #715615, inset 0 0 0 1px #715615;
+  animation: ks-mark .9s ease-in-out infinite alternate;
+}
+.ks-stage.ks-paused .ks-cue,
+body:has(.ks-slide-navigator[open]) .ks-cue { animation-play-state: paused; }
+.ks-cue[hidden], .ks-native-choices[hidden] { display: none; }
+.ks-choice { background: transparent; border: 0; cursor: pointer; }
+.ks-choice:disabled { cursor: default; }
+.ks-choice:focus-visible { outline: 3px solid #155e82; outline-offset: 2px; }
+.ks-playback-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px auto;
+}
+.ks-playback-controls button {
+  display: inline-grid;
+  place-items: center;
+  width: 82px;
+  min-height: 68px;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #246fb8;
+  color: white;
+  box-shadow: 0 8px 18px rgba(36, 111, 184, .2);
+  font: 900 14px/1 Arial, Helvetica, sans-serif;
+}
+.ks-replay:hover { background: #16538f; }
+.ks-playback-controls .ks-pause { background: #256760; }
+.ks-playback-controls .ks-pause:hover { background: #1b514c; }
+.ks-playback-controls button:focus-visible { outline: 3px solid #16538f; outline-offset: 3px; }
+.ks-replay-symbol { font-size: 36px; line-height: .9; }
+.ks-pause-symbol {
+  box-sizing: border-box;
+  width: 22px;
+  height: 25px;
+  border-inline: 7px solid currentColor;
+}
+.ks-paused + .ks-playback-controls .ks-pause-symbol {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 13px 0 13px 22px;
+  border-left-color: currentColor;
+}
+.ks-media-status { margin: .25rem; font: 1rem/1.4 system-ui, sans-serif; }
+.ks-media-status:empty { display: none; }
+@keyframes ks-mark { from { opacity: 1; } to { opacity: .48; } }
+@media (prefers-reduced-motion: reduce) { .ks-cue { animation: none; } }
+.ks-stage:not(.ks-ready) img { visibility: hidden; }
