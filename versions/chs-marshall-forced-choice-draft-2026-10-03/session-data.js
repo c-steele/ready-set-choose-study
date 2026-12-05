@@ -18,6 +18,8 @@
     {id:'has-to-first', label:'Who HAS TO help? → Who WILL help?', firstQuestion:'obligation', steps:['obligation-compare','predict-compare']}
   ];
 
+  const obligationOnly = {id:'has-to-only', label:'Who HAS TO help?', firstQuestion:'obligation', steps:['obligation-compare']};
+
   function nextIndex(steps, index, answers) {
     let next = index + 1;
     while (next < steps.length) {
@@ -29,7 +31,7 @@
     return next;
   }
 
-  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false} = {}) {
+  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false, threePoint = false} = {}) {
     const result = [], p = copy(pairing);
     // Use one clear name for the child recipient in every prompt and cue.
     if (!p.recipient.isAdult) {
@@ -86,10 +88,10 @@
         help:`helping the ${middle} pick up the heavy box`}[care];
       ratingOrder.forEach((helper, i) => {
         const role = helper.role === recipient.role ? helper.description : 'the ' + helper.label;
-        add('evaluation-four-' + helper.id, {}, {
+        add((threePoint ? 'evaluation-three-' : 'evaluation-four-') + helper.id, {}, {
           text:`How mean or not mean was ${role} for not ${action}?`, phase:`Rate ${role}`,
-          choices:['Not at all mean','A little mean','Mean','Very mean'], measure:'Individual evaluation',
-          ratedActor:helper.id, ratingPosition:i+1, ratingScale:'meanness-four', nonhelpingScene:true});
+          choices:threePoint ? ['Not mean','A little mean','Very mean'] : ['Not at all mean','A little mean','Mean','Very mean'], measure:'Individual evaluation',
+          ratedActor:helper.id, ratingPosition:i+1, ratingScale:threePoint ? 'meanness-three' : 'meanness-four', nonhelpingScene:true});
       });
       add('meaner-compare', {}, {...pairOptions,
         choiceQuestion:upper(helpers[0].description) + ' or ' + helpers[1].description + '?',
@@ -251,16 +253,19 @@
     if (['once','each','none'].includes(questionOrderId)) questionOrderId = 'will-first';
     const set = catalog.roleSets.find(s => s.id === setId);
     if (!set && setId !== 'all') throw new Error(`Unknown pairing set: ${setId}`);
-    const assignment = resolveAssignment(setId, questionOrderId, assignmentNumber, care);
-    const questionOrder = questionOrders.find(order => order.id === assignment.questionOrderId);
-    const storySeed = setId === 'all' ? null : parseStorySeed(seed);
-    const pairingOrder = setId === 'all'
+    const plan = options.plan;
+    const assignment = plan ? {assignmentNumber:plan.number, care:plan.care, questionOrderId:obligationOnly.id} :
+      resolveAssignment(setId, questionOrderId, assignmentNumber, care);
+    const questionOrder = plan ? obligationOnly : questionOrders.find(order => order.id === assignment.questionOrderId);
+    const storySeed = plan || setId === 'all' ? null : parseStorySeed(seed);
+    const pairingOrder = plan ? plan.pairingOrder : setId === 'all'
       ? catalog.pairings.map(pairing => pairing.id)
       : shuffledPairingIds(set.pairingIds, storySeed);
-    const pairings = pairingOrder.map(id => catalog.pairings.find(pairing => pairing.id === id));
+    const pairings = options.pairings || pairingOrder.map(id => catalog.pairings.find(pairing => pairing.id === id));
     // Alternate sides within every six-story session; the seed determines which side starts.
-    const firstRatingSide = (storySeed ?? 0) % 2 ? 'right' : 'left';
+    const firstRatingSide = plan?.firstRatingSide || ((storySeed ?? 0) % 2 ? 'right' : 'left');
     const steps = pairings.flatMap((p, index) => {
+      if (plan) return buildZoomStory(p, index, plan.care, plan.stories[index], options);
       const leftFirst = (firstRatingSide === 'left') === (index % 2 === 0);
       return storySteps(p, index, questionOrder, assignment.care, leftFirst ? 'left' : 'right', options);
     });
@@ -270,12 +275,16 @@
       note:'Draft closing wording. This is the end of the selected preview.'});
     return {
       variant:'forced-choice', setId, setLabel:setId === 'all' ? 'All pairings · researcher review' : set.label,
-      storySeed, pairingOrder, storyOrderVersion:storySeed === null ? 'catalog-v1' : 'shuffle-v1',
+      plan, threePoint:Boolean(options.threePoint), storySeed, pairingOrder, storyOrderVersion:plan ? plan.version : storySeed === null ? 'catalog-v1' : 'shuffle-v1',
       firstRatingSide, revisedEvaluations:Boolean(options.revisedEvaluations), practiceMode, assignmentNumber:assignment.assignmentNumber, questionOrder:questionOrder.id, questionOrderLabel:questionOrder.label,
       care:assignment.care, careLabel:careLabels[assignment.care],
       firstQuestion:questionOrder.firstQuestion, counterbalanceCell:`${setId}:${assignment.care}:${questionOrder.id}`,
       isAllReview:setId === 'all', pairings:steps.filter(step => step.localId === 'group').map(step => step.pairing), steps, stats:statsFor(steps, pairings.length),
-      notes:[
+      notes:plan ? [
+        'Both helpers see the need. The child chooses who has to help, then hears once that no one helped.',
+        'The child rates each helper individually (Not mean, A little mean, Very mean) and chooses who was meaner.',
+        'The numbered assignment sets the six-story order, artwork, side roles and which helper is rated first. Helper choices are read from left to right.'
+      ] : [
         'The characters, artwork and pairing sets come from Find the Caregiver.',
         `Question order for this session: ${questionOrder.label}. This order is kept across every story. Both orders are available within each role set; alternate the assigned order across participants within each set.`,
         'Children choose between the two helpers for prediction and obligation. Both questions precede the outcome. Helper options are read in scene order, left then right.',
@@ -304,10 +313,10 @@
       `**${session.setLabel} · ${session.pairings.length} stories**`, '',
       `**Type of care: ${session.careLabel}**`, '',
       `**Question order: ${session.questionOrderLabel}**`, '',
-      ...(session.assignmentNumber === null ? [] : [`Assignment ${session.assignmentNumber} within this pairing set.`, '']),
+      ...(session.assignmentNumber === null ? [] : [`Assignment ${session.assignmentNumber} ${session.plan ? 'in the numbered schedule' : 'within this pairing set'}.`, '']),
       ...session.notes.map(note => `- ${note}`), '',
       `Expected path range: **${stats.screens.min}–${stats.screens.max} screens**, **${stats.responses.min}–${stats.responses.max} responses**.`, '',
-      session.revisedEvaluations ? `${stats.forcedChoiceResponses} forced choices and ${stats.individualEvaluationResponses} individual four-point meanness ratings.` :
+      session.revisedEvaluations ? `${stats.forcedChoiceResponses} forced choices and ${stats.individualEvaluationResponses} individual ${session.threePoint ? 'three' : 'four'}-point meanness ratings.` :
         `${stats.forcedChoiceResponses} forced choices + ${stats.individualEvaluationResponses} individual Yes/No meanness judgments + ${stats.strengthResponses.min}–${stats.strengthResponses.max} three-option ratings + ${stats.checks} recall checks.`, '',
       `Illustrative duration: **${stats.minutes.min}–${stats.minutes.max} minutes**, based on ${stats.words.min}–${stats.words.max} spoken words.`, '',
       ...stats.assumptions.map(note => `- ${note}`), '',
@@ -349,7 +358,15 @@
     return lines.join('\n');
   }
   function buildZoomStory(pairing, index, care, layout, options) {
-    return storySteps(pairing, index, questionOrders[1], care, layout.firstRatingSide, options);
+    return storySteps(pairing, index, options?.threePoint ? obligationOnly : questionOrders[1], care, layout.firstRatingSide, options);
   }
-  return {build, buildZoomStory, parseStorySeed, resolveAssignment, toMarkdown, spokenWords, questionOrders};
+  function buildNumbered(plan, assignments) {
+    const pairings = plan.stories.map(story => {
+      const source = catalog.pairings.find(pairing => pairing.id === story.pairingId);
+      return assignments.numberedPairing(source, story.trialId);
+    });
+    return build(plan.set, obligationOnly.id, plan.number, plan.care, null,
+      {plan,pairings,revisedEvaluations:true,threePoint:true});
+  }
+  return {build, buildNumbered, buildZoomStory, parseStorySeed, resolveAssignment, toMarkdown, spokenWords, questionOrders};
 });

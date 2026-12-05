@@ -10,67 +10,54 @@ const careTypes = [
   ['food', 'Sharing strawberries'],
   ['help', 'Helping with a heavy box']
 ];
-const orders = [
-  ['will-first', 'WILL then HAS TO'],
-  ['has-to-first', 'HAS TO then WILL']
-];
-const sampleSeed = '513458116';
 const board = document.getElementById('versions');
-const orderTemplate = document.getElementById('order-template');
+const cardTemplate = document.getElementById('card-template');
 const setFilter = document.getElementById('set-filter');
 const careFilter = document.getElementById('care-filter');
-const orderFilter = document.getElementById('order-filter');
-function addHeading(parent, level, text) {
-  const heading = document.createElement(level);
-  heading.textContent = text;
-  parent.append(heading);
+const visitsPerCell = 24;
+
+function updateLinks(card, number) {
+  const url = new URL('index.html', location.href);
+  url.search = new URLSearchParams({
+    view:'child', assignment:String(number), set:card.dataset.set, care:card.dataset.care,
+    choiceBoxes:'1', slides:'1'
+  });
+  for (const link of card.querySelectorAll('a')) {
+    const destination = new URL(url);
+    const step = link.dataset.step;
+    if (step === 'choice') destination.searchParams.set('choicePreview','1');
+    else if (step) destination.searchParams.set('previewStep',step);
+    link.href = destination.href;
+    link.setAttribute('aria-label', link.textContent + ', assignment ' + number);
+  }
 }
 
 for (const [set, setName] of sets) {
   const section = document.createElement('section');
   section.className = 'set-section';
   section.dataset.set = set;
-  addHeading(section, 'h2', setName + ' set');
+  const heading = document.createElement('h2');
+  heading.textContent = setName + ' set';
+  section.append(heading);
   const grid = document.createElement('div');
   grid.className = 'review-grid';
   section.append(grid);
   for (const [care, careName] of careTypes) {
-    const card = document.createElement('article');
-    card.className = 'review-card is-audio-mode';
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    card.dataset.set = set;
     card.dataset.care = care;
-    addHeading(card, 'h3', careName);
-    for (const [order, orderName] of orders) {
-      const row = orderTemplate.content.firstElementChild.cloneNode(true);
-      row.dataset.order = order;
-      row.querySelector('h4').textContent = orderName;
-      const url = new URL('index.html', location.href);
-      url.search = new URLSearchParams({
-        view: 'child', set, care, questionOrder: order, storySeed: sampleSeed, choiceBoxes: '1', slides: '1'
-      }).toString();
-      const context = [setName, careName, orderName].join(', ');
-      const open = row.querySelector('.review-open');
-      open.href = url.href;
-      open.setAttribute('aria-label', 'Open narrated preview, ' + context);
-      const jump = row.querySelector('.first-choice-link');
-      url.searchParams.set('choicePreview', '1');
-      jump.href = url.href;
-      jump.setAttribute('aria-label', 'Jump to first choice, ' + context);
-      url.searchParams.delete('choicePreview');
-      url.searchParams.set('previewStep', 'individual-rating');
-      const ratings = row.querySelector('.rating-link');
-      ratings.href = url.href;
-      ratings.setAttribute('aria-label', 'Jump to helper ratings, ' + context);
-      if (window.revisedNarratedEvaluations) {
-        for (const step of ['witness','meaner']) {
-          const link = row.querySelector('.' + step + '-link');
-          url.searchParams.set('previewStep',step);
-          link.href = url.href;
-          link.hidden = false;
-          link.setAttribute('aria-label',link.textContent + ', ' + context);
-        }
-      }
-      card.append(row);
+    card.querySelector('h3').textContent = careName;
+    const select = card.querySelector('select');
+    select.setAttribute('aria-label', 'Assignment for ' + setName + ', ' + careName);
+    for (let visit=1; visit<=visitsPerCell; visit++) {
+      const assignment = ZoomAssignment.forCell(set,care,visit);
+      const label = 'Assignment ' + assignment.number + ' · Plan ' + assignment.visualPlan +
+        ' · Story order ' + assignment.orderRow;
+      select.add(new Option(label,String(assignment.number)));
     }
+    const update = () => updateLinks(card, select.value);
+    select.addEventListener('change',update);
+    update();
     grid.append(card);
   }
   board.append(section);
@@ -80,17 +67,16 @@ function filterVersions() {
   let visible = 0;
   for (const section of board.children) {
     section.hidden = Boolean(setFilter.value && setFilter.value !== section.dataset.set);
-    for (const card of section.querySelectorAll('[data-care]')) {
+    for (const card of section.querySelectorAll('.review-card')) {
       card.hidden = Boolean(careFilter.value && careFilter.value !== card.dataset.care);
-      for (const row of card.querySelectorAll('[data-order]')) {
-        row.hidden = Boolean(orderFilter.value && orderFilter.value !== row.dataset.order);
-        if (!section.hidden && !card.hidden && !row.hidden) visible++;
-      }
+      if (!section.hidden && !card.hidden) visible++;
     }
   }
-  document.getElementById('count').textContent = visible === 18 ? 'All 18 versions' : visible + ' of 18 versions';
+  const label = visible === 1 ? ' combination' : ' combinations';
+  document.getElementById('count').textContent = visible + label + ' · ' +
+    (visible * visitsPerCell) + ' assignments';
 }
-for (const [select, values] of [[setFilter, sets], [careFilter, careTypes], [orderFilter, orders]]) {
+for (const [select, values] of [[setFilter, sets], [careFilter, careTypes]]) {
   for (const [value, label] of values) select.add(new Option(label, value));
   select.addEventListener('change', filterVersions);
 }

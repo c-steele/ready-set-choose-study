@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who has to help? · Forced-choice draft</title>
   <link rel="stylesheet" href="style.css?v=evelyn-judgments-7">
-  <link rel="stylesheet" href="child-view.css?v=evelyn-judgments-7">
+  <link rel="stylesheet" href="child-view.css?v=steady-scene-1">
   <link rel="stylesheet" href="preview-navigator.css?v=slides-r66">
   <script src="preview-navigator.js?v=individual-r71"></script>
 </head>
@@ -15,20 +15,19 @@
   </header>
   <nav class="toolbar" aria-label="Review views">
     <div class="view-tabs"><button id="child-view">Child view</button><button id="story-tab" class="selected" aria-pressed="true">Try the session</button><button id="board-tab" aria-pressed="false">Full storyboard</button></div>
-    <div><a href="review.html">All preview versions</a><a id="download-script" href="SCRIPT.md" download>Download script</a><button id="restart">Restart</button></div>
+    <div><a href="review.html">All preview versions</a><a id="download-script" download>Download script</a><button id="restart">Restart</button></div>
   </nav>
   <main>
     <section id="child-welcome" aria-label="Study introduction" hidden></section>
     <details class="session-overview" open>
-      <summary>Researcher preview · Pairings, type of care and question order</summary>
+      <summary>Researcher preview · Pairings and type of care</summary>
       <div class="session-settings">
-        <label>Pairing set<select id="set-select"><option value="woman">Mom / sister set · 6 stories</option><option value="man">Dad / brother set · 6 stories</option><option value="family">Family set · 6 stories</option><option value="all">All three sets · 18 stories · Review only</option></select></label>
-        <label>Assignment number within this set<input id="assignment-number" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" placeholder="Optional" aria-describedby="assignment-help"></label>
+        <label>Pairing set<select id="set-select"><option value="woman">Mom / sister set · 6 stories</option><option value="man">Dad / brother set · 6 stories</option><option value="family">Family set · 6 stories</option></select></label>
+        <label>Assignment number<input id="assignment-number" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" placeholder="e.g., 1" aria-describedby="assignment-help"></label>
         <label>Type of care<select id="care-select"><option value="hug">Comfort (hug)</option><option value="food">Sharing food</option><option value="help">Practical help (heavy box)</option></select></label>
-        <label>Question order<select id="question-order-select"><option value="will-first">Who WILL help? first</option><option value="has-to-first">Who HAS TO help? first</option></select></label>
       </div>
-      <p id="assignment-help" class="session-explainer">Number children consecutively within each pairing set. Across every six assignments, each type of care appears once with WILL first and once with HAS TO first. Each child keeps one type of care and one question order for all six stories.</p>
-      <p class="order-preview-links"><a href="?view=child&amp;assign=random" target="_blank" rel="noopener">Preview a random assignment ↗</a> · <a id="preview-assignment" target="_blank" rel="noopener" hidden></a> <a id="preview-will-first" href="?view=child&amp;set=woman&amp;questionOrder=will-first" target="_blank" rel="noopener">Preview WILL first ↗</a> · <a id="preview-has-to-first" href="?view=child&amp;set=woman&amp;questionOrder=has-to-first" target="_blank" rel="noopener">Preview HAS TO first ↗</a> <a id="preview-choice-boxes" target="_blank" rel="noopener" hidden>Try glowing choice boxes ↗</a></p>
+      <p id="assignment-help" class="session-explainer">Each number opens the same six stories, type of care, character layout, and story order as the corresponding Zoom assignment.</p>
+      <p class="order-preview-links"><a href="?view=child&amp;assign=random" target="_blank" rel="noopener">Preview a random assignment ↗</a> · <a id="preview-assignment" target="_blank" rel="noopener" hidden></a> · <a id="preview-choice-boxes" target="_blank" rel="noopener" hidden>Jump to the first HAS TO question ↗</a></p>
       <p id="session-warning" class="session-explainer"></p>
       <button id="shuffle-pairings" type="button">Shuffle pairings</button>
       <div id="session-stats" class="session-stats"></div>
@@ -48,15 +47,15 @@
       <div id="cards"></div>
     </section>
     <details class="research-notes"><summary>Draft decisions &amp; sources</summary>
-      <p>This is a review adaptation of Marshall et al. (2022), Study 1, using all three existing Find the Caregiver pairing sets. Each assigned set has six stories; the combined 18-story view is for review. Colors and character positions follow one existing balanced visual plan. The orange mom–sister story keeps mom on the left. All six stories in a session share one type of care: giving a hug, sharing food, or helping pick up a heavy box. Original study files are unchanged.</p>
+      <p>Each child sees six pairings and one kind of need throughout the session. The recipient is sad, hungry, or needs help picking up a heavy box. The two potential helpers stand on either side of the recipient.</p>
       <p id="judgment-summary"></p>
-      <p><strong>Adaptation:</strong> Marshall Study 1 asked individual prediction and obligation questions. This version measures relative helper choice. Choosing one helper does not establish that the other helper has no obligation. All stories continue with the same explicit outcome: no one helps.</p>
-      <p>Each six-story session uses a shuffled pairing order. The character choices are read from left to right.</p>
-      <p id="recording-coverage"></p><p><a id="download-session-narration" href="SCRIPT.md" download>Script for this session</a> · <a href="narration-manifest.json?v=evelyn-judgments-7" download>Full recording index</a></p><p>Narration and answer choices play automatically. In child view, story-only screens advance after narration finishes; questions wait for a response. A green Next arrow sits beside Replay on narration pages. Standalone previews can use it to move ahead immediately; embedded CHS sessions keep it locked until narration finishes. A speaker button replays narration and Pause stops it. There is no self-reading option or separate Let’s listen screen. If browser policy blocks the first audible recording, one tap anywhere on the story allows it to start. On helper-question screens, each character’s outline glows while its role name is read. Responses unlock after narration finishes. Children tap a character to record their choice and continue directly to the next part. No facilitator bypass is offered. In the standalone preview, each gold box turns blue and bounces when its helper is named. Answers remain in memory during review; the CHS draft remains a private preview with participant response submission disabled.</p>
+      <p>Children can give both helpers the same individual rating. Each story ends by asking who was meaner for failing to help.</p>
+      <p id="recording-coverage"></p><p><a id="download-session-narration" download>Script for this session</a> · <a href="narration-manifest.json?v=has-to-only-three-point-1" download>Recording index</a></p>
+      <p>The standalone preview opens with the family welcome. Use the slide navigator to jump to a story or question. In the narrated study, instructions advance automatically and questions wait for a response.</p>
       <p>Researcher draft adapted from Marshall et al. (2022), Study 1. Official supplement: <a href="https://supp.apa.org/psycarticles/supplemental/xge0001136/xge0001136.docx">Supplemental materials</a>.</p>
     </details>
   </main>
   <footer>Researcher review · Adapted wording</footer>
-  <script src="chs-bridge.js?v=evelyn-judgments-7"></script><script src="script-data.js?v=evelyn-judgments-7"></script><script src="pairing-catalog.js?v=short-obligation-r63"></script><script src="study-visuals.js?v=recall-replay-four-ratings-r56"></script><script src="session-data.js?v=evelyn-judgments-7"></script><script src="narration-manifest.js?v=evelyn-judgments-7"></script><script src="narrated-preview-mode.js?v=evelyn-judgments-7"></script><script src="narration-timing.js?v=individual-r71"></script><script src="narration-player.js?v=evelyn-judgments-7"></script><script src="option-reader.js?v=choice-question-r36"></script><script src="narration-cues.js?v=evelyn-word-cues-8"></script><script src="practice-visuals.js?v=recall-replay-four-ratings-r56"></script><script src="app.js?v=evelyn-judgments-7"></script>
+  <script src="chs-bridge.js?v=has-to-only-three-point-1"></script><script src="script-data.js?v=evelyn-judgments-7"></script><script src="pairing-catalog.js?v=short-obligation-r63"></script><script src="study-visuals.js?v=has-to-only-three-point-1"></script><script src="zoom-assignment.js?v=has-to-only-three-point-1"></script><script src="session-data.js?v=has-to-only-three-point-1"></script><script src="narration-manifest.js?v=has-to-only-three-point-1"></script><script src="narration-timing.js?v=individual-r71"></script><script src="narration-player.js?v=has-to-only-three-point-1"></script><script src="option-reader.js?v=choice-question-r36"></script><script src="narration-cues.js?v=has-to-only-three-point-1"></script><script src="practice-visuals.js?v=recall-replay-four-ratings-r56"></script><script src="app.js?v=has-to-only-three-point-1"></script>
 </body>
 </html>

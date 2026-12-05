@@ -1,7 +1,7 @@
 /* Isolated researcher review: parent keeps walkthrough responses in memory only. */
 (function (root) {
   'use strict';
-  const VERSION='marshall-forced-choice-chs-draft-2026-10-03';
+  const VERSION='marshall-chs-obligation-three-v3';
   const params=new URLSearchParams(root.location.search);
   const embedded=root.parent!==root;
   let origin='';
@@ -14,8 +14,9 @@
   function orderFields(session){return {
     care_context:session.care,question_order:session.questionOrder,first_question:session.firstQuestion,
     counterbalance_cell:session.counterbalanceCell,assignment_number:session.assignmentNumber,
-    assignment_version:'care-order-v1',question_order_version:'between_participant_order_v1',
-    first_rating_side:session.firstRatingSide,meanness_version:session.revisedEvaluations ? 'individual-four-and-comparison-v2' : 'individual-yes-no-degree-v1',
+    assignment_version:session.plan?.version || 'care-order-v1',question_order_version:session.plan ? 'has-to-only' : 'between_participant_order_v1',
+    visual_plan:session.plan?.visualPlan,story_order_row:session.plan?.orderRow,cell_visit:session.plan?.cellVisit,
+    first_rating_side:session.firstRatingSide,meanness_version:session.threePoint ? 'individual-three-and-comparison-v3' : session.revisedEvaluations ? 'individual-four-and-comparison-v2' : 'individual-yes-no-degree-v1',
     story_seed:session.storySeed,pairing_order:session.pairingOrder,story_order_version:session.storyOrderVersion
   };}
   function ratingFields(step, response) {
@@ -24,12 +25,12 @@
     const degreeIndex = step.ratingBranch ? step.choices.indexOf(response) : -1;
     const result = {
       rated_actor_id:helper.id,rated_role:helper.role,rated_side:helper.side,
-      rating_position:step.ratingPosition,rating_branch:step.ratingBranch || null
+      rating_scale:step.ratingScale || null,rating_position:step.ratingPosition,rating_branch:step.ratingBranch || null
     };
     if (degreeIndex >= 0) {
       result.meanness_score = step.ratingBranch === 'mean' ? 4 + degreeIndex : 3 - degreeIndex;
     }
-    if (step.ratingScale === 'meanness-four') {
+    if (['meanness-three','meanness-four'].includes(step.ratingScale)) {
       const score = step.choices.indexOf(response);
       if (score >= 0) result.meanness_score = score;
     }
@@ -41,6 +42,9 @@
     answer(step,session,response,flags){
       const record={sequence:records.length,study_version:VERSION,role_set:session.setId,practice_mode:session.practiceMode,pairing_id:step.pairing?.id||null,pairing_label:step.pairing?.label||null,story_index:step.storyIndex??null,step_id:step.id,local_step_id:step.localId,phase:step.phase,measure:step.measure||null,proposed_wording:!!step.proposed,narration_script:[step.context,step.preface,step.text].filter(Boolean).join(' '),choices:step.choices||null,response,response_format:step.optionActors?'forced-choice':step.ratingBranch?'three-degree-rating':step.ratedActor?'yes-no-rating':step.point?'character':'check',chosen_actor_id:step.optionActors?.[step.choices?.indexOf(response)]||null,chosen_side:step.optionActors?(step.choices.indexOf(response)===0?'left':step.choices.indexOf(response)===1?'right':null):null,rt:Math.round(performance.now()-screenTime),expected:step.expected||step.point||null,accepted:!!flags.accepted,continued_after_reminder:!!flags.continuedAfterReminder,outcome_replay_count:flags.outcomeReplayCount||0,recorded_at:new Date().toISOString()};
       Object.assign(record,orderFields(session),ratingFields(step,response),{question_position:step.questionPosition??null});
+      if (step.pairing) Object.assign(record,{source_trial:step.pairing.trialId,visual_variant:step.pairing.variant,
+        left_helper:step.pairing.helpers[0].description,right_helper:step.pairing.helpers[1].description});
+      if (step.ratingScale === 'meanness-three') record.response_format = 'three-point-rating';
       if (step.ratingScale === 'meanness-four') record.response_format = 'four-point-rating';
       records.push(record);emit('MARSHALL_RESPONSE',{record:clone(record)});screenTime=performance.now();
     },

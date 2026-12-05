@@ -1,14 +1,7 @@
 const assert = require('node:assert/strict');
-const {forNumber, forCell} = require('../zoom-assignment.js');
+const {forNumber, forCell, numberedPairing} = require('../zoom-assignment.js');
 const {pairings} = require('../pairing-catalog.js');
 const {buildZoomStory} = require('../session-data.js');
-const {readFileSync} = require('node:fs');
-const {join} = require('node:path');
-const vm = require('node:vm');
-
-const page = {window:{}};
-vm.runInNewContext(readFileSync(join(__dirname,'../zoom-slide-visuals.js'),'utf8'),page);
-const {numberedPairing} = page.window.ZoomSlideVisuals;
 const byId = new Map(pairings.map(pair => [pair.id,pair]));
 const cells = new Map();
 

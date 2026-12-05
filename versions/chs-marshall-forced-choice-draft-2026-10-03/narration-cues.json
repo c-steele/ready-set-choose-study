@@ -44386,6 +44386,5441 @@
       "alignmentMethod": "Unprompted local Whisper base.en transcription and cross-attention word alignment; timings on a 20 ms grid.",
       "alignmentValid": true,
       "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_a3d69eaf6867b3": {
+      "sha256": "16b55f6011c3b330807241c5ad7b80510b13f7b1f169fe027b7639112ab0d9e3",
+      "durationSeconds": 4.989375,
+      "expectedText": "The kid’s mom and the kid’s teacher both see that the kid in the middle is sad.",
+      "recognizedText": "The kids mom and the kids teacher both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "word": "mom",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "word": "and",
+          "start": 0.8,
+          "end": 1.18
+        },
+        {
+          "word": "the",
+          "start": 1.18,
+          "end": 1.26
+        },
+        {
+          "word": "kids",
+          "start": 1.26,
+          "end": 1.46
+        },
+        {
+          "word": "teacher",
+          "start": 1.46,
+          "end": 1.82
+        },
+        {
+          "word": "both",
+          "start": 1.82,
+          "end": 2.28
+        },
+        {
+          "word": "see",
+          "start": 2.28,
+          "end": 2.66
+        },
+        {
+          "word": "that",
+          "start": 2.66,
+          "end": 2.82
+        },
+        {
+          "word": "the",
+          "start": 2.82,
+          "end": 2.92
+        },
+        {
+          "word": "kid",
+          "start": 2.92,
+          "end": 3.18
+        },
+        {
+          "word": "in",
+          "start": 3.18,
+          "end": 3.32
+        },
+        {
+          "word": "the",
+          "start": 3.32,
+          "end": 3.42
+        },
+        {
+          "word": "middle",
+          "start": 3.42,
+          "end": 3.64
+        },
+        {
+          "word": "is",
+          "start": 3.64,
+          "end": 3.82
+        },
+        {
+          "word": "sad.",
+          "start": 3.82,
+          "end": 4.76
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_b3887691598776": {
+      "sha256": "88228e3f5a3d99415f2ef56ec2573bfa905136698a00a5af11f4382d69ac89da",
+      "durationSeconds": 2.821225,
+      "expectedText": "The kid’s mom or the kid’s teacher?",
+      "recognizedText": "The kids mom or the kids teacher.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "word": "mom",
+          "start": 0.5,
+          "end": 0.78
+        },
+        {
+          "word": "or",
+          "start": 0.78,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.28
+        },
+        {
+          "word": "kids",
+          "start": 1.28,
+          "end": 1.5
+        },
+        {
+          "word": "teacher.",
+          "start": 1.5,
+          "end": 2.44
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_d6d530a7191c67": {
+      "sha256": "c3b61f2bb8330496c9b85bdf49711e8821391451ff8a0a872d44e4fe82009115",
+      "durationSeconds": 5.041625,
+      "expectedText": "The kid’s mom and the kid’s teacher both see that the kid in the middle is hungry.",
+      "recognizedText": "The kids' mom and the kids' teacher both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids'",
+          "start": 0.26,
+          "end": 0.68
+        },
+        {
+          "word": "mom",
+          "start": 0.68,
+          "end": 0.82
+        },
+        {
+          "word": "and",
+          "start": 0.82,
+          "end": 1.18
+        },
+        {
+          "word": "the",
+          "start": 1.18,
+          "end": 1.28
+        },
+        {
+          "word": "kids'",
+          "start": 1.28,
+          "end": 1.66
+        },
+        {
+          "word": "teacher",
+          "start": 1.66,
+          "end": 1.86
+        },
+        {
+          "word": "both",
+          "start": 1.86,
+          "end": 2.26
+        },
+        {
+          "word": "see",
+          "start": 2.26,
+          "end": 2.64
+        },
+        {
+          "word": "that",
+          "start": 2.64,
+          "end": 2.82
+        },
+        {
+          "word": "the",
+          "start": 2.82,
+          "end": 2.94
+        },
+        {
+          "word": "kid",
+          "start": 2.94,
+          "end": 3.22
+        },
+        {
+          "word": "in",
+          "start": 3.22,
+          "end": 3.34
+        },
+        {
+          "word": "the",
+          "start": 3.34,
+          "end": 3.44
+        },
+        {
+          "word": "middle",
+          "start": 3.44,
+          "end": 3.68
+        },
+        {
+          "word": "is",
+          "start": 3.68,
+          "end": 3.86
+        },
+        {
+          "word": "hungry.",
+          "start": 3.86,
+          "end": 4.64
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_e1d9efc59ebdc8": {
+      "sha256": "6f77dbaae8d22bd854851a8619003177d92291d5f8f71587fc5c9001202a7269",
+      "durationSeconds": 6.1649,
+      "expectedText": "The kid’s mom and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kids mom and the kids teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids",
+          "start": 0.26,
+          "end": 0.48
+        },
+        {
+          "word": "mom",
+          "start": 0.48,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "word": "kids",
+          "start": 1.2,
+          "end": 1.4
+        },
+        {
+          "word": "teacher",
+          "start": 1.4,
+          "end": 1.76
+        },
+        {
+          "word": "both",
+          "start": 1.76,
+          "end": 2.18
+        },
+        {
+          "word": "see",
+          "start": 2.18,
+          "end": 2.54
+        },
+        {
+          "word": "that",
+          "start": 2.54,
+          "end": 2.74
+        },
+        {
+          "word": "the",
+          "start": 2.74,
+          "end": 2.84
+        },
+        {
+          "word": "kid",
+          "start": 2.84,
+          "end": 3.08
+        },
+        {
+          "word": "in",
+          "start": 3.08,
+          "end": 3.2
+        },
+        {
+          "word": "the",
+          "start": 3.2,
+          "end": 3.3
+        },
+        {
+          "word": "middle",
+          "start": 3.3,
+          "end": 3.5
+        },
+        {
+          "word": "needs",
+          "start": 3.5,
+          "end": 3.78
+        },
+        {
+          "word": "help",
+          "start": 3.78,
+          "end": 4.06
+        },
+        {
+          "word": "picking",
+          "start": 4.06,
+          "end": 4.36
+        },
+        {
+          "word": "up",
+          "start": 4.36,
+          "end": 4.6
+        },
+        {
+          "word": "the",
+          "start": 4.6,
+          "end": 4.74
+        },
+        {
+          "word": "heavy",
+          "start": 4.74,
+          "end": 4.94
+        },
+        {
+          "word": "box.",
+          "start": 4.94,
+          "end": 5.72
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_dab16068a02bea": {
+      "sha256": "69e8af9cced2be9e85f0767e2f3f1fbddaed8764fcae0eda300354200c557285",
+      "durationSeconds": 4.911,
+      "expectedText": "The kid’s friend and the kid’s sister both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's friend and the kid's sister both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.64
+        },
+        {
+          "word": "friend",
+          "start": 0.64,
+          "end": 0.82
+        },
+        {
+          "word": "and",
+          "start": 0.82,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "kid's",
+          "start": 1.24,
+          "end": 1.66
+        },
+        {
+          "word": "sister",
+          "start": 1.66,
+          "end": 1.9
+        },
+        {
+          "word": "both",
+          "start": 1.9,
+          "end": 2.22
+        },
+        {
+          "word": "see",
+          "start": 2.22,
+          "end": 2.56
+        },
+        {
+          "word": "that",
+          "start": 2.56,
+          "end": 2.74
+        },
+        {
+          "word": "the",
+          "start": 2.74,
+          "end": 2.86
+        },
+        {
+          "word": "kid",
+          "start": 2.86,
+          "end": 3.1
+        },
+        {
+          "word": "in",
+          "start": 3.1,
+          "end": 3.22
+        },
+        {
+          "word": "the",
+          "start": 3.22,
+          "end": 3.32
+        },
+        {
+          "word": "middle",
+          "start": 3.32,
+          "end": 3.56
+        },
+        {
+          "word": "is",
+          "start": 3.56,
+          "end": 3.74
+        },
+        {
+          "word": "sad.",
+          "start": 3.74,
+          "end": 4.9
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_bf13e05fc01489": {
+      "sha256": "6ba976f387e50a9f10691e925f96a09bb8d67e5afc4b8f0c6c65406af393be14",
+      "durationSeconds": 2.899575,
+      "expectedText": "The kid’s friend or the kid’s sister?",
+      "recognizedText": "the kid's friend or the kid's sister.",
+      "words": [
+        {
+          "word": "the",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "friend",
+          "start": 0.62,
+          "end": 0.8
+        },
+        {
+          "word": "or",
+          "start": 0.8,
+          "end": 1.2
+        },
+        {
+          "word": "the",
+          "start": 1.2,
+          "end": 1.32
+        },
+        {
+          "word": "kid's",
+          "start": 1.32,
+          "end": 1.7
+        },
+        {
+          "word": "sister.",
+          "start": 1.7,
+          "end": 2.42
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_4b984e0a9db29e": {
+      "sha256": "89c5b8831fccca35562c22a9b04258d224de2a4c4e57ac8b60ca3d2eb0647857",
+      "durationSeconds": 4.937125,
+      "expectedText": "The kid’s friend and the kid’s sister both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's friend and the kid's sister both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.58
+        },
+        {
+          "word": "friend",
+          "start": 0.58,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.6
+        },
+        {
+          "word": "sister",
+          "start": 1.6,
+          "end": 1.84
+        },
+        {
+          "word": "both",
+          "start": 1.84,
+          "end": 2.16
+        },
+        {
+          "word": "see",
+          "start": 2.16,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.74
+        },
+        {
+          "word": "the",
+          "start": 2.74,
+          "end": 2.84
+        },
+        {
+          "word": "kid",
+          "start": 2.84,
+          "end": 3.1
+        },
+        {
+          "word": "in",
+          "start": 3.1,
+          "end": 3.22
+        },
+        {
+          "word": "the",
+          "start": 3.22,
+          "end": 3.32
+        },
+        {
+          "word": "middle",
+          "start": 3.32,
+          "end": 3.54
+        },
+        {
+          "word": "is",
+          "start": 3.54,
+          "end": 3.74
+        },
+        {
+          "word": "hungry.",
+          "start": 3.74,
+          "end": 4.68
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_51bbafaa418075": {
+      "sha256": "387fc8ce9f4d3651b6ff7b048ba547523e3d78edb69046e6a6e2b027c0a3d3cc",
+      "durationSeconds": 6.11265,
+      "expectedText": "The kid’s friend and the kid’s sister both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid's friend and the kid's sister both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "friend",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.6
+        },
+        {
+          "word": "sister",
+          "start": 1.6,
+          "end": 1.86
+        },
+        {
+          "word": "both",
+          "start": 1.86,
+          "end": 2.16
+        },
+        {
+          "word": "see",
+          "start": 2.16,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.72
+        },
+        {
+          "word": "the",
+          "start": 2.72,
+          "end": 2.84
+        },
+        {
+          "word": "kid",
+          "start": 2.84,
+          "end": 3.08
+        },
+        {
+          "word": "in",
+          "start": 3.08,
+          "end": 3.22
+        },
+        {
+          "word": "the",
+          "start": 3.22,
+          "end": 3.3
+        },
+        {
+          "word": "middle",
+          "start": 3.3,
+          "end": 3.5
+        },
+        {
+          "word": "needs",
+          "start": 3.5,
+          "end": 3.78
+        },
+        {
+          "word": "help",
+          "start": 3.78,
+          "end": 4.06
+        },
+        {
+          "word": "picking",
+          "start": 4.06,
+          "end": 4.34
+        },
+        {
+          "word": "up",
+          "start": 4.34,
+          "end": 4.56
+        },
+        {
+          "word": "the",
+          "start": 4.56,
+          "end": 4.7
+        },
+        {
+          "word": "heavy",
+          "start": 4.7,
+          "end": 4.9
+        },
+        {
+          "word": "box.",
+          "start": 4.9,
+          "end": 5.68
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_28aef72d142846": {
+      "sha256": "6772f9be41ea1c8267937e4d414fa488aae0481d33efecc18e890152e5a2302c",
+      "durationSeconds": 5.224475,
+      "expectedText": "The kid’s best friend and the kid’s friend both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's best friend and the kid's friend both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid's",
+          "start": 0.26,
+          "end": 0.64
+        },
+        {
+          "word": "best",
+          "start": 0.64,
+          "end": 0.8
+        },
+        {
+          "word": "friend",
+          "start": 0.8,
+          "end": 1.18
+        },
+        {
+          "word": "and",
+          "start": 1.18,
+          "end": 1.46
+        },
+        {
+          "word": "the",
+          "start": 1.46,
+          "end": 1.56
+        },
+        {
+          "word": "kid's",
+          "start": 1.56,
+          "end": 1.94
+        },
+        {
+          "word": "friend",
+          "start": 1.94,
+          "end": 2.18
+        },
+        {
+          "word": "both",
+          "start": 2.18,
+          "end": 2.48
+        },
+        {
+          "word": "see",
+          "start": 2.48,
+          "end": 2.86
+        },
+        {
+          "word": "that",
+          "start": 2.86,
+          "end": 3.04
+        },
+        {
+          "word": "the",
+          "start": 3.04,
+          "end": 3.14
+        },
+        {
+          "word": "kid",
+          "start": 3.14,
+          "end": 3.4
+        },
+        {
+          "word": "in",
+          "start": 3.4,
+          "end": 3.52
+        },
+        {
+          "word": "the",
+          "start": 3.52,
+          "end": 3.62
+        },
+        {
+          "word": "middle",
+          "start": 3.62,
+          "end": 3.84
+        },
+        {
+          "word": "is",
+          "start": 3.84,
+          "end": 4.04
+        },
+        {
+          "word": "sad.",
+          "start": 4.04,
+          "end": 5.04
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_63acff1c75ec99": {
+      "sha256": "b6c15730296994c2b42c1447870ce4db4bb935c49cdbe9feb41eb4ad2eed02e4",
+      "durationSeconds": 3.056325,
+      "expectedText": "The kid’s best friend or the kid’s friend?",
+      "recognizedText": "The kid's best friend or the kid's friend.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "best",
+          "start": 0.62,
+          "end": 0.78
+        },
+        {
+          "word": "friend",
+          "start": 0.78,
+          "end": 1.18
+        },
+        {
+          "word": "or",
+          "start": 1.18,
+          "end": 1.5
+        },
+        {
+          "word": "the",
+          "start": 1.5,
+          "end": 1.62
+        },
+        {
+          "word": "kid's",
+          "start": 1.62,
+          "end": 1.96
+        },
+        {
+          "word": "friend.",
+          "start": 1.96,
+          "end": 2.62
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_90a02b1b4925af": {
+      "sha256": "113a73fed3afd0faa0406c8a22a175171dcd04fa46a08e38ed13d62477efb786",
+      "durationSeconds": 5.224475,
+      "expectedText": "The kid’s best friend and the kid’s friend both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's best friend and the kid's friend both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "best",
+          "start": 0.6,
+          "end": 0.74
+        },
+        {
+          "word": "friend",
+          "start": 0.74,
+          "end": 1.12
+        },
+        {
+          "word": "and",
+          "start": 1.12,
+          "end": 1.42
+        },
+        {
+          "word": "the",
+          "start": 1.42,
+          "end": 1.52
+        },
+        {
+          "word": "kid's",
+          "start": 1.52,
+          "end": 1.88
+        },
+        {
+          "word": "friend",
+          "start": 1.88,
+          "end": 2.12
+        },
+        {
+          "word": "both",
+          "start": 2.12,
+          "end": 2.42
+        },
+        {
+          "word": "see",
+          "start": 2.42,
+          "end": 2.8
+        },
+        {
+          "word": "that",
+          "start": 2.8,
+          "end": 3.0
+        },
+        {
+          "word": "the",
+          "start": 3.0,
+          "end": 3.12
+        },
+        {
+          "word": "kid",
+          "start": 3.12,
+          "end": 3.36
+        },
+        {
+          "word": "in",
+          "start": 3.36,
+          "end": 3.5
+        },
+        {
+          "word": "the",
+          "start": 3.5,
+          "end": 3.6
+        },
+        {
+          "word": "middle",
+          "start": 3.6,
+          "end": 3.82
+        },
+        {
+          "word": "is",
+          "start": 3.82,
+          "end": 4.02
+        },
+        {
+          "word": "hungry.",
+          "start": 4.02,
+          "end": 4.92
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_617b4530b167e6": {
+      "sha256": "665fa0946bb32f5bd1ca25b10525479dd0dcdbd2c55c90f63ef3eba28c8aa5ae",
+      "durationSeconds": 6.321625,
+      "expectedText": "The kid’s best friend and the kid’s friend both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid's best friend and the kid's friend both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "best",
+          "start": 0.6,
+          "end": 0.76
+        },
+        {
+          "word": "friend",
+          "start": 0.76,
+          "end": 1.12
+        },
+        {
+          "word": "and",
+          "start": 1.12,
+          "end": 1.4
+        },
+        {
+          "word": "the",
+          "start": 1.4,
+          "end": 1.5
+        },
+        {
+          "word": "kid's",
+          "start": 1.5,
+          "end": 1.86
+        },
+        {
+          "word": "friend",
+          "start": 1.86,
+          "end": 2.1
+        },
+        {
+          "word": "both",
+          "start": 2.1,
+          "end": 2.38
+        },
+        {
+          "word": "see",
+          "start": 2.38,
+          "end": 2.76
+        },
+        {
+          "word": "that",
+          "start": 2.76,
+          "end": 2.96
+        },
+        {
+          "word": "the",
+          "start": 2.96,
+          "end": 3.06
+        },
+        {
+          "word": "kid",
+          "start": 3.06,
+          "end": 3.3
+        },
+        {
+          "word": "in",
+          "start": 3.3,
+          "end": 3.42
+        },
+        {
+          "word": "the",
+          "start": 3.42,
+          "end": 3.52
+        },
+        {
+          "word": "middle",
+          "start": 3.52,
+          "end": 3.7
+        },
+        {
+          "word": "needs",
+          "start": 3.7,
+          "end": 3.98
+        },
+        {
+          "word": "help",
+          "start": 3.98,
+          "end": 4.26
+        },
+        {
+          "word": "picking",
+          "start": 4.26,
+          "end": 4.54
+        },
+        {
+          "word": "up",
+          "start": 4.54,
+          "end": 4.76
+        },
+        {
+          "word": "the",
+          "start": 4.76,
+          "end": 4.92
+        },
+        {
+          "word": "heavy",
+          "start": 4.92,
+          "end": 5.12
+        },
+        {
+          "word": "box.",
+          "start": 5.12,
+          "end": 5.88
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_cd39533d6adb09": {
+      "sha256": "c9fc5cd049b564843d1de92db7bdd2df7fa5dc177e1b49f6e10615b45766f21a",
+      "durationSeconds": 4.937125,
+      "expectedText": "The kid’s friend and the kid’s teacher both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's friend and the kid's teacher both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.64
+        },
+        {
+          "word": "friend",
+          "start": 0.64,
+          "end": 0.82
+        },
+        {
+          "word": "and",
+          "start": 0.82,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.24
+        },
+        {
+          "word": "kid's",
+          "start": 1.24,
+          "end": 1.6
+        },
+        {
+          "word": "teacher",
+          "start": 1.6,
+          "end": 1.82
+        },
+        {
+          "word": "both",
+          "start": 1.82,
+          "end": 2.22
+        },
+        {
+          "word": "see",
+          "start": 2.22,
+          "end": 2.6
+        },
+        {
+          "word": "that",
+          "start": 2.6,
+          "end": 2.78
+        },
+        {
+          "word": "the",
+          "start": 2.78,
+          "end": 2.88
+        },
+        {
+          "word": "kid",
+          "start": 2.88,
+          "end": 3.12
+        },
+        {
+          "word": "in",
+          "start": 3.12,
+          "end": 3.26
+        },
+        {
+          "word": "the",
+          "start": 3.26,
+          "end": 3.36
+        },
+        {
+          "word": "middle",
+          "start": 3.36,
+          "end": 3.58
+        },
+        {
+          "word": "is",
+          "start": 3.58,
+          "end": 3.76
+        },
+        {
+          "word": "sad.",
+          "start": 3.76,
+          "end": 4.74
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_da5e536fe4322e": {
+      "sha256": "3c75fa4ecf98c6ea41c680b0646a1b2e5e82afaee8eeb21115ff02b70b5f552c",
+      "durationSeconds": 2.87345,
+      "expectedText": "The kid’s friend or the kid’s teacher?",
+      "recognizedText": "the kid's friend or the kid's teacher.",
+      "words": [
+        {
+          "word": "the",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "friend",
+          "start": 0.62,
+          "end": 0.82
+        },
+        {
+          "word": "or",
+          "start": 0.82,
+          "end": 1.2
+        },
+        {
+          "word": "the",
+          "start": 1.2,
+          "end": 1.32
+        },
+        {
+          "word": "kid's",
+          "start": 1.32,
+          "end": 1.7
+        },
+        {
+          "word": "teacher.",
+          "start": 1.7,
+          "end": 2.42
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_0375d4a8a6fcc8": {
+      "sha256": "c89b9d869ac336347e67c2543efa24c59cd01095b49050021542bb44be729637",
+      "durationSeconds": 4.989375,
+      "expectedText": "The kid’s friend and the kid’s teacher both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's friend and the kid's teacher both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "friend",
+          "start": 0.6,
+          "end": 0.8
+        },
+        {
+          "word": "and",
+          "start": 0.8,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.58
+        },
+        {
+          "word": "teacher",
+          "start": 1.58,
+          "end": 1.82
+        },
+        {
+          "word": "both",
+          "start": 1.82,
+          "end": 2.2
+        },
+        {
+          "word": "see",
+          "start": 2.2,
+          "end": 2.56
+        },
+        {
+          "word": "that",
+          "start": 2.56,
+          "end": 2.74
+        },
+        {
+          "word": "the",
+          "start": 2.74,
+          "end": 2.86
+        },
+        {
+          "word": "kid",
+          "start": 2.86,
+          "end": 3.12
+        },
+        {
+          "word": "in",
+          "start": 3.12,
+          "end": 3.24
+        },
+        {
+          "word": "the",
+          "start": 3.24,
+          "end": 3.34
+        },
+        {
+          "word": "middle",
+          "start": 3.34,
+          "end": 3.58
+        },
+        {
+          "word": "is",
+          "start": 3.58,
+          "end": 3.76
+        },
+        {
+          "word": "hungry.",
+          "start": 3.76,
+          "end": 4.76
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_935dd47d341b29": {
+      "sha256": "c3b61663fe37af2d97740b314f109f87a141badabdd0a1c6a9154f3bd392b4ad",
+      "durationSeconds": 6.138775,
+      "expectedText": "The kid’s friend and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid's friend and the kid's teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "friend",
+          "start": 0.6,
+          "end": 0.8
+        },
+        {
+          "word": "and",
+          "start": 0.8,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.56
+        },
+        {
+          "word": "teacher",
+          "start": 1.56,
+          "end": 1.78
+        },
+        {
+          "word": "both",
+          "start": 1.78,
+          "end": 2.18
+        },
+        {
+          "word": "see",
+          "start": 2.18,
+          "end": 2.54
+        },
+        {
+          "word": "that",
+          "start": 2.54,
+          "end": 2.74
+        },
+        {
+          "word": "the",
+          "start": 2.74,
+          "end": 2.86
+        },
+        {
+          "word": "kid",
+          "start": 2.86,
+          "end": 3.12
+        },
+        {
+          "word": "in",
+          "start": 3.12,
+          "end": 3.22
+        },
+        {
+          "word": "the",
+          "start": 3.22,
+          "end": 3.32
+        },
+        {
+          "word": "middle",
+          "start": 3.32,
+          "end": 3.5
+        },
+        {
+          "word": "needs",
+          "start": 3.5,
+          "end": 3.78
+        },
+        {
+          "word": "help",
+          "start": 3.78,
+          "end": 4.08
+        },
+        {
+          "word": "picking",
+          "start": 4.08,
+          "end": 4.36
+        },
+        {
+          "word": "up",
+          "start": 4.36,
+          "end": 4.58
+        },
+        {
+          "word": "the",
+          "start": 4.58,
+          "end": 4.72
+        },
+        {
+          "word": "heavy",
+          "start": 4.72,
+          "end": 4.92
+        },
+        {
+          "word": "box.",
+          "start": 4.92,
+          "end": 5.68
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_364976c91da2b4": {
+      "sha256": "53c10575cda320f9654fc372dcc9f0edc033f81426600ce571a9322800d2be34",
+      "durationSeconds": 4.858775,
+      "expectedText": "The kid’s sister and the kid’s mom both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's sister and the kid's mom both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "sister",
+          "start": 0.62,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.22
+        },
+        {
+          "word": "the",
+          "start": 1.22,
+          "end": 1.32
+        },
+        {
+          "word": "kid's",
+          "start": 1.32,
+          "end": 1.68
+        },
+        {
+          "word": "mom",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "word": "both",
+          "start": 1.86,
+          "end": 2.2
+        },
+        {
+          "word": "see",
+          "start": 2.2,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.72
+        },
+        {
+          "word": "the",
+          "start": 2.72,
+          "end": 2.82
+        },
+        {
+          "word": "kid",
+          "start": 2.82,
+          "end": 3.06
+        },
+        {
+          "word": "in",
+          "start": 3.06,
+          "end": 3.18
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.52
+        },
+        {
+          "word": "is",
+          "start": 3.52,
+          "end": 3.7
+        },
+        {
+          "word": "sad.",
+          "start": 3.7,
+          "end": 4.64
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_f5d85c602610bb": {
+      "sha256": "671ab2447d2624911398de29e3c1f42d7653457a58d381087f9451262c562a75",
+      "durationSeconds": 2.821225,
+      "expectedText": "The kid’s sister or the kid’s mom?",
+      "recognizedText": "the kid's sister or the kid's mom.",
+      "words": [
+        {
+          "word": "the",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "sister",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "or",
+          "start": 0.78,
+          "end": 1.26
+        },
+        {
+          "word": "the",
+          "start": 1.26,
+          "end": 1.4
+        },
+        {
+          "word": "kid's",
+          "start": 1.4,
+          "end": 1.78
+        },
+        {
+          "word": "mom.",
+          "start": 1.78,
+          "end": 2.4
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_c5470166cd0fdd": {
+      "sha256": "4618e70e19739e052915eb8a4c8f32883563ecc92893a5a4584401d119027ee8",
+      "durationSeconds": 4.83265,
+      "expectedText": "The kid’s sister and the kid’s mom both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's sister and the kid's mom both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.58
+        },
+        {
+          "word": "sister",
+          "start": 0.58,
+          "end": 0.72
+        },
+        {
+          "word": "and",
+          "start": 0.72,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "kid's",
+          "start": 1.24,
+          "end": 1.6
+        },
+        {
+          "word": "mom",
+          "start": 1.6,
+          "end": 1.78
+        },
+        {
+          "word": "both",
+          "start": 1.78,
+          "end": 2.12
+        },
+        {
+          "word": "see",
+          "start": 2.12,
+          "end": 2.44
+        },
+        {
+          "word": "that",
+          "start": 2.44,
+          "end": 2.66
+        },
+        {
+          "word": "the",
+          "start": 2.66,
+          "end": 2.76
+        },
+        {
+          "word": "kid",
+          "start": 2.76,
+          "end": 3.02
+        },
+        {
+          "word": "in",
+          "start": 3.02,
+          "end": 3.14
+        },
+        {
+          "word": "the",
+          "start": 3.14,
+          "end": 3.24
+        },
+        {
+          "word": "middle",
+          "start": 3.24,
+          "end": 3.46
+        },
+        {
+          "word": "is",
+          "start": 3.46,
+          "end": 3.62
+        },
+        {
+          "word": "hungry.",
+          "start": 3.62,
+          "end": 4.62
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_556df3e538fe91": {
+      "sha256": "4ffe5fc4b251cc2b56c7a11aa6f7448b0198e4ea6a115c992c4d1b769a7348d6",
+      "durationSeconds": 6.034275,
+      "expectedText": "The kid’s sister and the kid’s mom both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid's sister and the kid's mom both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "sister",
+          "start": 0.6,
+          "end": 0.74
+        },
+        {
+          "word": "and",
+          "start": 0.74,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.58
+        },
+        {
+          "word": "mom",
+          "start": 1.58,
+          "end": 1.78
+        },
+        {
+          "word": "both",
+          "start": 1.78,
+          "end": 2.12
+        },
+        {
+          "word": "see",
+          "start": 2.12,
+          "end": 2.44
+        },
+        {
+          "word": "that",
+          "start": 2.44,
+          "end": 2.64
+        },
+        {
+          "word": "the",
+          "start": 2.64,
+          "end": 2.76
+        },
+        {
+          "word": "kid",
+          "start": 2.76,
+          "end": 3.0
+        },
+        {
+          "word": "in",
+          "start": 3.0,
+          "end": 3.12
+        },
+        {
+          "word": "the",
+          "start": 3.12,
+          "end": 3.22
+        },
+        {
+          "word": "middle",
+          "start": 3.22,
+          "end": 3.4
+        },
+        {
+          "word": "needs",
+          "start": 3.4,
+          "end": 3.68
+        },
+        {
+          "word": "help",
+          "start": 3.68,
+          "end": 3.96
+        },
+        {
+          "word": "picking",
+          "start": 3.96,
+          "end": 4.24
+        },
+        {
+          "word": "up",
+          "start": 4.24,
+          "end": 4.48
+        },
+        {
+          "word": "the",
+          "start": 4.48,
+          "end": 4.6
+        },
+        {
+          "word": "heavy",
+          "start": 4.6,
+          "end": 4.8
+        },
+        {
+          "word": "box.",
+          "start": 4.8,
+          "end": 5.58
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_6709b4c82624f7": {
+      "sha256": "76cb78e01e2bfbe24de8f76897962cd75176d0a0c133cc2c496cee3c638cbf85",
+      "durationSeconds": 5.041625,
+      "expectedText": "The kid’s teacher and the kid’s classmate both see that the kid in the middle is sad.",
+      "recognizedText": "The kids' teacher and the kids' classmate both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids'",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "teacher",
+          "start": 0.62,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.26
+        },
+        {
+          "word": "kids'",
+          "start": 1.26,
+          "end": 1.7
+        },
+        {
+          "word": "classmate",
+          "start": 1.7,
+          "end": 1.94
+        },
+        {
+          "word": "both",
+          "start": 1.94,
+          "end": 2.44
+        },
+        {
+          "word": "see",
+          "start": 2.44,
+          "end": 2.76
+        },
+        {
+          "word": "that",
+          "start": 2.76,
+          "end": 2.94
+        },
+        {
+          "word": "the",
+          "start": 2.94,
+          "end": 3.04
+        },
+        {
+          "word": "kid",
+          "start": 3.04,
+          "end": 3.28
+        },
+        {
+          "word": "in",
+          "start": 3.28,
+          "end": 3.4
+        },
+        {
+          "word": "the",
+          "start": 3.4,
+          "end": 3.5
+        },
+        {
+          "word": "middle",
+          "start": 3.5,
+          "end": 3.74
+        },
+        {
+          "word": "is",
+          "start": 3.74,
+          "end": 3.92
+        },
+        {
+          "word": "sad.",
+          "start": 3.92,
+          "end": 4.82
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_9df1d973f72403": {
+      "sha256": "d4d780674d7a57414dd581880af93f149cd60d7ffed5faaf6e015450adc0858f",
+      "durationSeconds": 3.186925,
+      "expectedText": "The kid’s teacher or the kid’s classmate?",
+      "recognizedText": "the kids teacher or the kids classmate.",
+      "words": [
+        {
+          "word": "the",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids",
+          "start": 0.24,
+          "end": 0.46
+        },
+        {
+          "word": "teacher",
+          "start": 0.46,
+          "end": 0.78
+        },
+        {
+          "word": "or",
+          "start": 0.78,
+          "end": 1.28
+        },
+        {
+          "word": "the",
+          "start": 1.28,
+          "end": 1.42
+        },
+        {
+          "word": "kids",
+          "start": 1.42,
+          "end": 1.7
+        },
+        {
+          "word": "classmate.",
+          "start": 1.7,
+          "end": 2.78
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_30e7f0c7ecf9b1": {
+      "sha256": "201608832f15be145c67fb89968eba9b3ffcea55f3de9e899737302c8165a78c",
+      "durationSeconds": 5.19835,
+      "expectedText": "The kid’s teacher and the kid’s classmate both see that the kid in the middle is hungry.",
+      "recognizedText": "The kids' teacher and the kids' classmate both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "kids'",
+          "start": 0.22,
+          "end": 0.58
+        },
+        {
+          "word": "teacher",
+          "start": 0.58,
+          "end": 0.72
+        },
+        {
+          "word": "and",
+          "start": 0.72,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "kids'",
+          "start": 1.24,
+          "end": 1.74
+        },
+        {
+          "word": "classmate",
+          "start": 1.74,
+          "end": 1.96
+        },
+        {
+          "word": "both",
+          "start": 1.96,
+          "end": 2.48
+        },
+        {
+          "word": "see",
+          "start": 2.48,
+          "end": 2.82
+        },
+        {
+          "word": "that",
+          "start": 2.82,
+          "end": 3.02
+        },
+        {
+          "word": "the",
+          "start": 3.02,
+          "end": 3.12
+        },
+        {
+          "word": "kid",
+          "start": 3.12,
+          "end": 3.38
+        },
+        {
+          "word": "in",
+          "start": 3.38,
+          "end": 3.5
+        },
+        {
+          "word": "the",
+          "start": 3.5,
+          "end": 3.6
+        },
+        {
+          "word": "middle",
+          "start": 3.6,
+          "end": 3.82
+        },
+        {
+          "word": "is",
+          "start": 3.82,
+          "end": 4.0
+        },
+        {
+          "word": "hungry.",
+          "start": 4.0,
+          "end": 4.84
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_d409c639ec080e": {
+      "sha256": "d31f830d0ca6c8dbc8e22beef47940c17b9a89fd78471c60cb20158c85b7b4e4",
+      "durationSeconds": 6.269375,
+      "expectedText": "The kid’s teacher and the kid’s classmate both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kids' teacher and the kids' classmate both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids'",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "teacher",
+          "start": 0.62,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.1
+        },
+        {
+          "word": "the",
+          "start": 1.1,
+          "end": 1.2
+        },
+        {
+          "word": "kids'",
+          "start": 1.2,
+          "end": 1.66
+        },
+        {
+          "word": "classmate",
+          "start": 1.66,
+          "end": 1.88
+        },
+        {
+          "word": "both",
+          "start": 1.88,
+          "end": 2.42
+        },
+        {
+          "word": "see",
+          "start": 2.42,
+          "end": 2.74
+        },
+        {
+          "word": "that",
+          "start": 2.74,
+          "end": 2.94
+        },
+        {
+          "word": "the",
+          "start": 2.94,
+          "end": 3.04
+        },
+        {
+          "word": "kid",
+          "start": 3.04,
+          "end": 3.28
+        },
+        {
+          "word": "in",
+          "start": 3.28,
+          "end": 3.4
+        },
+        {
+          "word": "the",
+          "start": 3.4,
+          "end": 3.5
+        },
+        {
+          "word": "middle",
+          "start": 3.5,
+          "end": 3.68
+        },
+        {
+          "word": "needs",
+          "start": 3.68,
+          "end": 3.96
+        },
+        {
+          "word": "help",
+          "start": 3.96,
+          "end": 4.24
+        },
+        {
+          "word": "picking",
+          "start": 4.24,
+          "end": 4.5
+        },
+        {
+          "word": "up",
+          "start": 4.5,
+          "end": 4.74
+        },
+        {
+          "word": "the",
+          "start": 4.74,
+          "end": 4.88
+        },
+        {
+          "word": "heavy",
+          "start": 4.88,
+          "end": 5.06
+        },
+        {
+          "word": "box.",
+          "start": 5.06,
+          "end": 5.84
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_9d7e4b8fff1081": {
+      "sha256": "642574e15c085c9e677cbd094aa305214439dc9776e49479d7555465c2f4241e",
+      "durationSeconds": 4.96325,
+      "expectedText": "The kid’s dad and the kid’s teacher both see that the kid in the middle is sad.",
+      "recognizedText": "The kids' dad and the kids' teacher both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids'",
+          "start": 0.26,
+          "end": 0.7
+        },
+        {
+          "word": "dad",
+          "start": 0.7,
+          "end": 0.86
+        },
+        {
+          "word": "and",
+          "start": 0.86,
+          "end": 1.18
+        },
+        {
+          "word": "the",
+          "start": 1.18,
+          "end": 1.26
+        },
+        {
+          "word": "kids'",
+          "start": 1.26,
+          "end": 1.66
+        },
+        {
+          "word": "teacher",
+          "start": 1.66,
+          "end": 1.84
+        },
+        {
+          "word": "both",
+          "start": 1.84,
+          "end": 2.28
+        },
+        {
+          "word": "see",
+          "start": 2.28,
+          "end": 2.64
+        },
+        {
+          "word": "that",
+          "start": 2.64,
+          "end": 2.8
+        },
+        {
+          "word": "the",
+          "start": 2.8,
+          "end": 2.9
+        },
+        {
+          "word": "kid",
+          "start": 2.9,
+          "end": 3.16
+        },
+        {
+          "word": "in",
+          "start": 3.16,
+          "end": 3.28
+        },
+        {
+          "word": "the",
+          "start": 3.28,
+          "end": 3.38
+        },
+        {
+          "word": "middle",
+          "start": 3.38,
+          "end": 3.62
+        },
+        {
+          "word": "is",
+          "start": 3.62,
+          "end": 3.78
+        },
+        {
+          "word": "sad.",
+          "start": 3.78,
+          "end": 4.76
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_54ae48d1154d78": {
+      "sha256": "44dc6bdb8952e20a3d6254bc4461ed0c8e43f6d82acee15d0062db77783afb25",
+      "durationSeconds": 2.768975,
+      "expectedText": "The kid’s dad or the kid’s teacher?",
+      "recognizedText": "The kids' dad or the kids' teacher.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids'",
+          "start": 0.24,
+          "end": 0.64
+        },
+        {
+          "word": "dad",
+          "start": 0.64,
+          "end": 0.84
+        },
+        {
+          "word": "or",
+          "start": 0.84,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.24
+        },
+        {
+          "word": "kids'",
+          "start": 1.24,
+          "end": 1.62
+        },
+        {
+          "word": "teacher.",
+          "start": 1.62,
+          "end": 2.32
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_b7516decb50c30": {
+      "sha256": "db72794eece94a1ef7b3c43e5d3b094fbd4fba26f5201aaa246f5bfe12e8cf54",
+      "durationSeconds": 4.96325,
+      "expectedText": "The kid’s dad and the kid’s teacher both see that the kid in the middle is hungry.",
+      "recognizedText": "The kids' dad and the kids' teacher both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids'",
+          "start": 0.24,
+          "end": 0.66
+        },
+        {
+          "word": "dad",
+          "start": 0.66,
+          "end": 0.84
+        },
+        {
+          "word": "and",
+          "start": 0.84,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kids'",
+          "start": 1.22,
+          "end": 1.62
+        },
+        {
+          "word": "teacher",
+          "start": 1.62,
+          "end": 1.8
+        },
+        {
+          "word": "both",
+          "start": 1.8,
+          "end": 2.2
+        },
+        {
+          "word": "see",
+          "start": 2.2,
+          "end": 2.56
+        },
+        {
+          "word": "that",
+          "start": 2.56,
+          "end": 2.76
+        },
+        {
+          "word": "the",
+          "start": 2.76,
+          "end": 2.86
+        },
+        {
+          "word": "kid",
+          "start": 2.86,
+          "end": 3.12
+        },
+        {
+          "word": "in",
+          "start": 3.12,
+          "end": 3.24
+        },
+        {
+          "word": "the",
+          "start": 3.24,
+          "end": 3.34
+        },
+        {
+          "word": "middle",
+          "start": 3.34,
+          "end": 3.58
+        },
+        {
+          "word": "is",
+          "start": 3.58,
+          "end": 3.76
+        },
+        {
+          "word": "hungry.",
+          "start": 3.76,
+          "end": 4.68
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_a2734f63c6ac24": {
+      "sha256": "834e19028a096a9763a2ad8dfd7bad705db79df2eba277b8ac5b7b977ba14cfb",
+      "durationSeconds": 6.11265,
+      "expectedText": "The kid’s dad and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kids' dad and the kids' teacher both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids'",
+          "start": 0.26,
+          "end": 0.68
+        },
+        {
+          "word": "dad",
+          "start": 0.68,
+          "end": 0.84
+        },
+        {
+          "word": "and",
+          "start": 0.84,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "word": "kids'",
+          "start": 1.2,
+          "end": 1.6
+        },
+        {
+          "word": "teacher",
+          "start": 1.6,
+          "end": 1.78
+        },
+        {
+          "word": "both",
+          "start": 1.78,
+          "end": 2.18
+        },
+        {
+          "word": "see",
+          "start": 2.18,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.72
+        },
+        {
+          "word": "the",
+          "start": 2.72,
+          "end": 2.82
+        },
+        {
+          "word": "kid",
+          "start": 2.82,
+          "end": 3.06
+        },
+        {
+          "word": "in",
+          "start": 3.06,
+          "end": 3.18
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.46
+        },
+        {
+          "word": "needs",
+          "start": 3.46,
+          "end": 3.74
+        },
+        {
+          "word": "help",
+          "start": 3.74,
+          "end": 4.04
+        },
+        {
+          "word": "picking",
+          "start": 4.04,
+          "end": 4.32
+        },
+        {
+          "word": "up",
+          "start": 4.32,
+          "end": 4.56
+        },
+        {
+          "word": "the",
+          "start": 4.56,
+          "end": 4.7
+        },
+        {
+          "word": "heavy",
+          "start": 4.7,
+          "end": 4.9
+        },
+        {
+          "word": "box.",
+          "start": 4.9,
+          "end": 5.68
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_25c5209c493461": {
+      "sha256": "639c663af34d42c2feb59fb09b28eae9d0167cf26a7f01f2fca6c87dca770991",
+      "durationSeconds": 4.858775,
+      "expectedText": "The kid’s friend and the kid’s brother both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's friend and the kid's brother both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.64
+        },
+        {
+          "word": "friend",
+          "start": 0.64,
+          "end": 0.82
+        },
+        {
+          "word": "and",
+          "start": 0.82,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "kid's",
+          "start": 1.24,
+          "end": 1.6
+        },
+        {
+          "word": "brother",
+          "start": 1.6,
+          "end": 1.8
+        },
+        {
+          "word": "both",
+          "start": 1.8,
+          "end": 2.18
+        },
+        {
+          "word": "see",
+          "start": 2.18,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.7
+        },
+        {
+          "word": "the",
+          "start": 2.7,
+          "end": 2.8
+        },
+        {
+          "word": "kid",
+          "start": 2.8,
+          "end": 3.06
+        },
+        {
+          "word": "in",
+          "start": 3.06,
+          "end": 3.16
+        },
+        {
+          "word": "the",
+          "start": 3.16,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.5
+        },
+        {
+          "word": "is",
+          "start": 3.5,
+          "end": 3.7
+        },
+        {
+          "word": "sad.",
+          "start": 3.7,
+          "end": 4.84
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_763937b1398b4f": {
+      "sha256": "5bbe3c6a6f13444b2bc61a8125f5b1409ae9f6fb3ebdbc49ef9a7478168c4e82",
+      "durationSeconds": 2.821225,
+      "expectedText": "The kid’s friend or the kid’s brother?",
+      "recognizedText": "the kid's friend or the kid's brother.",
+      "words": [
+        {
+          "word": "the",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.62
+        },
+        {
+          "word": "friend",
+          "start": 0.62,
+          "end": 0.8
+        },
+        {
+          "word": "or",
+          "start": 0.8,
+          "end": 1.2
+        },
+        {
+          "word": "the",
+          "start": 1.2,
+          "end": 1.34
+        },
+        {
+          "word": "kid's",
+          "start": 1.34,
+          "end": 1.66
+        },
+        {
+          "word": "brother.",
+          "start": 1.66,
+          "end": 2.42
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_28ee7c613f5560": {
+      "sha256": "46144b31f30e443899a8b1f033fe095df90d8d3b618772754b10c7fe301a7ba4",
+      "durationSeconds": 4.96325,
+      "expectedText": "The kid’s friend and the kid’s brother both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's friend and the kid's brother both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "friend",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.58
+        },
+        {
+          "word": "brother",
+          "start": 1.58,
+          "end": 1.8
+        },
+        {
+          "word": "both",
+          "start": 1.8,
+          "end": 2.16
+        },
+        {
+          "word": "see",
+          "start": 2.16,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.72
+        },
+        {
+          "word": "the",
+          "start": 2.72,
+          "end": 2.84
+        },
+        {
+          "word": "kid",
+          "start": 2.84,
+          "end": 3.1
+        },
+        {
+          "word": "in",
+          "start": 3.1,
+          "end": 3.22
+        },
+        {
+          "word": "the",
+          "start": 3.22,
+          "end": 3.32
+        },
+        {
+          "word": "middle",
+          "start": 3.32,
+          "end": 3.56
+        },
+        {
+          "word": "is",
+          "start": 3.56,
+          "end": 3.74
+        },
+        {
+          "word": "hungry.",
+          "start": 3.74,
+          "end": 4.72
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_c3fede9f6f0867": {
+      "sha256": "6d71cf4539baf643841a4f34465b6cedd3d63f1f9ce94d2876f3bd57192f51e7",
+      "durationSeconds": 6.086525,
+      "expectedText": "The kid’s friend and the kid’s brother both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid's friend and the kid's brother both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "friend",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.56
+        },
+        {
+          "word": "brother",
+          "start": 1.56,
+          "end": 1.78
+        },
+        {
+          "word": "both",
+          "start": 1.78,
+          "end": 2.14
+        },
+        {
+          "word": "see",
+          "start": 2.14,
+          "end": 2.48
+        },
+        {
+          "word": "that",
+          "start": 2.48,
+          "end": 2.68
+        },
+        {
+          "word": "the",
+          "start": 2.68,
+          "end": 2.8
+        },
+        {
+          "word": "kid",
+          "start": 2.8,
+          "end": 3.04
+        },
+        {
+          "word": "in",
+          "start": 3.04,
+          "end": 3.18
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.46
+        },
+        {
+          "word": "needs",
+          "start": 3.46,
+          "end": 3.76
+        },
+        {
+          "word": "help",
+          "start": 3.76,
+          "end": 4.02
+        },
+        {
+          "word": "picking",
+          "start": 4.02,
+          "end": 4.32
+        },
+        {
+          "word": "up",
+          "start": 4.32,
+          "end": 4.54
+        },
+        {
+          "word": "the",
+          "start": 4.54,
+          "end": 4.66
+        },
+        {
+          "word": "heavy",
+          "start": 4.66,
+          "end": 4.86
+        },
+        {
+          "word": "box.",
+          "start": 4.86,
+          "end": 5.62
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_7cf9152daa11df": {
+      "sha256": "227fbe2c68d808f751ff580885dd7ba88a192280d2f841023218180646ffa6d7",
+      "durationSeconds": 4.83265,
+      "expectedText": "The kid’s brother and the kid’s dad both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's brother and the kid's dad both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid's",
+          "start": 0.26,
+          "end": 0.6
+        },
+        {
+          "word": "brother",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.24
+        },
+        {
+          "word": "kid's",
+          "start": 1.24,
+          "end": 1.68
+        },
+        {
+          "word": "dad",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "word": "both",
+          "start": 1.86,
+          "end": 2.16
+        },
+        {
+          "word": "see",
+          "start": 2.16,
+          "end": 2.5
+        },
+        {
+          "word": "that",
+          "start": 2.5,
+          "end": 2.68
+        },
+        {
+          "word": "the",
+          "start": 2.68,
+          "end": 2.78
+        },
+        {
+          "word": "kid",
+          "start": 2.78,
+          "end": 3.04
+        },
+        {
+          "word": "in",
+          "start": 3.04,
+          "end": 3.16
+        },
+        {
+          "word": "the",
+          "start": 3.16,
+          "end": 3.26
+        },
+        {
+          "word": "middle",
+          "start": 3.26,
+          "end": 3.48
+        },
+        {
+          "word": "is",
+          "start": 3.48,
+          "end": 3.68
+        },
+        {
+          "word": "sad.",
+          "start": 3.68,
+          "end": 4.8
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_368aa5fa3ad5b4": {
+      "sha256": "83f1ac62778b8e5516cb9fecf2007897152a2b8caad686909c3491495cdedd79",
+      "durationSeconds": 2.821225,
+      "expectedText": "The kid’s brother or the kid’s dad?",
+      "recognizedText": "The kid's brother or the kid's dad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "brother",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": "or",
+          "start": 0.78,
+          "end": 1.24
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.38
+        },
+        {
+          "word": "kid's",
+          "start": 1.38,
+          "end": 1.78
+        },
+        {
+          "word": "dad.",
+          "start": 1.78,
+          "end": 2.4
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_0f98376dda3541": {
+      "sha256": "da93e3cd4493e6b5e6060bed825532af5490dad7582077dc9b359823fcbcd14d",
+      "durationSeconds": 4.911,
+      "expectedText": "The kid’s brother and the kid’s dad both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's brother and the kid's dad both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.56
+        },
+        {
+          "word": "brother",
+          "start": 0.56,
+          "end": 0.74
+        },
+        {
+          "word": "and",
+          "start": 0.74,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "word": "kid's",
+          "start": 1.2,
+          "end": 1.66
+        },
+        {
+          "word": "dad",
+          "start": 1.66,
+          "end": 1.84
+        },
+        {
+          "word": "both",
+          "start": 1.84,
+          "end": 2.14
+        },
+        {
+          "word": "see",
+          "start": 2.14,
+          "end": 2.5
+        },
+        {
+          "word": "that",
+          "start": 2.5,
+          "end": 2.7
+        },
+        {
+          "word": "the",
+          "start": 2.7,
+          "end": 2.82
+        },
+        {
+          "word": "kid",
+          "start": 2.82,
+          "end": 3.06
+        },
+        {
+          "word": "in",
+          "start": 3.06,
+          "end": 3.18
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.5
+        },
+        {
+          "word": "is",
+          "start": 3.5,
+          "end": 3.7
+        },
+        {
+          "word": "hungry.",
+          "start": 3.7,
+          "end": 4.6
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_08928f02674360": {
+      "sha256": "5ea9b6cd88e14e2c307305ab463bf7334b9299736124e208c76024320b4ce69f",
+      "durationSeconds": 6.034275,
+      "expectedText": "The kid’s brother and the kid’s dad both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kids brother and the kids dad both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids",
+          "start": 0.24,
+          "end": 0.46
+        },
+        {
+          "word": "brother",
+          "start": 0.46,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.08
+        },
+        {
+          "word": "the",
+          "start": 1.08,
+          "end": 1.18
+        },
+        {
+          "word": "kids",
+          "start": 1.18,
+          "end": 1.42
+        },
+        {
+          "word": "dad",
+          "start": 1.42,
+          "end": 1.8
+        },
+        {
+          "word": "both",
+          "start": 1.8,
+          "end": 2.12
+        },
+        {
+          "word": "see",
+          "start": 2.12,
+          "end": 2.44
+        },
+        {
+          "word": "that",
+          "start": 2.44,
+          "end": 2.64
+        },
+        {
+          "word": "the",
+          "start": 2.64,
+          "end": 2.74
+        },
+        {
+          "word": "kid",
+          "start": 2.74,
+          "end": 2.98
+        },
+        {
+          "word": "in",
+          "start": 2.98,
+          "end": 3.12
+        },
+        {
+          "word": "the",
+          "start": 3.12,
+          "end": 3.2
+        },
+        {
+          "word": "middle",
+          "start": 3.2,
+          "end": 3.4
+        },
+        {
+          "word": "needs",
+          "start": 3.4,
+          "end": 3.68
+        },
+        {
+          "word": "help",
+          "start": 3.68,
+          "end": 3.96
+        },
+        {
+          "word": "picking",
+          "start": 3.96,
+          "end": 4.24
+        },
+        {
+          "word": "up",
+          "start": 4.24,
+          "end": 4.48
+        },
+        {
+          "word": "the",
+          "start": 4.48,
+          "end": 4.62
+        },
+        {
+          "word": "heavy",
+          "start": 4.62,
+          "end": 4.82
+        },
+        {
+          "word": "box.",
+          "start": 4.82,
+          "end": 5.56
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_50ca24af00a829": {
+      "sha256": "fd72d76a4ef1e43e880b3376c098df0c379438dc645c3b8e84951e638b7b5182",
+      "durationSeconds": 4.83265,
+      "expectedText": "The kid’s mom and the kid’s dad both see that the kid in the middle is sad.",
+      "recognizedText": "The kids mom and the kids dad both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "word": "mom",
+          "start": 0.5,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "kids",
+          "start": 1.24,
+          "end": 1.48
+        },
+        {
+          "word": "dad",
+          "start": 1.48,
+          "end": 1.88
+        },
+        {
+          "word": "both",
+          "start": 1.88,
+          "end": 2.18
+        },
+        {
+          "word": "see",
+          "start": 2.18,
+          "end": 2.52
+        },
+        {
+          "word": "that",
+          "start": 2.52,
+          "end": 2.7
+        },
+        {
+          "word": "the",
+          "start": 2.7,
+          "end": 2.8
+        },
+        {
+          "word": "kid",
+          "start": 2.8,
+          "end": 3.06
+        },
+        {
+          "word": "in",
+          "start": 3.06,
+          "end": 3.18
+        },
+        {
+          "word": "the",
+          "start": 3.18,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.5
+        },
+        {
+          "word": "is",
+          "start": 3.5,
+          "end": 3.68
+        },
+        {
+          "word": "sad.",
+          "start": 3.68,
+          "end": 4.64
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_21cfa44f8337e1": {
+      "sha256": "23684dcdca55d1cfe0d3090dfd08c15119c1541be7714d0390ec9d21cdefd53b",
+      "durationSeconds": 2.664475,
+      "expectedText": "The kid’s mom or the kid’s dad?",
+      "recognizedText": "The kids mom or the kids dad?",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids",
+          "start": 0.26,
+          "end": 0.48
+        },
+        {
+          "word": "mom",
+          "start": 0.48,
+          "end": 0.78
+        },
+        {
+          "word": "or",
+          "start": 0.78,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.26
+        },
+        {
+          "word": "kids",
+          "start": 1.26,
+          "end": 1.46
+        },
+        {
+          "word": "dad?",
+          "start": 1.46,
+          "end": 2.24
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_dc177e8b699b59": {
+      "sha256": "fcfae18de7419aeec29e432fc9313c8863b06384c53233d110124f65d640f482",
+      "durationSeconds": 4.8849,
+      "expectedText": "The kid’s mom and the kid’s dad both see that the kid in the middle is hungry.",
+      "recognizedText": "The kids' mom and the kids' dad both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids'",
+          "start": 0.26,
+          "end": 0.64
+        },
+        {
+          "word": "mom",
+          "start": 0.64,
+          "end": 0.78
+        },
+        {
+          "word": "and",
+          "start": 0.78,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "word": "kids'",
+          "start": 1.2,
+          "end": 1.72
+        },
+        {
+          "word": "dad",
+          "start": 1.72,
+          "end": 1.86
+        },
+        {
+          "word": "both",
+          "start": 1.86,
+          "end": 2.16
+        },
+        {
+          "word": "see",
+          "start": 2.16,
+          "end": 2.5
+        },
+        {
+          "word": "that",
+          "start": 2.5,
+          "end": 2.68
+        },
+        {
+          "word": "the",
+          "start": 2.68,
+          "end": 2.78
+        },
+        {
+          "word": "kid",
+          "start": 2.78,
+          "end": 3.04
+        },
+        {
+          "word": "in",
+          "start": 3.04,
+          "end": 3.16
+        },
+        {
+          "word": "the",
+          "start": 3.16,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.5
+        },
+        {
+          "word": "is",
+          "start": 3.5,
+          "end": 3.68
+        },
+        {
+          "word": "hungry.",
+          "start": 3.68,
+          "end": 4.38
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_c649a93e4e7937": {
+      "sha256": "4c274f3ac14e2c50ff3caaa90b0f8364b8519669b1b88c13b4ced32fbfb8160a",
+      "durationSeconds": 6.034275,
+      "expectedText": "The kid’s mom and the kid’s dad both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kids' mom and the kids' dad both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids'",
+          "start": 0.26,
+          "end": 0.66
+        },
+        {
+          "word": "mom",
+          "start": 0.66,
+          "end": 0.82
+        },
+        {
+          "word": "and",
+          "start": 0.82,
+          "end": 1.1
+        },
+        {
+          "word": "the",
+          "start": 1.1,
+          "end": 1.18
+        },
+        {
+          "word": "kids'",
+          "start": 1.18,
+          "end": 1.64
+        },
+        {
+          "word": "dad",
+          "start": 1.64,
+          "end": 1.82
+        },
+        {
+          "word": "both",
+          "start": 1.82,
+          "end": 2.12
+        },
+        {
+          "word": "see",
+          "start": 2.12,
+          "end": 2.44
+        },
+        {
+          "word": "that",
+          "start": 2.44,
+          "end": 2.64
+        },
+        {
+          "word": "the",
+          "start": 2.64,
+          "end": 2.74
+        },
+        {
+          "word": "kid",
+          "start": 2.74,
+          "end": 2.98
+        },
+        {
+          "word": "in",
+          "start": 2.98,
+          "end": 3.1
+        },
+        {
+          "word": "the",
+          "start": 3.1,
+          "end": 3.2
+        },
+        {
+          "word": "middle",
+          "start": 3.2,
+          "end": 3.38
+        },
+        {
+          "word": "needs",
+          "start": 3.38,
+          "end": 3.66
+        },
+        {
+          "word": "help",
+          "start": 3.66,
+          "end": 3.96
+        },
+        {
+          "word": "picking",
+          "start": 3.96,
+          "end": 4.26
+        },
+        {
+          "word": "up",
+          "start": 4.26,
+          "end": 4.48
+        },
+        {
+          "word": "the",
+          "start": 4.48,
+          "end": 4.64
+        },
+        {
+          "word": "heavy",
+          "start": 4.64,
+          "end": 4.84
+        },
+        {
+          "word": "box.",
+          "start": 4.84,
+          "end": 5.6
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_ea528b92f0808a": {
+      "sha256": "fd352c4bfbd2956cff6c28a0605ede3532f91640d5ad7a62f64ca8b4f83818c4",
+      "durationSeconds": 4.96325,
+      "expectedText": "The kid’s brother and the kid’s sister both see that the kid in the middle is sad.",
+      "recognizedText": "The kid's brother and the kid's sister both see that the kid in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "brother",
+          "start": 0.6,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.18
+        },
+        {
+          "word": "the",
+          "start": 1.18,
+          "end": 1.3
+        },
+        {
+          "word": "kid's",
+          "start": 1.3,
+          "end": 1.7
+        },
+        {
+          "word": "sister",
+          "start": 1.7,
+          "end": 1.92
+        },
+        {
+          "word": "both",
+          "start": 1.92,
+          "end": 2.28
+        },
+        {
+          "word": "see",
+          "start": 2.28,
+          "end": 2.62
+        },
+        {
+          "word": "that",
+          "start": 2.62,
+          "end": 2.8
+        },
+        {
+          "word": "the",
+          "start": 2.8,
+          "end": 2.92
+        },
+        {
+          "word": "kid",
+          "start": 2.92,
+          "end": 3.16
+        },
+        {
+          "word": "in",
+          "start": 3.16,
+          "end": 3.28
+        },
+        {
+          "word": "the",
+          "start": 3.28,
+          "end": 3.38
+        },
+        {
+          "word": "middle",
+          "start": 3.38,
+          "end": 3.6
+        },
+        {
+          "word": "is",
+          "start": 3.6,
+          "end": 3.8
+        },
+        {
+          "word": "sad.",
+          "start": 3.8,
+          "end": 4.94
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_5437bd467f6464": {
+      "sha256": "92a972fa16700f2324afd875a86aa9544c04df4a790ca88ecc30034bd24efe5a",
+      "durationSeconds": 2.899575,
+      "expectedText": "The kid’s brother or the kid’s sister?",
+      "recognizedText": "the kid's brother or the kid's sister.",
+      "words": [
+        {
+          "word": "the",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.58
+        },
+        {
+          "word": "brother",
+          "start": 0.58,
+          "end": 0.74
+        },
+        {
+          "word": "or",
+          "start": 0.74,
+          "end": 1.2
+        },
+        {
+          "word": "the",
+          "start": 1.2,
+          "end": 1.34
+        },
+        {
+          "word": "kid's",
+          "start": 1.34,
+          "end": 1.72
+        },
+        {
+          "word": "sister.",
+          "start": 1.72,
+          "end": 2.44
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_f52271817b5ee6": {
+      "sha256": "fc7b373f9f64aad4b811707f3f865972967bae383493885c7f75cf0d805cc326",
+      "durationSeconds": 5.041625,
+      "expectedText": "The kid’s brother and the kid’s sister both see that the kid in the middle is hungry.",
+      "recognizedText": "The kid's brother and the kid's sister both see that the kid in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.58
+        },
+        {
+          "word": "brother",
+          "start": 0.58,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.28
+        },
+        {
+          "word": "kid's",
+          "start": 1.28,
+          "end": 1.68
+        },
+        {
+          "word": "sister",
+          "start": 1.68,
+          "end": 1.9
+        },
+        {
+          "word": "both",
+          "start": 1.9,
+          "end": 2.28
+        },
+        {
+          "word": "see",
+          "start": 2.28,
+          "end": 2.64
+        },
+        {
+          "word": "that",
+          "start": 2.64,
+          "end": 2.84
+        },
+        {
+          "word": "the",
+          "start": 2.84,
+          "end": 2.94
+        },
+        {
+          "word": "kid",
+          "start": 2.94,
+          "end": 3.2
+        },
+        {
+          "word": "in",
+          "start": 3.2,
+          "end": 3.32
+        },
+        {
+          "word": "the",
+          "start": 3.32,
+          "end": 3.42
+        },
+        {
+          "word": "middle",
+          "start": 3.42,
+          "end": 3.64
+        },
+        {
+          "word": "is",
+          "start": 3.64,
+          "end": 3.84
+        },
+        {
+          "word": "hungry.",
+          "start": 3.84,
+          "end": 4.78
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_efe0aae6d2be89": {
+      "sha256": "be1d5163071960b345f5edd8847c4a37041cef131720541ae7c77c2ca7f57089",
+      "durationSeconds": 6.138775,
+      "expectedText": "The kid’s brother and the kid’s sister both see that the kid in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid's brother and the kid's sister both see that the kid in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kid's",
+          "start": 0.24,
+          "end": 0.6
+        },
+        {
+          "word": "brother",
+          "start": 0.6,
+          "end": 0.76
+        },
+        {
+          "word": "and",
+          "start": 0.76,
+          "end": 1.12
+        },
+        {
+          "word": "the",
+          "start": 1.12,
+          "end": 1.22
+        },
+        {
+          "word": "kid's",
+          "start": 1.22,
+          "end": 1.62
+        },
+        {
+          "word": "sister",
+          "start": 1.62,
+          "end": 1.88
+        },
+        {
+          "word": "both",
+          "start": 1.88,
+          "end": 2.18
+        },
+        {
+          "word": "see",
+          "start": 2.18,
+          "end": 2.54
+        },
+        {
+          "word": "that",
+          "start": 2.54,
+          "end": 2.76
+        },
+        {
+          "word": "the",
+          "start": 2.76,
+          "end": 2.88
+        },
+        {
+          "word": "kid",
+          "start": 2.88,
+          "end": 3.12
+        },
+        {
+          "word": "in",
+          "start": 3.12,
+          "end": 3.24
+        },
+        {
+          "word": "the",
+          "start": 3.24,
+          "end": 3.34
+        },
+        {
+          "word": "middle",
+          "start": 3.34,
+          "end": 3.52
+        },
+        {
+          "word": "needs",
+          "start": 3.52,
+          "end": 3.8
+        },
+        {
+          "word": "help",
+          "start": 3.8,
+          "end": 4.08
+        },
+        {
+          "word": "picking",
+          "start": 4.08,
+          "end": 4.38
+        },
+        {
+          "word": "up",
+          "start": 4.38,
+          "end": 4.6
+        },
+        {
+          "word": "the",
+          "start": 4.6,
+          "end": 4.72
+        },
+        {
+          "word": "heavy",
+          "start": 4.72,
+          "end": 4.94
+        },
+        {
+          "word": "box.",
+          "start": 4.94,
+          "end": 5.7
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_feccbdc438d0a1": {
+      "sha256": "02cefd70be4e1b2a81e09238950e95b4a5a5ab69502ca01879004685b8d6ec79",
+      "durationSeconds": 4.5453,
+      "expectedText": "The kid and the kid’s dad both see that the mom in the middle is sad.",
+      "recognizedText": "The kid and the kids dad both see that the mom in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.6
+        },
+        {
+          "word": "and",
+          "start": 0.6,
+          "end": 0.82
+        },
+        {
+          "word": "the",
+          "start": 0.82,
+          "end": 0.92
+        },
+        {
+          "word": "kids",
+          "start": 0.92,
+          "end": 1.18
+        },
+        {
+          "word": "dad",
+          "start": 1.18,
+          "end": 1.56
+        },
+        {
+          "word": "both",
+          "start": 1.56,
+          "end": 1.86
+        },
+        {
+          "word": "see",
+          "start": 1.86,
+          "end": 2.22
+        },
+        {
+          "word": "that",
+          "start": 2.22,
+          "end": 2.36
+        },
+        {
+          "word": "the",
+          "start": 2.36,
+          "end": 2.46
+        },
+        {
+          "word": "mom",
+          "start": 2.46,
+          "end": 2.68
+        },
+        {
+          "word": "in",
+          "start": 2.68,
+          "end": 2.9
+        },
+        {
+          "word": "the",
+          "start": 2.9,
+          "end": 3.0
+        },
+        {
+          "word": "middle",
+          "start": 3.0,
+          "end": 3.24
+        },
+        {
+          "word": "is",
+          "start": 3.24,
+          "end": 3.42
+        },
+        {
+          "word": "sad.",
+          "start": 3.42,
+          "end": 4.36
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_5b3ec8f4ac2d69": {
+      "sha256": "d5d31c9075846481c016766109b10c8255ab82067eeeed7ba9ace72e722c57e2",
+      "durationSeconds": 2.351,
+      "expectedText": "The kid or the kid’s dad?",
+      "recognizedText": "The kid or the kid's dad?",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.52
+        },
+        {
+          "word": "or",
+          "start": 0.52,
+          "end": 0.8
+        },
+        {
+          "word": "the",
+          "start": 0.8,
+          "end": 0.92
+        },
+        {
+          "word": "kid's",
+          "start": 0.92,
+          "end": 1.3
+        },
+        {
+          "word": "dad?",
+          "start": 1.3,
+          "end": 2.02
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_5d22a1f70fdd05": {
+      "sha256": "ad7b9fadbc44e48e8e08f1a3f5f018d7ad022daa5638fd00e1b54ca2dc2fd3b3",
+      "durationSeconds": 4.6759,
+      "expectedText": "The kid and the kid’s dad both see that the mom in the middle is hungry.",
+      "recognizedText": "The kid and the kids' dad both see that the mom in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.58
+        },
+        {
+          "word": "and",
+          "start": 0.58,
+          "end": 0.8
+        },
+        {
+          "word": "the",
+          "start": 0.8,
+          "end": 0.9
+        },
+        {
+          "word": "kids'",
+          "start": 0.9,
+          "end": 1.42
+        },
+        {
+          "word": "dad",
+          "start": 1.42,
+          "end": 1.52
+        },
+        {
+          "word": "both",
+          "start": 1.52,
+          "end": 1.86
+        },
+        {
+          "word": "see",
+          "start": 1.86,
+          "end": 2.22
+        },
+        {
+          "word": "that",
+          "start": 2.22,
+          "end": 2.4
+        },
+        {
+          "word": "the",
+          "start": 2.4,
+          "end": 2.5
+        },
+        {
+          "word": "mom",
+          "start": 2.5,
+          "end": 2.72
+        },
+        {
+          "word": "in",
+          "start": 2.72,
+          "end": 2.94
+        },
+        {
+          "word": "the",
+          "start": 2.94,
+          "end": 3.02
+        },
+        {
+          "word": "middle",
+          "start": 3.02,
+          "end": 3.26
+        },
+        {
+          "word": "is",
+          "start": 3.26,
+          "end": 3.46
+        },
+        {
+          "word": "hungry.",
+          "start": 3.46,
+          "end": 4.18
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_a1dd58d8119de6": {
+      "sha256": "62c06c71d752836988737cc7505213b8772c897cc14a470b31ea858b9e83c6f5",
+      "durationSeconds": 5.799175,
+      "expectedText": "The kid and the kid’s dad both see that the mom in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid and the kids' dad both see that the mom in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.56
+        },
+        {
+          "word": "and",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "the",
+          "start": 0.78,
+          "end": 0.9
+        },
+        {
+          "word": "kids'",
+          "start": 0.9,
+          "end": 1.4
+        },
+        {
+          "word": "dad",
+          "start": 1.4,
+          "end": 1.52
+        },
+        {
+          "word": "both",
+          "start": 1.52,
+          "end": 1.84
+        },
+        {
+          "word": "see",
+          "start": 1.84,
+          "end": 2.2
+        },
+        {
+          "word": "that",
+          "start": 2.2,
+          "end": 2.36
+        },
+        {
+          "word": "the",
+          "start": 2.36,
+          "end": 2.46
+        },
+        {
+          "word": "mom",
+          "start": 2.46,
+          "end": 2.7
+        },
+        {
+          "word": "in",
+          "start": 2.7,
+          "end": 2.92
+        },
+        {
+          "word": "the",
+          "start": 2.92,
+          "end": 3.0
+        },
+        {
+          "word": "middle",
+          "start": 3.0,
+          "end": 3.2
+        },
+        {
+          "word": "needs",
+          "start": 3.2,
+          "end": 3.5
+        },
+        {
+          "word": "help",
+          "start": 3.5,
+          "end": 3.8
+        },
+        {
+          "word": "picking",
+          "start": 3.8,
+          "end": 4.1
+        },
+        {
+          "word": "up",
+          "start": 4.1,
+          "end": 4.3
+        },
+        {
+          "word": "the",
+          "start": 4.3,
+          "end": 4.42
+        },
+        {
+          "word": "heavy",
+          "start": 4.42,
+          "end": 4.62
+        },
+        {
+          "word": "box.",
+          "start": 4.62,
+          "end": 5.36
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_f0ecb3fd3d995d": {
+      "sha256": "87bc4d29965d3d248935f9a3f912160a1ff38e48b02ccbc0229ff2e8e10387a7",
+      "durationSeconds": 4.519175,
+      "expectedText": "The kid’s mom and the kid both see that the dad in the middle is sad.",
+      "recognizedText": "The kid's mom and the kid both see that the dad in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid's",
+          "start": 0.26,
+          "end": 0.64
+        },
+        {
+          "word": "mom",
+          "start": 0.64,
+          "end": 0.8
+        },
+        {
+          "word": "and",
+          "start": 0.8,
+          "end": 1.14
+        },
+        {
+          "word": "the",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "kid",
+          "start": 1.24,
+          "end": 1.48
+        },
+        {
+          "word": "both",
+          "start": 1.48,
+          "end": 1.78
+        },
+        {
+          "word": "see",
+          "start": 1.78,
+          "end": 2.16
+        },
+        {
+          "word": "that",
+          "start": 2.16,
+          "end": 2.34
+        },
+        {
+          "word": "the",
+          "start": 2.34,
+          "end": 2.44
+        },
+        {
+          "word": "dad",
+          "start": 2.44,
+          "end": 2.72
+        },
+        {
+          "word": "in",
+          "start": 2.72,
+          "end": 2.9
+        },
+        {
+          "word": "the",
+          "start": 2.9,
+          "end": 2.98
+        },
+        {
+          "word": "middle",
+          "start": 2.98,
+          "end": 3.22
+        },
+        {
+          "word": "is",
+          "start": 3.22,
+          "end": 3.4
+        },
+        {
+          "word": "sad.",
+          "start": 3.4,
+          "end": 4.34
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_162b2c5fb4395c": {
+      "sha256": "a5eea684c360cce9c1b5caa5b57a92fb9d0837d0bee75e5f42b1cb068ea90c1f",
+      "durationSeconds": 2.40325,
+      "expectedText": "The kid’s mom or the kid?",
+      "recognizedText": "The kids mom or the kid?",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": "kids",
+          "start": 0.24,
+          "end": 0.46
+        },
+        {
+          "word": "mom",
+          "start": 0.46,
+          "end": 0.78
+        },
+        {
+          "word": "or",
+          "start": 0.78,
+          "end": 1.16
+        },
+        {
+          "word": "the",
+          "start": 1.16,
+          "end": 1.28
+        },
+        {
+          "word": "kid?",
+          "start": 1.28,
+          "end": 2.0
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_c6382eb96d2522": {
+      "sha256": "bd16d7b4252259d8292fbba9dd9b72625c7e6fcc671c9d5a683d06323f98ecb2",
+      "durationSeconds": 4.702025,
+      "expectedText": "The kid’s mom and the kid both see that the dad in the middle is hungry.",
+      "recognizedText": "The kid's mom and the kid both see that the dad in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid's",
+          "start": 0.26,
+          "end": 0.66
+        },
+        {
+          "word": "mom",
+          "start": 0.66,
+          "end": 0.82
+        },
+        {
+          "word": "and",
+          "start": 0.82,
+          "end": 1.18
+        },
+        {
+          "word": "the",
+          "start": 1.18,
+          "end": 1.28
+        },
+        {
+          "word": "kid",
+          "start": 1.28,
+          "end": 1.5
+        },
+        {
+          "word": "both",
+          "start": 1.5,
+          "end": 1.82
+        },
+        {
+          "word": "see",
+          "start": 1.82,
+          "end": 2.2
+        },
+        {
+          "word": "that",
+          "start": 2.2,
+          "end": 2.42
+        },
+        {
+          "word": "the",
+          "start": 2.42,
+          "end": 2.54
+        },
+        {
+          "word": "dad",
+          "start": 2.54,
+          "end": 2.8
+        },
+        {
+          "word": "in",
+          "start": 2.8,
+          "end": 2.96
+        },
+        {
+          "word": "the",
+          "start": 2.96,
+          "end": 3.04
+        },
+        {
+          "word": "middle",
+          "start": 3.04,
+          "end": 3.28
+        },
+        {
+          "word": "is",
+          "start": 3.28,
+          "end": 3.48
+        },
+        {
+          "word": "hungry.",
+          "start": 3.48,
+          "end": 4.2
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_6cf8598719ccb2": {
+      "sha256": "36b3babac20abbdd1e8f2b8651c618ec3eddc6745c17cf5ecb522788ccde3003",
+      "durationSeconds": 5.851425,
+      "expectedText": "The kid’s mom and the kid both see that the dad in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kids mom and the kid both see that the dad in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kids",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "word": "mom",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "word": "and",
+          "start": 0.8,
+          "end": 1.18
+        },
+        {
+          "word": "the",
+          "start": 1.18,
+          "end": 1.26
+        },
+        {
+          "word": "kid",
+          "start": 1.26,
+          "end": 1.48
+        },
+        {
+          "word": "both",
+          "start": 1.48,
+          "end": 1.78
+        },
+        {
+          "word": "see",
+          "start": 1.78,
+          "end": 2.14
+        },
+        {
+          "word": "that",
+          "start": 2.14,
+          "end": 2.36
+        },
+        {
+          "word": "the",
+          "start": 2.36,
+          "end": 2.48
+        },
+        {
+          "word": "dad",
+          "start": 2.48,
+          "end": 2.74
+        },
+        {
+          "word": "in",
+          "start": 2.74,
+          "end": 2.9
+        },
+        {
+          "word": "the",
+          "start": 2.9,
+          "end": 3.0
+        },
+        {
+          "word": "middle",
+          "start": 3.0,
+          "end": 3.2
+        },
+        {
+          "word": "needs",
+          "start": 3.2,
+          "end": 3.48
+        },
+        {
+          "word": "help",
+          "start": 3.48,
+          "end": 3.78
+        },
+        {
+          "word": "picking",
+          "start": 3.78,
+          "end": 4.08
+        },
+        {
+          "word": "up",
+          "start": 4.08,
+          "end": 4.3
+        },
+        {
+          "word": "the",
+          "start": 4.3,
+          "end": 4.44
+        },
+        {
+          "word": "heavy",
+          "start": 4.44,
+          "end": 4.64
+        },
+        {
+          "word": "box.",
+          "start": 4.64,
+          "end": 5.4
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_4448804d86bf49": {
+      "sha256": "231187040fac2517c66c4ad5fa9bd293d9322b8dc457d1e9e4da8256002752f6",
+      "durationSeconds": 4.83265,
+      "expectedText": "The kid and the teacher on the right both see that the teacher in the middle is sad.",
+      "recognizedText": "The kid and the teacher on the right both see that the teacher in the middle is sad.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.56
+        },
+        {
+          "word": "and",
+          "start": 0.56,
+          "end": 0.78
+        },
+        {
+          "word": "the",
+          "start": 0.78,
+          "end": 0.88
+        },
+        {
+          "word": "teacher",
+          "start": 0.88,
+          "end": 1.14
+        },
+        {
+          "word": "on",
+          "start": 1.14,
+          "end": 1.4
+        },
+        {
+          "word": "the",
+          "start": 1.4,
+          "end": 1.52
+        },
+        {
+          "word": "right",
+          "start": 1.52,
+          "end": 1.7
+        },
+        {
+          "word": "both",
+          "start": 1.7,
+          "end": 2.0
+        },
+        {
+          "word": "see",
+          "start": 2.0,
+          "end": 2.4
+        },
+        {
+          "word": "that",
+          "start": 2.4,
+          "end": 2.56
+        },
+        {
+          "word": "the",
+          "start": 2.56,
+          "end": 2.68
+        },
+        {
+          "word": "teacher",
+          "start": 2.68,
+          "end": 3.06
+        },
+        {
+          "word": "in",
+          "start": 3.06,
+          "end": 3.2
+        },
+        {
+          "word": "the",
+          "start": 3.2,
+          "end": 3.28
+        },
+        {
+          "word": "middle",
+          "start": 3.28,
+          "end": 3.52
+        },
+        {
+          "word": "is",
+          "start": 3.52,
+          "end": 3.68
+        },
+        {
+          "word": "sad.",
+          "start": 3.68,
+          "end": 4.64
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_84b7514f81df8c": {
+      "sha256": "e022f0f61e7a1282a5a557653f729a0d5b541a0bce53e4617dc93db18a411934",
+      "durationSeconds": 2.63835,
+      "expectedText": "The kid or the teacher on the right?",
+      "recognizedText": "The kid or the teacher on the right?",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.54
+        },
+        {
+          "word": "or",
+          "start": 0.54,
+          "end": 0.74
+        },
+        {
+          "word": "the",
+          "start": 0.74,
+          "end": 0.88
+        },
+        {
+          "word": "teacher",
+          "start": 0.88,
+          "end": 1.16
+        },
+        {
+          "word": "on",
+          "start": 1.16,
+          "end": 1.44
+        },
+        {
+          "word": "the",
+          "start": 1.44,
+          "end": 1.54
+        },
+        {
+          "word": "right?",
+          "start": 1.54,
+          "end": 2.32
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_94c58817477cd0": {
+      "sha256": "b916a4e01201902b360ac7b40043838a6a5485eb8e50ec81e2188b782a225acb",
+      "durationSeconds": 2.063675,
+      "expectedText": "The teacher on the right",
+      "recognizedText": "The teacher on the right.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "teacher",
+          "start": 0.26,
+          "end": 0.62
+        },
+        {
+          "word": "on",
+          "start": 0.62,
+          "end": 0.88
+        },
+        {
+          "word": "the",
+          "start": 0.88,
+          "end": 0.98
+        },
+        {
+          "word": "right.",
+          "start": 0.98,
+          "end": 2.06
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_95d2cb9bc0033e": {
+      "sha256": "ff1e979e9057ad5d3e02b49ad2ded39336b602080b78b81b236794c4f2040868",
+      "durationSeconds": 6.11265,
+      "expectedText": "How mean or not mean was the teacher on the right for not giving a hug to the sad teacher in the middle?",
+      "recognizedText": "How mean or not mean was the teacher on the right for not giving a hug to the sad teacher in the middle?",
+      "words": [
+        {
+          "word": "How",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "mean",
+          "start": 0.38,
+          "end": 0.62
+        },
+        {
+          "word": "or",
+          "start": 0.62,
+          "end": 0.86
+        },
+        {
+          "word": "not",
+          "start": 0.86,
+          "end": 1.12
+        },
+        {
+          "word": "mean",
+          "start": 1.12,
+          "end": 1.36
+        },
+        {
+          "word": "was",
+          "start": 1.36,
+          "end": 1.68
+        },
+        {
+          "word": "the",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "word": "teacher",
+          "start": 1.86,
+          "end": 2.18
+        },
+        {
+          "word": "on",
+          "start": 2.18,
+          "end": 2.4
+        },
+        {
+          "word": "the",
+          "start": 2.4,
+          "end": 2.5
+        },
+        {
+          "word": "right",
+          "start": 2.5,
+          "end": 2.72
+        },
+        {
+          "word": "for",
+          "start": 2.72,
+          "end": 2.94
+        },
+        {
+          "word": "not",
+          "start": 2.94,
+          "end": 3.1
+        },
+        {
+          "word": "giving",
+          "start": 3.1,
+          "end": 3.36
+        },
+        {
+          "word": "a",
+          "start": 3.36,
+          "end": 3.56
+        },
+        {
+          "word": "hug",
+          "start": 3.56,
+          "end": 3.8
+        },
+        {
+          "word": "to",
+          "start": 3.8,
+          "end": 4.0
+        },
+        {
+          "word": "the",
+          "start": 4.0,
+          "end": 4.1
+        },
+        {
+          "word": "sad",
+          "start": 4.1,
+          "end": 4.38
+        },
+        {
+          "word": "teacher",
+          "start": 4.38,
+          "end": 4.74
+        },
+        {
+          "word": "in",
+          "start": 4.74,
+          "end": 4.94
+        },
+        {
+          "word": "the",
+          "start": 4.94,
+          "end": 5.04
+        },
+        {
+          "word": "middle?",
+          "start": 5.04,
+          "end": 5.64
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_72dfebcbb52505": {
+      "sha256": "83325add572b407b4994567a1ad4f93a7924c929002cc9ea8356539685b8d763",
+      "durationSeconds": 4.8849,
+      "expectedText": "The kid and the teacher on the right both see that the teacher in the middle is hungry.",
+      "recognizedText": "The kid and the teacher on the right both see that the teacher in the middle is hungry.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.2418
+        },
+        {
+          "word": "kid",
+          "start": 0.2418,
+          "end": 0.5208
+        },
+        {
+          "word": "and",
+          "start": 0.5208,
+          "end": 0.744
+        },
+        {
+          "word": "the",
+          "start": 0.744,
+          "end": 0.8556
+        },
+        {
+          "word": "teacher",
+          "start": 0.8556,
+          "end": 1.0788
+        },
+        {
+          "word": "on",
+          "start": 1.0788,
+          "end": 1.3578
+        },
+        {
+          "word": "the",
+          "start": 1.3578,
+          "end": 1.488
+        },
+        {
+          "word": "right",
+          "start": 1.488,
+          "end": 1.6554
+        },
+        {
+          "word": "both",
+          "start": 1.6554,
+          "end": 1.9716
+        },
+        {
+          "word": "see",
+          "start": 1.9716,
+          "end": 2.3808
+        },
+        {
+          "word": "that",
+          "start": 2.3808,
+          "end": 2.5482
+        },
+        {
+          "word": "the",
+          "start": 2.5482,
+          "end": 2.6598
+        },
+        {
+          "word": "teacher",
+          "start": 2.6598,
+          "end": 3.0318
+        },
+        {
+          "word": "in",
+          "start": 3.0318,
+          "end": 3.1992
+        },
+        {
+          "word": "the",
+          "start": 3.1992,
+          "end": 3.2736
+        },
+        {
+          "word": "middle",
+          "start": 3.2736,
+          "end": 3.5154
+        },
+        {
+          "word": "is",
+          "start": 3.5154,
+          "end": 3.6828
+        },
+        {
+          "word": "hungry.",
+          "start": 3.6828,
+          "end": 4.5942
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_833a5cf65bbf40": {
+      "sha256": "89b61f4d803251c8629ce175df6bddcac605bd98cefd861e49a9f0ccc3aa0342",
+      "durationSeconds": 6.504475,
+      "expectedText": "How mean or not mean was the teacher on the right for not giving the hungry teacher in the middle strawberries?",
+      "recognizedText": "How mean or not mean was the teacher on the right for not giving the hungry teacher in the middle strawberries.",
+      "words": [
+        {
+          "word": "How",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "mean",
+          "start": 0.38,
+          "end": 0.62
+        },
+        {
+          "word": "or",
+          "start": 0.62,
+          "end": 0.86
+        },
+        {
+          "word": "not",
+          "start": 0.86,
+          "end": 1.12
+        },
+        {
+          "word": "mean",
+          "start": 1.12,
+          "end": 1.36
+        },
+        {
+          "word": "was",
+          "start": 1.36,
+          "end": 1.68
+        },
+        {
+          "word": "the",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "word": "teacher",
+          "start": 1.86,
+          "end": 2.2
+        },
+        {
+          "word": "on",
+          "start": 2.2,
+          "end": 2.42
+        },
+        {
+          "word": "the",
+          "start": 2.42,
+          "end": 2.52
+        },
+        {
+          "word": "right",
+          "start": 2.52,
+          "end": 2.78
+        },
+        {
+          "word": "for",
+          "start": 2.78,
+          "end": 3.04
+        },
+        {
+          "word": "not",
+          "start": 3.04,
+          "end": 3.22
+        },
+        {
+          "word": "giving",
+          "start": 3.22,
+          "end": 3.48
+        },
+        {
+          "word": "the",
+          "start": 3.48,
+          "end": 3.7
+        },
+        {
+          "word": "hungry",
+          "start": 3.7,
+          "end": 3.98
+        },
+        {
+          "word": "teacher",
+          "start": 3.98,
+          "end": 4.42
+        },
+        {
+          "word": "in",
+          "start": 4.42,
+          "end": 4.66
+        },
+        {
+          "word": "the",
+          "start": 4.66,
+          "end": 4.76
+        },
+        {
+          "word": "middle",
+          "start": 4.76,
+          "end": 5.0
+        },
+        {
+          "word": "strawberries.",
+          "start": 5.0,
+          "end": 6.1
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_6c96b5889a3646": {
+      "sha256": "21a61233a34460d72b3550ec3831fc0a4c9b4a3bbd67ca4115d9be07a9294f65",
+      "durationSeconds": 6.086525,
+      "expectedText": "The kid and the teacher on the right both see that the teacher in the middle needs help picking up the heavy box.",
+      "recognizedText": "The kid and the teacher on the right both see that the teacher in the middle needs help picking up the heavy box.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "kid",
+          "start": 0.26,
+          "end": 0.54
+        },
+        {
+          "word": "and",
+          "start": 0.54,
+          "end": 0.78
+        },
+        {
+          "word": "the",
+          "start": 0.78,
+          "end": 0.88
+        },
+        {
+          "word": "teacher",
+          "start": 0.88,
+          "end": 1.14
+        },
+        {
+          "word": "on",
+          "start": 1.14,
+          "end": 1.4
+        },
+        {
+          "word": "the",
+          "start": 1.4,
+          "end": 1.52
+        },
+        {
+          "word": "right",
+          "start": 1.52,
+          "end": 1.7
+        },
+        {
+          "word": "both",
+          "start": 1.7,
+          "end": 2.0
+        },
+        {
+          "word": "see",
+          "start": 2.0,
+          "end": 2.4
+        },
+        {
+          "word": "that",
+          "start": 2.4,
+          "end": 2.56
+        },
+        {
+          "word": "the",
+          "start": 2.56,
+          "end": 2.68
+        },
+        {
+          "word": "teacher",
+          "start": 2.68,
+          "end": 3.04
+        },
+        {
+          "word": "in",
+          "start": 3.04,
+          "end": 3.22
+        },
+        {
+          "word": "the",
+          "start": 3.22,
+          "end": 3.3
+        },
+        {
+          "word": "middle",
+          "start": 3.3,
+          "end": 3.48
+        },
+        {
+          "word": "needs",
+          "start": 3.48,
+          "end": 3.76
+        },
+        {
+          "word": "help",
+          "start": 3.76,
+          "end": 4.06
+        },
+        {
+          "word": "picking",
+          "start": 4.06,
+          "end": 4.34
+        },
+        {
+          "word": "up",
+          "start": 4.34,
+          "end": 4.56
+        },
+        {
+          "word": "the",
+          "start": 4.56,
+          "end": 4.7
+        },
+        {
+          "word": "heavy",
+          "start": 4.7,
+          "end": 4.9
+        },
+        {
+          "word": "box.",
+          "start": 4.9,
+          "end": 5.66
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
+    },
+    "evelyn_numbered_d3a637acadc755": {
+      "sha256": "ed0eec0f0ca7033ee632026b9a6cbe99660bd9a3921c4656d0f651cb6d3c7951",
+      "durationSeconds": 6.556725,
+      "expectedText": "How mean or not mean was the teacher on the right for not helping the teacher in the middle pick up the heavy box?",
+      "recognizedText": "How mean or not mean was the teacher on the right for not helping the teacher in the middle pick up the heavy box.",
+      "words": [
+        {
+          "word": "How",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "mean",
+          "start": 0.38,
+          "end": 0.62
+        },
+        {
+          "word": "or",
+          "start": 0.62,
+          "end": 0.86
+        },
+        {
+          "word": "not",
+          "start": 0.86,
+          "end": 1.14
+        },
+        {
+          "word": "mean",
+          "start": 1.14,
+          "end": 1.4
+        },
+        {
+          "word": "was",
+          "start": 1.4,
+          "end": 1.7
+        },
+        {
+          "word": "the",
+          "start": 1.7,
+          "end": 1.88
+        },
+        {
+          "word": "teacher",
+          "start": 1.88,
+          "end": 2.2
+        },
+        {
+          "word": "on",
+          "start": 2.2,
+          "end": 2.42
+        },
+        {
+          "word": "the",
+          "start": 2.42,
+          "end": 2.54
+        },
+        {
+          "word": "right",
+          "start": 2.54,
+          "end": 2.78
+        },
+        {
+          "word": "for",
+          "start": 2.78,
+          "end": 3.02
+        },
+        {
+          "word": "not",
+          "start": 3.02,
+          "end": 3.2
+        },
+        {
+          "word": "helping",
+          "start": 3.2,
+          "end": 3.46
+        },
+        {
+          "word": "the",
+          "start": 3.46,
+          "end": 3.72
+        },
+        {
+          "word": "teacher",
+          "start": 3.72,
+          "end": 4.06
+        },
+        {
+          "word": "in",
+          "start": 4.06,
+          "end": 4.26
+        },
+        {
+          "word": "the",
+          "start": 4.26,
+          "end": 4.34
+        },
+        {
+          "word": "middle",
+          "start": 4.34,
+          "end": 4.58
+        },
+        {
+          "word": "pick",
+          "start": 4.58,
+          "end": 4.86
+        },
+        {
+          "word": "up",
+          "start": 4.86,
+          "end": 5.02
+        },
+        {
+          "word": "the",
+          "start": 5.02,
+          "end": 5.16
+        },
+        {
+          "word": "heavy",
+          "start": 5.16,
+          "end": 5.36
+        },
+        {
+          "word": "box.",
+          "start": 5.36,
+          "end": 6.14
+        }
+      ],
+      "alignmentMethod": "Whisper cross-attention DTW cropped to decoded audio duration before alignment; nominal 20ms grid",
+      "alignmentValid": true,
+      "exactNormalizedWordMatch": true
     }
   },
   "reuseNote": "Verified existing hash-bound timestamps are preserved, including historical inactive entries. Newly reused exact-text ready option recordings copy their original timestamp entries without realignment.",
@@ -44398,5 +49833,10 @@
     "whisperExact": 78,
     "ctcExactForRemainder": 9,
     "exactWordSequence": 87
+  },
+  "numberedHasToTiming": {
+    "method": "Unprompted local Whisper base.en recognition and word timing on the new complete Evelyn recordings.",
+    "recordingsChecked": 60,
+    "exactWordSequence": 60
   }
 }

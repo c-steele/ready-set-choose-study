@@ -89,5 +89,62 @@
     throw new Error('Assignment schedule is incomplete.');
   }
 
-  return {version,forNumber,forCell};
+  // Native slides have two physical layouts (a/b versus c/d) and two color
+  // plans (a/c versus b/d). Accent values are sampled from the original art.
+  const trialPalettes = {
+    1:['ORANGE','#f2b13d','RED','#ed6e57'], 2:['ORANGE','#f2b13d','RED','#ed6e57'],
+    3:['PURPLE','#7b80f7','BLUE','#64d4ce'], 4:['PURPLE','#7b80f7','BLUE','#64d4ce'],
+    5:['GREEN','#81d653','YELLOW','#ffd100'], 6:['GREEN','#81d653','YELLOW','#ffd100'],
+    7:['PURPLE','#893df6','GREEN','#4ca98f'], 8:['RED','#a62b17','BLUE','#22528e'],
+    9:['GRAY','#a9a9a9','GREEN','#92902c'], 10:['GRAY','#a9a9a9','GREEN','#92902c'],
+    11:['BLUE','#8dd3fb','PINK','#f19ac8'], 12:['BLUE','#8dd3fb','PINK','#f19ac8'],
+    13:['BLUE','#1432f5','PINK','#eb52f7'], 14:['DEEP_PURPLE','#8e2d94','DEEP_PURPLE','#8e2d94']
+  };
+
+  function numberedPairing(source, trialId) {
+    const number = Number(trialId.slice(0,-1)), variant = trialId.slice(-1);
+    if (String(number)!==source.trialId.slice(0,-1) || !['a','b','c','d'].includes(variant)) {
+      throw new Error('Unrecognized rendition for ' + source.label + ': ' + trialId);
+    }
+    const colors = trialPalettes[number], colorIndex = ['a','c'].includes(variant) ? 0 : 2;
+    const reversed = 'ab'.includes(variant) !== 'ab'.includes(source.variant);
+    const pairing = {...source, trialId, variant, color:colors[colorIndex], visualHex:colors[colorIndex+1]};
+    const helpers = (reversed ? [...source.helpers].reverse() : source.helpers).map((actor,i)=>{
+      const side = i===0 ? 'left' : 'right';
+      return {...actor,side,description:actor.description.replace(/on the (left|right)/,'on the '+side)};
+    });
+    pairing.helpers = helpers;
+    const root = number===14 ? '../../assets/teacher_classmate/generated/trials/' :
+      '../chs-home-school-evelyn-v1/assets/home_school/foregrounds/';
+    const image = name => root+trialId+'/'+name+(number===14 ? '.svg' : '.png');
+    const images = {group:image('intro_01')};
+    // Each source introduces the kid first and then the other two characters
+    // in their physical left-to-right order, including stories with an adult recipient.
+    const actors = [helpers[0],pairing.recipient,helpers[1]];
+    const kid = actors.find(actor=>actor.role==='KID');
+    pairing.intros = [kid,...actors.filter(actor=>actor!==kid)].map((actor,i)=>{
+      const original = source.intros.find(intro=>intro.actorId===actor.id);
+      images[actor.id] = image('intro_0'+(i+2));
+      const text = number===4 && i>0 ? "This big one is this kid's teacher"+(i===2?' too.':'.') : original.sourceText;
+      return {...original,sourceText:text,description:actor.description,image:images[actor.id]};
+    });
+    pairing.careEvents = Object.fromEntries(Object.entries(source.careEvents).map(([care,event])=>[
+      care,{...event,image:image(care+(number===14?'_story':'_01'))}
+    ]));
+    images.need = pairing.careEvents.hug.image;
+    pairing.images = images;
+    pairing.sourceIntroOrder = pairing.intros.map(intro=>intro.actorId);
+    pairing.originalHelperOrder = helpers.map(actor=>actor.role);
+    const first = helpers[0].description;
+    const question = first.charAt(0).toUpperCase()+first.slice(1)+' or '+helpers[1].description+'?';
+    pairing.sourceHugQuestion = source.sourceHugQuestion.replace(/[^\n]+$/,question);
+    // Select the measured geometry for this arrangement of character sizes.
+    // Helpers keep their original identity when they change screen side.
+    if (pairing.recipient.isAdult) pairing.geometryLayout = helpers[0].isAdult ? 'family-dad-kid' : 'family-mom-kid';
+    else if (helpers[0].isAdult) pairing.geometryLayout = helpers[1].isAdult ? 'woman-mom-teacher' : 'woman-teacher-friend';
+    else pairing.geometryLayout = helpers[1].isAdult ? 'woman-teacher-classmate' : 'woman-sister-friend';
+    return pairing;
+  }
+
+  return {version,forNumber,forCell,numberedPairing};
 });

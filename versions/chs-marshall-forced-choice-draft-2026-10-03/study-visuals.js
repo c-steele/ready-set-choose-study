@@ -14,16 +14,24 @@
   // pixels of padding. These differ from introductory artwork for adult
   // recipients and their small-child helper; percentages use the 1920 × 840 crop.
   const needActorBounds={"woman-mom-teacher":{"recipient":[39.948,33.571,20,61.19],"helper1":[3.229,4.762,29.375,90],"helper2":[67.292,4.762,29.323,90]},"woman-sister-friend":{"recipient":[39.74,33.571,20,61.19],"helper1":[3.906,32.024,22.813,62.738],"helper2":[72.656,32.024,22.865,62.738]},"woman-bestfriend-friend":{"recipient":[39.74,33.571,20,61.19],"helper1":[3.906,32.024,22.813,62.738],"helper2":[72.656,32.024,22.865,62.738]},"woman-teacher-friend":{"recipient":[42.5,33.571,20,61.19],"helper1":[4.688,4.762,29.375,90],"helper2":[71.406,32.024,22.865,62.738]},"woman-mom-sister":{"recipient":[42.5,33.571,20,61.19],"helper1":[4.688,4.762,29.375,90],"helper2":[71.406,32.024,22.865,62.738]},"woman-teacher-classmate":{"recipient":[36.823,33.571,20,61.19],"helper1":[4.688,32.024,22.813,62.857],"helper2":[65.99,4.762,29.375,90]},"man-dad-teacher":{"recipient":[39.948,33.69,20,61.071],"helper1":[3.229,4.762,29.375,90],"helper2":[67.292,4.762,29.323,90]},"man-brother-friend":{"recipient":[39.74,33.571,20,61.19],"helper1":[3.906,32.024,22.813,62.738],"helper2":[72.656,32.024,22.865,62.738]},"man-bestfriend-friend":{"recipient":[39.74,33.571,20,61.19],"helper1":[3.906,32.024,22.813,62.738],"helper2":[72.656,32.024,22.865,62.738]},"man-teacher-friend":{"recipient":[42.5,33.571,20,61.19],"helper1":[4.688,4.762,29.375,90],"helper2":[71.406,32.024,22.865,62.738]},"man-dad-brother":{"recipient":[42.5,33.571,20,61.19],"helper1":[4.688,4.762,29.375,90],"helper2":[71.406,32.024,22.865,62.738]},"man-teacher-classmate":{"recipient":[36.823,33.571,20,61.19],"helper1":[4.688,32.024,22.813,62.857],"helper2":[65.99,4.762,29.375,90]},"family-mom-dad":{"recipient":[39.948,33.571,20,61.19],"helper1":[3.229,4.762,29.375,90],"helper2":[67.292,4.762,29.323,90]},"family-sister-brother":{"recipient":[39.74,33.571,20,61.19],"helper1":[3.906,32.024,22.813,62.738],"helper2":[72.708,32.024,22.813,62.738]},"family-dad-kid":{"recipient":[40.365,6.429,26.354,88.333],"helper1":[4.688,4.762,29.375,90],"helper2":[71.406,32.024,22.865,62.738]},"family-mom-kid":{"recipient":[33.594,5.952,26.354,88.81],"helper1":[4.531,32.024,22.813,62.738],"helper2":[65.625,4.762,29.375,90]},"family-teacher-kid":{"recipient":[40.365,6.429,26.354,88.333],"helper1":[4.688,4.762,29.375,90],"helper2":[71.406,32.024,22.865,62.738]},"family-teacher-classmate":{"recipient":[36.823,33.571,20,61.19],"helper1":[4.688,32.024,22.813,62.857],"helper2":[65.99,4.762,29.375,90]}};
+  function geometryActor(pairing,actorId){
+    if(!pairing.geometryLayout || actorId==='recipient') return actorId;
+    const helper=pairing.helpers.find(actor=>actor.id===actorId);
+    return helper ? (helper.side==='left' ? 'helper1' : 'helper2') : actorId;
+  }
   function actorBoundsFor(step,actorId){
     if(!step?.pairing||step.image!==step.pairing.images.need)return null;
-    const bounds=needActorBounds[step.pairing.id]?.[actorId];
+    const bounds=needActorBounds[step.pairing.geometryLayout || step.pairing.id]?.[geometryActor(step.pairing,actorId)];
     return bounds?bounds.slice():null;
   }
   function shouldLookAway(step){
     return Boolean(step?.pairing&&step.image===step.pairing.images.need&&(step.nonhelpingScene===true||/^(outcome(?:-summary)?|recall-.+|overall(?:-amount)?|evaluation-.+|compare)$/.test(step.localId)));
   }
   function eyesForPairing(pairing){
-    const geometry=eyeGeometry[typeof pairing==='string'?pairing:pairing?.id];
+    const layout=typeof pairing==='string' ? pairing : pairing?.geometryLayout || pairing?.id;
+    const physical=eyeGeometry[layout];
+    const geometry=pairing?.geometryLayout && physical ? Object.fromEntries(pairing.helpers.map(actor=>
+      [actor.id,physical[geometryActor(pairing,actor.id)]])) : physical;
     return geometry?JSON.parse(JSON.stringify(geometry)):null;
   }
   function nonhelpingEyeOverlay(step, overrideGeometry){
@@ -77,5 +85,5 @@
       <rect class="practice-actor-cue" data-narration-actor="practice-you" x="589" y="175" width="191" height="213" rx="8" aria-hidden="true"/>
     </svg>`;
   }
-  return {actorBoundsFor,shouldLookAway,eyesForPairing,nonhelpingEyeOverlay,liePracticeArtwork,paletteMatrix};
+  return {geometryActor,actorBoundsFor,shouldLookAway,eyesForPairing,nonhelpingEyeOverlay,liePracticeArtwork,paletteMatrix};
 });

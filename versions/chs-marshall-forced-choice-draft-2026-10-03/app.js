@@ -3,18 +3,6 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id), stage=$('stage'), jump=$('jump');
   const params=new URLSearchParams(location.search);
-  if(params.get('assign')==='random'){
-    if(!params.has('assignmentNumber')){
-      for(const [key, options] of [
-        ['set', ['woman', 'man', 'family']],
-        ['care', ['hug', 'food', 'help']],
-        ['questionOrder', ['will-first', 'has-to-first']]
-      ]){
-        if(!params.has(key))params.set(key, randomOption(options));
-      }
-    }
-    params.delete('assign');
-  }
   function randomOption(options){
     const limit=2 ** 32 - (2 ** 32 % options.length);
     const draw=new Uint32Array(1);
@@ -22,15 +10,40 @@
     return options[draw[0] % options.length];
   }
   const assignmentInput=$('assignment-number');
-  let storySeed=null;
-  function freshStorySeed(){return window.crypto.getRandomValues(new Uint32Array(1))[0];}
+  const roleSets=['woman','man','family'], careTypes=['hug','food','help'];
+  const visits=Array.from({length:24},(_,i)=>i+1);
+  function resolveLaunchPlan(){
+    if(params.has('assignment')) return ZoomAssignment.forNumber(params.get('assignment'));
+    const requestedSet=params.get('set');
+    const set=requestedSet && requestedSet!=='all' ? requestedSet : randomOption(roleSets);
+    let care=params.get('care') || randomOption(careTypes);
+    let visit=params.get('cellVisit') || randomOption(visits);
+    // Earlier preview links specified a within-set assignment and story seed.
+    if(params.has('assignmentNumber')){
+      const legacy=ObligationSession.resolveAssignment(set,'will-first',params.get('assignmentNumber'),care);
+      care=legacy.care;
+      if(!params.has('cellVisit'))visit=1+(legacy.assignmentNumber-1)%24;
+    }
+    if(params.has('storySeed') && !params.has('cellVisit')) visit=1+ObligationSession.parseStorySeed(params.get('storySeed'))%24;
+    return ZoomAssignment.forCell(set,care,visit);
+  }
+  function storePlan(plan){
+    assignmentInput.value=plan.number;
+    $('set-select').value=plan.set;
+    $('care-select').value=plan.care;
+    const url=new URL(location.href);
+    for(const key of ['storySeed','assignmentNumber','questionOrder','assign','practice','cellVisit']) url.searchParams.delete(key);
+    url.searchParams.set('assignment',plan.number);
+    url.searchParams.set('set',plan.set);
+    url.searchParams.set('care',plan.care);
+    window.history.replaceState(null,'',url);
+  }
   const chsBridge=window.MarshallCHSBridge;
   const standalone = window.parent === window;
-  const revisedEvaluations = window.revisedNarratedEvaluations;
-  const choiceBoxPreview = standalone && params.get('choiceBoxes') !== '0';
+  const choiceBoxPreview = params.get('choiceBoxes') !== '0';
   const slidePreview = standalone && params.get('slides') !== '0';
   document.body.classList.toggle('choice-box-preview', choiceBoxPreview);
-  const launchAtChoice = choiceBoxPreview && params.get('view') === 'child' && params.get('choicePreview') === '1';
+  const launchAtChoice = slidePreview && choiceBoxPreview && params.get('view') === 'child' && params.get('choicePreview') === '1';
   let childView=false,choiceConfirmation=null,correctFeedbackState=null,screenHeard=false;
   let session,steps,index=0,answers={},history=[],recallReplays={},wrong=null,optionReader=null,downloadUrl=null;
   let elapsed=0,started=null,timerUsed=false,incomplete=false,completed=false;
@@ -98,7 +111,7 @@
   // Measured from the unmodified final intro stimulus, inside the 1920 × 840 crop.
   const introActorBounds={"woman-mom-teacher":{"recipient":[38.49,31.667,23.125,63.452],"helper1":[3.073,4.405,29.688,90.714],"helper2":[67.135,4.405,29.635,90.714]},"woman-sister-friend":{"recipient":[38.281,31.667,23.125,63.452],"helper1":[3.75,31.667,23.125,63.452],"helper2":[72.552,31.667,23.125,63.452]},"woman-bestfriend-friend":{"recipient":[38.281,31.667,23.125,63.452],"helper1":[3.75,31.667,23.125,63.452],"helper2":[72.5,31.667,23.177,63.452]},"woman-teacher-friend":{"recipient":[41.094,31.667,23.125,63.452],"helper1":[4.531,4.405,29.688,90.714],"helper2":[71.25,31.667,23.177,63.452]},"woman-mom-sister":{"recipient":[41.094,31.667,23.125,63.452],"helper1":[4.531,4.405,29.688,90.714],"helper2":[71.25,31.667,23.177,63.452]},"woman-teacher-classmate":{"recipient":[35.26,31.667,23.177,63.452],"helper1":[4.531,31.667,23.177,63.452],"helper2":[65.833,4.405,29.688,90.714]},"man-dad-teacher":{"recipient":[38.49,31.667,23.125,63.452],"helper1":[3.073,4.405,29.688,90.714],"helper2":[67.135,4.405,29.635,90.714]},"man-brother-friend":{"recipient":[38.281,31.667,23.125,63.452],"helper1":[3.75,31.667,23.125,63.452],"helper2":[72.5,31.667,23.177,63.452]},"man-bestfriend-friend":{"recipient":[38.281,31.667,23.125,63.452],"helper1":[3.75,31.667,23.125,63.452],"helper2":[72.5,31.667,23.177,63.452]},"man-teacher-friend":{"recipient":[41.094,31.667,23.125,63.452],"helper1":[4.531,4.405,29.688,90.714],"helper2":[71.25,31.667,23.177,63.452]},"man-dad-brother":{"recipient":[41.094,31.667,23.125,63.452],"helper1":[4.531,4.405,29.688,90.714],"helper2":[71.25,31.667,23.177,63.452]},"man-teacher-classmate":{"recipient":[35.26,31.667,23.177,63.452],"helper1":[4.531,31.667,23.177,63.452],"helper2":[65.833,4.405,29.688,90.714]},"family-mom-dad":{"recipient":[38.49,31.667,23.125,63.452],"helper1":[3.073,4.405,29.688,90.714],"helper2":[67.135,4.405,29.635,90.714]},"family-sister-brother":{"recipient":[38.281,31.667,23.125,63.452],"helper1":[3.75,31.667,23.125,63.452],"helper2":[72.552,31.667,23.125,63.452]},"family-dad-kid":{"recipient":[38.49,4.405,27.031,90.714],"helper1":[4.531,4.405,29.688,90.714],"helper2":[65.521,4.405,28.906,90.714]},"family-mom-kid":{"recipient":[34.479,4.405,26.979,90.714],"helper1":[4.375,4.405,30.104,90.714],"helper2":[65.521,4.405,29.635,90.714]},"family-teacher-kid":{"recipient":[38.49,4.405,27.031,90.714],"helper1":[4.531,4.405,29.688,90.714],"helper2":[65.521,4.405,28.906,90.714]},"family-teacher-classmate":{"recipient":[35.26,31.667,23.177,63.452],"helper1":[4.531,31.667,23.177,63.452],"helper2":[65.833,4.405,29.688,90.714]}};
   function actorTargetStyle(s,actor){
-    const bounds=window.ObligationStudyVisuals?.actorBoundsFor(s,actor.id)||introActorBounds[s.pairing.id]?.[actor.id];
+    const bounds=window.ObligationStudyVisuals?.actorBoundsFor(s,actor.id)||introActorBounds[s.pairing.geometryLayout || s.pairing.id]?.[window.ObligationStudyVisuals.geometryActor(s.pairing,actor.id)];
     return bounds?` style="left:${bounds[0]}%;top:${bounds[1]}%;width:${bounds[2]}%;height:${bounds[3]}%"`:'';
   }
   function helperChoiceActors(s){
@@ -112,7 +125,7 @@
   // The standard targets fit the individual character above its label.
   function characterChoiceStyle(s,actor){
     if(choiceBoxPreview) return sideBoxStyle(actor);
-    const bounds=window.ObligationStudyVisuals?.actorBoundsFor(s,actor.id)||introActorBounds[s.pairing.id]?.[actor.id];
+    const bounds=window.ObligationStudyVisuals?.actorBoundsFor(s,actor.id)||introActorBounds[s.pairing.geometryLayout || s.pairing.id]?.[window.ObligationStudyVisuals.geometryActor(s.pairing,actor.id)];
     return bounds?` style="left:${bounds[0]}%;top:${bounds[1]}%;width:${bounds[2]}%;height:${bounds[3]-13.5}%"`:'';
   }
   const cueTokens=text=>(String(text).toLowerCase().replace(/[’‘']/g,'').match(/[\p{L}\p{N}]+/gu)||[]);
@@ -278,7 +291,7 @@
   function narrationIds(s){
     const map=narration.screenFor(s);
     if(wrong&&map.reminder)return [map.reminder,...(s.rereadAfterReminder?[map.prompt]:[])].filter(Boolean);
-    return [map.prompt].filter(Boolean);
+    return [map.prompt];
   }
   function gateNarration(locked){
     stage.querySelectorAll('[data-answer],[data-point],[data-read-options],#continue-check').forEach(b=>b.disabled=locked);
@@ -287,7 +300,7 @@
   }
   function stopNarration(){clearAutomaticAdvance();narrationRun?.cancel();narrationRun=null;narration.stop();narrationPlaying=false;clearSpokenCues();gateNarration(!screenHeard);$('stop-narration').disabled=true;syncChildControls();}
   function narrationStatus(){
-    const s=activeStep(),ids=[...narrationIds(s),...(!wrong&&s.choices&&!embeddedChoices(s)?(narration.screenFor(s).choiceQuestion ? [narration.screenFor(s).choiceQuestion] : narration.screenFor(s).options):[])],ready=ids.length>0&&ids.every(id=>narration.clipsById[id]?.src);
+    const s=activeStep(),ids=[...narrationIds(s),...(!wrong&&s.choices&&!embeddedChoices(s)?(s.choiceQuestion ? [narration.screenFor(s).choiceQuestion] : narration.screenFor(s).options):[])],ready=ids.length>0&&ids.every(id=>narration.clipsById[id]?.src);
     $('play-narration').textContent='Play narration';$('play-narration').disabled=!ready;$('stop-narration').disabled=!narrationPlaying;
     const slowerReminder=ids.some(id=>narration.clipsById[id]?.audioTreatment?.kind==='slow-neither-reminder');
     $('narration-status').textContent=ready?(slowerReminder?'NaturalReader · Evelyn · Slower reminder':'Narration ready.'):'Narration is not connected for this screen yet.';
@@ -332,7 +345,8 @@
     const picture=`<div class="picture"><img ${interactive?'':'loading="lazy"'} src="${esc(s.image)}" alt="${esc(alt)}.${s.image===s.pairing.images.need?' '+esc(s.pairing.needSummary):''}">${window.ObligationStudyVisuals.nonhelpingEyeOverlay(s)}${choiceBoxes}${ratingCue}${spokenCues}</div>`;
     if(!s.outcomeVisual)return picture;
     const badges=s.pairing.helpers.map(helper=>{
-      const bounds=introActorBounds[s.pairing.id][helper.id],center=bounds[0]+bounds[2]/2;
+      const bounds=window.ObligationStudyVisuals.actorBoundsFor(s,helper.id);
+      const center=bounds ? bounds[0]+bounds[2]/2 : helper.side==='left' ? 19 : 81;
       return `<div class="no-help-badge" style="left:${center}%" data-outcome-helper="${helper.id}" aria-label="${esc(helper.description)} did NOT help ${esc(s.pairing.recipient.description)}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M9 9 31 31"/></svg><span>did <strong>NOT</strong> help</span></div>`;
     }).join('');
     return `<div class="outcome-scene">${picture}<div class="no-help-strip">${badges}</div></div>`;
@@ -362,12 +376,13 @@
     const mouth=level==='neutral'?'M34 63 L62 63':['M33 65 Q48 59 63 65','M31 68 Q48 50 65 68','M29 71 Q48 43 67 71'][level];
     return `<svg class="meanness-face" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="#FFD35C" stroke="#E6B648" stroke-width="2.5"/><g fill="#29333D"><circle cx="33" cy="43" r="4.5"/><circle cx="63" cy="43" r="4.5"/></g><path d="${brows} ${mouth}" fill="none" stroke="#29333D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
-  function isRatingScale(s) { return Boolean(s.ratingBranch) || s.ratingScale === 'meanness-four'; }
+  function isRatingScale(s) { return Boolean(s.ratingBranch) || ['meanness-three','meanness-four'].includes(s.ratingScale); }
   function scaleOptions(s, interactive = false) {
     const fourPoint = s.ratingScale === 'meanness-four';
+    const threePoint = s.ratingScale === 'meanness-three';
     const cards = s.choices.map((label, i) => {
-      const level = fourPoint ? ['neutral',0,1,2][i] : s.ratingBranch === 'mean' ? i : 'neutral';
-      const content = `<span class="degree-icon${fourPoint?'':' degree-'+(i+1)}">${meannessFace(level)}</span><span>${esc(label)}</span>`;
+      const level = threePoint ? ['neutral',0,2][i] : fourPoint ? ['neutral',0,1,2][i] : s.ratingBranch === 'mean' ? i : 'neutral';
+      const content = `<span class="degree-icon${(fourPoint||threePoint)?'':' degree-'+(i+1)}">${meannessFace(level)}</span><span>${esc(label)}</span>`;
       return interactive
         ? `<button class="rating-answer" data-answer="${i}" disabled>${content}</button>`
         : `<div class="rating-answer option-visible">${content}</div>`;
@@ -401,6 +416,7 @@
     const art = scene(s, true);
     const visual = s.image ? `<div class="story-art">${art}</div>` : art;
     stage.innerHTML=prompt(s)+visual+choiceCaption(s)+feedback+options+childFooter(s);
+    if(childView) window.scrollTo({top:0,left:0,behavior:'instant'});
     stage.querySelector('.child-replay').addEventListener('click',playChildNarration);
     stage.querySelector('.child-stop').addEventListener('click',pauseChildPlayback);
     stage.querySelector('[data-next]')?.addEventListener('click',()=>{
@@ -457,7 +473,7 @@
     commit(answer);
   }
   function commit(answer){chsBridge?.answer(steps[index],session,answer,{accepted:true,continuedAfterReminder:!!wrong,outcomeReplayCount:recallReplays[steps[index].id]||0});if(timerUsed&&started===null)incomplete=true;for(let n=index;n<steps.length;n++)delete answers[steps[n].id];answers[steps[index].id]=answer;history.push(index);wrong=null;choiceConfirmation=null;correctFeedbackState=null;index=Math.min(session.nextIndex(index,answers),steps.length-1);render();}
-  function goTo(target){markBrowse();history.push(index);index=target;wrong=null;choiceConfirmation=null;correctFeedbackState=null;showBoard(false);render();stage.scrollIntoView({block:'nearest'});}
+  function goTo(target){markBrowse();history.push(index);index=target;wrong=null;choiceConfirmation=null;correctFeedbackState=null;showBoard(false);render();if(!childView)stage.scrollIntoView({block:'nearest'});}
   function showBoard(value){
     if(value&&childView)setChildView(false);
     if(value){stopNarration();optionReader?.dispose();optionReader=null;if(!completed)markBrowse();}
@@ -488,21 +504,12 @@
       const url=new URL('index.html',location.href);
       url.searchParams.set('view','child');
       url.searchParams.set('set',session.setId);
-      url.searchParams.set('assignmentNumber',session.assignmentNumber);
-      url.searchParams.set('storySeed',session.storySeed);
+      url.searchParams.set('assignment',session.assignmentNumber);
       if(choiceBoxPreview) url.searchParams.set('choiceBoxes','1');
       assignedLink.href=url.href;
       assignedLink.textContent=`Preview assignment ${session.assignmentNumber} ↗`;
     }else{
       assignedLink.removeAttribute('href');
-    }
-    for(const order of ObligationSession.questionOrders){
-      const url=new URL('index.html',location.href);
-      url.searchParams.set('view','child');url.searchParams.set('set',session.setId);
-      url.searchParams.set('care',session.care);url.searchParams.set('questionOrder',order.id);url.searchParams.set('practice','none');url.searchParams.set('v','pairing-shuffle-r59');
-      if(session.storySeed!==null)url.searchParams.set('storySeed',session.storySeed);
-      if(choiceBoxPreview) url.searchParams.set('choiceBoxes','1');
-      $('preview-'+order.id).href=url.href;
     }
     const boxLink = $('preview-choice-boxes');
     boxLink.hidden = window.parent !== window;
@@ -516,9 +523,7 @@
     $('shuffle-pairings').hidden=session.isAllReview;
     $('session-warning').textContent=session.isAllReview?'All 18 pairings appear in catalog order for researcher review.':'Each pairing appears once. Reopening this session link preserves the order shown below.';
     $('session-stats').innerHTML=`<div><strong>${t.storyCount}</strong><span>stories</span></div><div><strong>${t.substantive}</strong><span>main judgments</span></div><div><strong>${t.responses.min}–${t.responses.max}</strong><span>question responses</span></div><div><strong>~${Math.round(estimatedMinutes.min)}–${Math.round(estimatedMinutes.max)} min</strong><span>illustrative estimate</span></div>`;
-    const summary=session.revisedEvaluations
-      ? 'Both helpers see the need before the WILL and HAS TO questions. After the outcome, children rate each helper on a four-point scale and choose who was meaner.'
-      : 'After the WILL and HAS TO questions, children answer a recall check, decide whether each helper was mean, and rate the degree of their judgment.';
+    const summary='Both helpers see the need. Children choose who has to help and hear that no one helped. They rate each helper on a three-point scale and choose who was meaner.';
     $('judgment-summary').textContent=summary;
     $('storyboard-summary').textContent=summary;
     $('timing-details').textContent=`${t.screens.min}–${t.screens.max} screens on a complete path. ${summary} ${usableTiming?'The recordings and programmed pauses total '+usableTiming.playbackMinutes.min.toFixed(1)+'–'+usableTiming.playbackMinutes.max.toFixed(1)+' minutes. The estimate adds 3–5 seconds per response.':'Timing assumes reading aloud at 110–130 words/minute plus 3–5 seconds per selection.'} The automatic story transitions add about ${Math.round(automaticAdvanceSeconds)} seconds, included in the illustrative session estimate. Breaks and navigation can add time.`;
@@ -536,17 +541,13 @@
   function resetRun(firstScreen = 0){
     chsBridge?.reset();stopNarration();narrationEnabled=true;choiceConfirmation=null;correctFeedbackState=null;screenHeard=false;optionReader?.dispose();optionReader=null;index=Math.max(0,firstScreen);answers={};history=[];recallReplays={};wrong=null;elapsed=0;started=null;timerUsed=false;incomplete=false;completed=false;showBoard(false);render();updateTimer();}
   function selectedSession(){
-    return ObligationSession.build($('set-select').value,$('question-order-select').value,
-      assignmentInput.value||null,$('care-select').value,storySeed,{revisedEvaluations});
+    const plan=ZoomAssignment.forNumber(assignmentInput.value);
+    return ObligationSession.buildNumbered(plan,ZoomAssignment);
   }
   function configure({startAt=0, startOn} = {}){
-    const setId=$('set-select').value;
-    assignmentInput.disabled=setId==='all';
-    if(assignmentInput.disabled)assignmentInput.value='';
     assignmentInput.setCustomValidity('');
     try{
       if(!assignmentInput.validity.valid)throw new Error('Enter a whole assignment number of 1 or higher.');
-      if(setId!=='all'&&storySeed===null)storySeed=freshStorySeed();
       session=selectedSession();
     }catch(error){
       assignmentInput.setCustomValidity(error.message);
@@ -556,19 +557,7 @@
     }
     steps=session.steps;
     if(slidePreview) previewSteps=introductionSteps.concat(steps);
-    assignmentInput.value=session.assignmentNumber??'';
-    $('question-order-select').value=session.questionOrder;
-    $('care-select').value=session.care;
-    const url=new URL(location.href);
-    url.searchParams.set('set',session.setId);
-    url.searchParams.set('practice',session.practiceMode);
-    url.searchParams.set('care',session.care);
-    url.searchParams.set('questionOrder',session.questionOrder);
-    if(session.storySeed===null)url.searchParams.delete('storySeed');
-    else url.searchParams.set('storySeed',session.storySeed);
-    if(session.assignmentNumber===null)url.searchParams.delete('assignmentNumber');
-    else url.searchParams.set('assignmentNumber',session.assignmentNumber);
-    window.history.replaceState(null,'',url);
+    storePlan(session.plan);
     updateOverview();buildBoard();resetRun(startOn ? Math.max(0,steps.findIndex(startOn)) : startAt);
   }
   function pauseTimer(){if(started!==null){elapsed+=Date.now()-started;started=null;}updateTimer();}
@@ -583,23 +572,8 @@
   $('child-view').addEventListener('click',()=>setChildView(true));$('researcher-view').addEventListener('click',()=>setChildView(false));
   $('story-tab').addEventListener('click',()=>showBoard(false));$('board-tab').addEventListener('click',()=>showBoard(true));$('print').addEventListener('click',async()=>{const imgs=[...$('cards').querySelectorAll('img')];imgs.forEach(img=>img.loading='eager');await Promise.all(imgs.map(img=>img.decode().catch(()=>{})));window.print();});
   window.addEventListener('beforeprint',()=>{document.querySelectorAll('#cards img').forEach(img=>img.loading='eager');});
-  const requestedSet=params.get('set')||'woman';
   try{
-    const assignment=ObligationSession.resolveAssignment(requestedSet,params.get('questionOrder')||'will-first',params.get('assignmentNumber'),params.get('care')??'hug');
-    if(params.has('storySeed'))storySeed=ObligationSession.parseStorySeed(params.get('storySeed'));
-    if(requestedSet==='all')params.delete('storySeed');
-    else{
-      storySeed??=freshStorySeed();
-      params.set('storySeed',storySeed);
-    }
-    // Resolve the family link before the welcome so refreshing reproduces the session.
-    const launchUrl=new URL(location.href);
-    launchUrl.search=params.toString();
-    window.history.replaceState(null,'',launchUrl);
-    $('set-select').value=Object.hasOwn(roleNames,requestedSet)?requestedSet:'woman';
-    $('question-order-select').value=assignment.questionOrderId;
-    $('care-select').value=assignment.care;
-    assignmentInput.value=assignment.assignmentNumber??'';
+    storePlan(resolveLaunchPlan());
   }catch(error){
     const message=document.createElement('p');
     message.setAttribute('role','alert');
@@ -608,17 +582,15 @@
     document.querySelector('.toolbar').hidden=true;
     return;
   }
-  $('set-select').addEventListener('change',configure);
-  $('shuffle-pairings').addEventListener('click',()=>{
-    storySeed=freshStorySeed();
+  function updateCell(shuffle){
+    const old=session?.plan || ZoomAssignment.forNumber(assignmentInput.value);
+    const candidates=visits.filter(visit=>visit!==1+(old.cellVisit-1)%24);
+    const visit=shuffle ? randomOption(candidates) : old.cellVisit;
+    storePlan(ZoomAssignment.forCell($('set-select').value,$('care-select').value,visit));
     configure();
-  });
-  for(const selector of ['question-order-select','care-select']){
-    $(selector).addEventListener('change',()=>{
-      assignmentInput.value='';
-      configure();
-    });
   }
+  for(const id of ['set-select','care-select']) $(id).addEventListener('change',()=>updateCell(false));
+  $('shuffle-pairings').addEventListener('click',()=>updateCell(true));
   assignmentInput.addEventListener('change',configure);
   assignmentInput.addEventListener('keydown',event=>{
     if(event.key==='Enter')assignmentInput.blur();
@@ -713,12 +685,12 @@
       }
     });
   }
-  if(params.get('view')==='child'){
+  if(!standalone || params.get('view')==='child'){
     childView=true;
     document.body.classList.add('child-view');
     $('auto-narration').checked=true;
     const target=params.get('previewStep');
-    if(slidePreview && revisedEvaluations && ['witness','meaner'].includes(target)) {
+    if(slidePreview && ['witness','meaner'].includes(target)) {
       const localId=target==='meaner'?'meaner-compare':'witness';
       configure({startOn:step=>step.localId===localId});
     } else if(slidePreview && target==='outcome-summary') configure({startOn:step=>step.localId==='outcome-summary'});

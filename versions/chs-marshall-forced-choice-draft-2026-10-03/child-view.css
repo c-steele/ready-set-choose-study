@@ -133,66 +133,87 @@ body.child-view .prompt h2 {
   text-align: center;
 }
 
-/* Keep the longer recall question on one line on desktop without shrinking
-   the other story captions. Narrow screens can wrap at a readable size. */
-.stage[data-screen-kind="story"] > .prompt.recall-prompt h2 {
-  font-size: max(22px, calc(2.75 * var(--caption-unit)));
-}
-.stage[data-screen-kind="story"] > .prompt.scale-prompt h2,
-.stage[data-screen-kind="story"] > .prompt.care-question-prompt h2 {
-  font-size: max(22px, calc(2.45 * var(--caption-unit)));
-}
-
-@media (min-width: 1024px) {
-  .stage[data-care="hug"] > .prompt.care-question-prompt h2 {
-    font-size: calc(2.95 * var(--caption-unit));
-  }
-  .stage[data-care="food"] > .prompt.care-question-prompt h2 {
-    font-size: max(18px, calc(1.92 * var(--caption-unit)));
-  }
-}
-
 @media (max-width: 460px) {
   .stage[data-screen-kind="story"] > .prompt h2,
-  .choice-caption,
-  .stage[data-screen-kind="story"] > .prompt.recall-prompt h2,
-  .stage[data-screen-kind="story"] > .prompt.care-question-prompt h2,
-  .stage[data-screen-kind="story"] > .prompt.scale-prompt h2 { font-size: 19px; }
+  .choice-caption { font-size: 19px; }
 }
 
-/* Let the caption, answers and audio controls take their natural height.
-   The illustration uses the room left between them, in either window mode. */
+/* Each story has one illustration position. Reserve space for a wrapped
+   prompt and keep response cards and badges below the illustration. */
+html:has(body.child-view .stage > .story-art) {
+  scrollbar-gutter: stable;
+}
+
 body.child-view #player:not([hidden]):has(.story-art) {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 22px);
-  min-height: min-content;
+  min-height: calc(100dvh - 22px - var(--preview-toolbar-height, 0px));
 }
 
 body.child-view .stage[data-screen-kind="story"] {
   flex: 1 0 auto;
   min-height: min-content;
+  --story-font-size: max(22px, calc(3.25 * var(--caption-unit)));
+  --prompt-lines: 2;
+  /* Space above the stage and below the artwork for the largest response. */
+  --controls-height: 415px;
+  --story-prompt-height: calc(var(--story-font-size) * 1.12 * var(--prompt-lines) + 2 * max(6px, .65 * var(--caption-unit)));
+}
+
+body.child-view .stage[data-screen-kind="story"] > .prompt h2,
+body.child-view .stage[data-screen-kind="story"] > .choice-caption {
+  font-size: var(--story-font-size);
+}
+
+body.child-view .stage[data-screen-kind="story"]:has(> .story-art) > .prompt {
+  min-height: var(--story-prompt-height);
 }
 
 .story-art { display: contents; }
 
 body.child-view .story-art {
-  flex: 1 0 auto;
-  min-height: min(150px, 44vw);
-  display: grid;
-  place-items: center;
-  container-type: size;
+  --available-art-height: calc(100dvh - var(--story-prompt-height) - var(--controls-height));
+  --art-width: min(96cqw, 1600px, max(500px, var(--available-art-height) * 16 / 7));
+  display: block;
+  flex: none;
+  /* On a tall display, center the picture in the available story space. */
+  padding-top: max(8px, calc((var(--available-art-height) - var(--art-width) * 7 / 16) / 2));
+  padding-bottom: 8px;
 }
 
 body.child-view .story-art > * {
-  --badge-space: 0px;
-  width: min(96cqw, 1600px, calc((100cqh - var(--badge-space)) * 16 / 7));
-  margin: 0;
+  /* Preserve legibility on short screens, where controls may scroll. */
+  width: var(--art-width);
+  margin: 0 auto;
 }
 
-body.child-view .story-art > .outcome-scene { --badge-space: 64px; }
+@media (max-width: 750px) {
+  body.child-view .stage[data-screen-kind="story"] { --prompt-lines: 3; }
+}
+
+@media (max-width: 575px) {
+  body.child-view .stage[data-screen-kind="story"] { --prompt-lines: 4; }
+}
+
 @media (max-width: 460px) {
-  body.child-view .story-art > .outcome-scene { --badge-space: 80px; }
+  body.child-view .stage[data-screen-kind="story"] { --story-font-size: 19px; }
+}
+
+@media (min-width: 700px) and (max-height: 800px) {
+  body.child-view .stage[data-screen-kind="story"] { --controls-height: 360px; }
+  body.child-view .stage[data-screen-kind="story"] .rating-answer {
+    min-height: 96px;
+    gap: 3px;
+    padding: 4px;
+  }
+  body.child-view .stage[data-screen-kind="story"] .rating-answer .meanness-face {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 350px) {
+  body.child-view .stage[data-screen-kind="story"] { --prompt-lines: 5; }
 }
 
 body.child-view .answers {
@@ -505,7 +526,7 @@ body.child-view .facilitator-controls {
 /* Keep the familiar Replay and Continue pair together under the scene. */
 body.child-view .stage > .answers:has(.continue-answer){display:none}
 body.child-view .child-continue{padding:0;min-height:0}
-body.child-view .child-session-footer{margin-top:0}
+body.child-view .stage:not(:has(> .story-art)) .child-session-footer{margin-top:0}
 
 @media(max-width:460px){body.child-view .child-session-footer{flex-wrap:wrap}}
 

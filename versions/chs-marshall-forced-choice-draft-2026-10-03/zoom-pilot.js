@@ -39,6 +39,11 @@
   function reconstruct() {
     if (run.assignmentNumber) {
       const plan = ZoomAssignment.forNumber(run.assignmentNumber);
+      if (run.version >= 7) {
+        session = ObligationSession.buildNumbered(plan, ZoomAssignment);
+        steps = session.steps.filter(step => step.pairing);
+        return;
+      }
       const byPairing = new Map(ObligationPairings.pairings.map(pairing => [pairing.id,pairing]));
       const pairings = plan.stories.map(layout => ZoomSlideVisuals.numberedPairing(byPairing.get(layout.pairingId),layout.trialId));
       const plannedSteps = pairings.flatMap((pairing,index) =>
@@ -97,7 +102,7 @@
     const plan = ZoomAssignment.forNumber(number);
     run = {
       id: Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(16).padStart(8,'0')).join(''),
-      version:6, assignmentNumber:plan.number, rehearsal:isRehearsal,
+      version:7, assignmentNumber:plan.number, rehearsal:isRehearsal,
       set:plan.set, care:plan.care, count:6, index:firstSlide, line:0, trail:[], ended:false
     };
     reconstruct();
@@ -166,7 +171,7 @@
       visit.record?.step_id === step.pairing.id + ':obligation-compare')?.record;
     const firstMentionSide = priorChoice?.first_mentioned_side || layout?.firstMentionSide;
     let score = '';
-    if (step.ratingScale === 'meanness-four') score = picked;
+    if (['meanness-three','meanness-four'].includes(step.ratingScale)) score = picked;
     if (step.ratingScale === 'meanness-degree') score = picked + 1;
     if (step.ratingScale === 'meanness-binary' && step.choices[picked] === 'Not mean') score = 0;
     return {
@@ -291,7 +296,7 @@
     const prompt = run.ended ? byId('finish-title').textContent : page?.title || (step ? displayed(step) : 'Who Has to Help?');
     const cue = run.ended ? '' : page ? [page.text,page.cue].filter(Boolean).join(' ') :
       step?.ratingScale === 'meanness-degree' ? 'Read all three choices aloud.' :
-      step?.ratingScale === 'meanness-four' ? 'Read the choices from left to right: ' + options.join(', ') + '.' :
+      ['meanness-three','meanness-four'].includes(step?.ratingScale) ? 'Read the choices from left to right: ' + options.join(', ') + '.' :
       step?.optionActors && session.plan ? step.choiceQuestion + '  Record the choice: 1 = left, 2 = right.' :
       step?.choiceQuestion || (!step ? 'Listen to the story, then answer the questions.' : '');
     presenter.update({active:!beforeStart && !run.ended, ended:run.ended, previewing:Boolean(sharedPreview),

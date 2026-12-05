@@ -11,14 +11,37 @@
   const stallMs = 30000;
 
   function manifest() { return root.ObligationNarrationManifest || {}; }
+  const spokenKey = text => String(text || '').toLowerCase().replace(/[‘’]/g,"'").replace(/[?.!,]/g,'').replace(/\s+/g,' ').trim();
+  let indexedManifest, indexedClips, byWords;
   function clipsById() {
-    return Object.fromEntries((manifest().clips || []).map(clip => [clip.id, clip]));
+    const source=manifest();
+    if(indexedManifest!==source){
+      indexedManifest=source;
+      indexedClips=Object.fromEntries((source.clips || []).map(clip=>[clip.id,clip]));
+      byWords=new Map();
+      for(const clip of source.clips || []) if(clip.src) byWords.set(spokenKey(clip.text),clip.id);
+    }
+    return indexedClips;
   }
   function screenFor(step) {
     const id = typeof step === 'string' ? step : step?.id;
-    const screen = manifest().screens?.[id] || {};
+    const source=manifest().screens || {};
+    // Rating prompts retain the approved voice when the response scale changes.
+    const screen=source[id] || source[id?.replace(':evaluation-three-',':evaluation-four-')] || {};
     const care = typeof step === 'object' ? step?.care : null;
-    return {prompt: screen.carePrompts?.[care] || screen.prompt || null, reminder: screen.reminder || null, options: screen.options || [], choiceQuestion: screen.choiceQuestion || null};
+    const prompt=screen.carePrompts?.[care] || screen.prompt || null;
+    if(!step?.pairing?.geometryLayout) return {prompt,reminder:screen.reminder || null,options:screen.options || [],choiceQuestion:screen.choiceQuestion || null};
+    // A mirrored assignment can reverse the spoken alternatives and witness line.
+    // Never substitute a recording naming helpers in the opposite order.
+    const clips=clipsById();
+    const match=(text,preferred)=>{
+      const key=spokenKey(text);
+      if(!key) return null;
+      return clips[preferred]?.src && spokenKey(clips[preferred].text)===key ? preferred : byWords.get(key) || null;
+    };
+    return {prompt:match(step.text,prompt),reminder:null,
+      options:(step.choices || []).map((choice,i)=>match(choice,screen.options?.[i])),
+      choiceQuestion:match(step.choiceQuestion,screen.choiceQuestion)};
   }
   function coverage(ids) {
     const clips = clipsById();
