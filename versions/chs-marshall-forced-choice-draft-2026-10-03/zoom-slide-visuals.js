@@ -36,14 +36,15 @@
     const rated=helpers.find(h=>h.id===step.ratedActor);
     const highlight=rated?'<span class="rated-helper-cue" style="'+sideStyle(rated)+'" aria-hidden="true"></span>':'';
     const spokenId=step.outcomeCaptions?.[line] && helpers[line]?.id;
-    const cues=step.outcomeVisual||step.witnessVisual?helpers.map(h=>'<span class="outcome-role-cue'+(!spokenId||h.id===spokenId?' narration-actor-current':'')+'" style="'+sideStyle(h)+'" aria-hidden="true"></span>').join(''):'';
+    const activeHelper=h=>step.outcomeCueActors ? step.outcomeCueActors[line].includes(h.id) : !spokenId || h.id===spokenId;
+    const cues=step.outcomeVisual||step.witnessVisual?helpers.map(h=>'<span class="outcome-role-cue'+(activeHelper(h)?' narration-actor-current':'')+'" style="'+sideStyle(h)+'" aria-hidden="true"></span>').join(''):'';
     const visuals=window.ObligationStudyVisuals;
-    const picture='<div class="picture" id="picture"><img id="scene" src="'+esc(step.image)+'" alt="'+esc(alt)+'">'+visuals.nonhelpingEyeOverlay(step)+'<div id="targets">'+selection+highlight+cues+'</div></div>';
+    const picture='<div class="picture'+(step.outcomeCueActors?' helper-outcome-picture':'')+'" id="picture"><img id="scene" src="'+esc(step.image)+'" alt="'+esc(alt)+'">'+visuals.nonhelpingEyeOverlay(step)+'<div id="targets">'+selection+highlight+cues+'</div></div>';
     if(!step.outcomeVisual) return picture;
     const badges=helpers.map(h=>{
       const bounds=visuals.actorBoundsFor(step,h.id);
       const center=bounds?bounds[0]+bounds[2]/2:h.side==='left'?19:81;
-      return '<div class="no-help-badge'+(spokenId===h.id?' outcome-spoken':'')+'" style="left:'+center+'%" aria-label="'+esc(h.description)+' did not help"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M9 9 31 31"/></svg><span>did <strong>NOT</strong> help</span></div>';
+      return '<div class="no-help-badge'+(!step.outcomeCueActors && spokenId===h.id?' outcome-spoken':'')+'" style="left:'+center+'%" aria-label="'+esc(h.description)+' did not help"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M9 9 31 31"/></svg><span>did <strong>NOT</strong> help</span></div>';
     }).join('');
     return '<div class="outcome-scene">'+picture+'<div class="no-help-strip">'+badges+'</div></div>';
   }

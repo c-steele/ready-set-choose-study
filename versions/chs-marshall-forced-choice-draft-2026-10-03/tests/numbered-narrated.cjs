@@ -31,6 +31,18 @@ for (let n = 1; n <= 216; n++) {
     assert.equal(obligation.localId, 'obligation-compare');
     assert.equal(obligation.questionPosition, 1);
     assert.equal(outcome.localId, 'outcome-summary');
+    assert.equal(story.filter(step => step.outcomeVisual).length, 1);
+    const left = outcome.pairing.helpers.find(helper => helper.side === 'left');
+    const right = outcome.pairing.helpers.find(helper => helper.side === 'right');
+    const recipient = outcome.pairing.recipient.description;
+    const helperLine = helper => helper.description[0].toUpperCase() + helper.description.slice(1) +
+      ' did NOT help ' + recipient + '.';
+    assert.deepEqual(outcome.outcomeCaptions, [
+      helperLine(left), helperLine(right), 'No one helped ' + recipient + '.'
+    ]);
+    assert.deepEqual(outcome.outcomeCueActors, [[left.id], [right.id], [left.id, right.id]]);
+    assert.equal(outcome.displayText, outcome.outcomeCaptions[0]);
+    assert.equal(outcome.text, outcome.outcomeCaptions.join(' '));
     assert.equal(comparison.localId, 'meaner-compare');
     assert.equal(story.filter(s => s.localId === 'predict-compare' || s.localId === 'recall-all').length, 0);
     const helpers = obligation.pairing.helpers;
@@ -45,11 +57,16 @@ for (let n = 1; n <= 216; n++) {
   }
   for (const step of session.steps) {
     const mapped = audio.screenFor(step);
-    verifyClip(mapped.prompt,step.text,step);
+    if (step.outcomeCaptions) {
+      assert.equal(mapped.promptSequence.length, step.outcomeCaptions.length, step.id);
+      step.outcomeCaptions.forEach((line, i) => verifyClip(mapped.promptSequence[i], line, step));
+    } else {
+      verifyClip(mapped.prompt, step.text, step);
+    }
     if (step.image) files.add(step.image);
     if (step.choiceQuestion) verifyClip(mapped.choiceQuestion,step.choiceQuestion,step);
     else (step.choices || []).forEach((label,i) => verifyClip(mapped.options[i],label,step));
   }
 }
 for (const file of files) assert.ok(fs.statSync(path.resolve(directory,file)).size > 0, file);
-console.log('Verified 216 numbered narrated assignments, screen wording, media, physical choice order and three-point ratings.');
+console.log('Verified 216 numbered narrated assignments, screen wording, media, left-to-right outcome captions and recordings, physical choice order and three-point ratings.');

@@ -291,7 +291,7 @@
   function narrationIds(s){
     const map=narration.screenFor(s);
     if(wrong&&map.reminder)return [map.reminder,...(s.rereadAfterReminder?[map.prompt]:[])].filter(Boolean);
-    return [map.prompt];
+    return map.promptSequence || [map.prompt];
   }
   function gateNarration(locked){
     stage.querySelectorAll('[data-answer],[data-point],[data-read-options],#continue-check').forEach(b=>b.disabled=locked);
@@ -315,10 +315,19 @@
     $('stop-narration').disabled=false;$('play-narration').textContent='Replay narration';$('narration-status').textContent='Listen to the narration…';
     syncChildControls();
     const clipSpans=new Map();
+    let paintedOutcomeLine=null;
+    function showOutcomeLine(line){
+      if(paintedOutcomeLine===line)return;
+      paintedOutcomeLine=line;
+      stage.querySelector('.prompt h2').textContent=s.outcomeCaptions[line];
+      stage.querySelectorAll('.outcome-role-cue').forEach(cue=>{
+        cue.classList.toggle('narration-actor-current',s.outcomeCueActors[line].includes(cue.dataset.narrationActor));
+      });
+    }
     narrationRun=narration.play(narrationIds(s),{
-      onClipStart(){if(activeStep().id!==screenId)return;audioEverStarted=true;audioStartRequired=false;syncChildControls();},
-      onClipTime(id,clipIndex,seconds){if(activeStep().id!==screenId)return;if(!clipSpans.has(id))clipSpans.set(id,spokenCueSpans(s,id));showSpokenCues(clipSpans.get(id),seconds);},
-      onClipClear:clearSpokenCues,
+      onClipStart(id,line){if(activeStep().id!==screenId)return;if(s.outcomeCueActors)showOutcomeLine(line);audioEverStarted=true;audioStartRequired=false;syncChildControls();},
+      onClipTime(id,clipIndex,seconds){if(activeStep().id!==screenId)return;if(s.outcomeCueActors){showOutcomeLine(clipIndex);return;}if(!clipSpans.has(id))clipSpans.set(id,spokenCueSpans(s,id));showSpokenCues(clipSpans.get(id),seconds);},
+      onClipClear(){paintedOutcomeLine=null;clearSpokenCues();},
       onEnd(){if(activeStep().id!==screenId)return;narrationRun=null;clearSpokenCues();if(s.virtualType==='correct-feedback'){const answer=correctFeedbackState.answer;correctFeedbackState=null;commit(answer);return;}if(s.choices&&!embeddedChoices(s)){if(optionReader?.read())return;narrationPlaying=false;gateNarration(true);$('narration-status').textContent='Choice audio is not connected yet. Try Replay.';}else{narrationPlaying=false;screenHeard=true;optionReader?.ready();gateNarration(false);$('narration-status').textContent='Narration finished.';scheduleAutomaticAdvance(s);}$('stop-narration').disabled=true;syncChildControls();},
       onError(error){if(activeStep().id!==screenId)return;audioStartRequired=error?.code==='audio-blocked'&&!audioEverStarted;narrationRun=null;narrationPlaying=false;screenHeard=false;clearSpokenCues();gateNarration(true);$('stop-narration').disabled=true;$('narration-status').textContent=audioStartRequired&&childView?'Your browser needs one tap on the story to allow sound.':'Audio could not play. Tap Replay to try again.';syncChildControls();}
     });
@@ -342,7 +351,7 @@
     const spokenCues=interactive ? shownActors.filter(actor=>actor.id===s.confirmationActorId).map(actor=>`<span class="narration-actor-cue confirmation-selected"${actorTargetStyle(s,actor)} aria-hidden="true"></span>`).join('')
       +(s.outcomeVisual||s.witnessVisual?s.pairing.helpers.map(actor=>`<span class="outcome-role-cue"${sideBoxStyle(actor)} data-narration-actor="${actor.id}" aria-hidden="true"></span>`).join(''):''):'';
     const alt=shownActors.map(a=>a.side==='middle'&&a.description.endsWith('in the middle')?a.description:`${a.description} ${a.side==='middle'?'in the middle':'on the '+a.side}`).join('; ');
-    const picture=`<div class="picture"><img ${interactive?'':'loading="lazy"'} src="${esc(s.image)}" alt="${esc(alt)}.${s.image===s.pairing.images.need?' '+esc(s.pairing.needSummary):''}">${window.ObligationStudyVisuals.nonhelpingEyeOverlay(s)}${choiceBoxes}${ratingCue}${spokenCues}</div>`;
+    const picture=`<div class="picture${s.outcomeCueActors?' helper-outcome-picture':''}"><img ${interactive?'':'loading="lazy"'} src="${esc(s.image)}" alt="${esc(alt)}.${s.image===s.pairing.images.need?' '+esc(s.pairing.needSummary):''}">${window.ObligationStudyVisuals.nonhelpingEyeOverlay(s)}${choiceBoxes}${ratingCue}${spokenCues}</div>`;
     if(!s.outcomeVisual)return picture;
     const badges=s.pairing.helpers.map(helper=>{
       const bounds=window.ObligationStudyVisuals.actorBoundsFor(s,helper.id);
@@ -484,7 +493,8 @@
   function cardExtraScript(s){
     const feedback=s.correctFeedback?`<p class="card-note"><strong>After a correct answer:</strong> “${esc(s.correctFeedback)}”</p><p class="card-note"><strong>After an incorrect answer:</strong> “${esc(s.incorrectFeedback)}” Then reread the question; the correct answer is required.</p>`:'';
     const confirmations=s.choiceConfirmations?Object.entries(s.choiceConfirmations).map(([choice,item])=>`<p class="card-note"><strong>After choosing ${esc(choice)}:</strong> “${esc(item.text)}” Yes keeps this choice; No returns to the original question.</p>`).join(''):'';
-    return feedback||confirmations?`<div class="card-flow-notes">${feedback}${confirmations}</div>`:'';
+    const outcome=s.outcomeCueActors ? s.outcomeCaptions.slice(1).map(line=>`<p>${esc(line)}</p>`).join('') : '';
+    return feedback||confirmations||outcome?`<div class="card-flow-notes">${outcome}${feedback}${confirmations}</div>`:'';
   }
   function card(s,i){return `<article class="story-card${!s.image&&!s.visual?' message-slide':''}" style="--story-accent:${esc(storyAccent(s))}"><h3 class="card-heading">${String(i+1).padStart(2,'0')} · ${esc(s.phase)}${s.proposed?' · PROPOSED WORDING':''}</h3>${prompt(s)}${scene(s)}${choiceCaption(s)}${isRatingScale(s)?scaleOptions(s):`<p class="card-options">${s.point?'Tap '+esc(actors(s).find(a=>a.id===s.point).description):s.choices?s.choices.map(esc).join(' &nbsp; / &nbsp; '):'Narration'}</p>`}${s.when||s.unless||s.note||s.expected||s.point?`<p class="card-note">${esc(branchNote(s)+(s.note||''))}${s.expected?' Check answer: '+esc(s.expected)+'.':''}${s.replayFrom?' After Yes, replay the nonhelping outcome and ask again until No.':''}${s.reminder?' Reminder if needed: “'+esc(s.reminder)+'”':''}</p>`:''}${cardExtraScript(s)}</article>`;}
   function buildBoard(){
@@ -523,7 +533,7 @@
     $('shuffle-pairings').hidden=session.isAllReview;
     $('session-warning').textContent=session.isAllReview?'All 18 pairings appear in catalog order for researcher review.':'Each pairing appears once. Reopening this session link preserves the order shown below.';
     $('session-stats').innerHTML=`<div><strong>${t.storyCount}</strong><span>stories</span></div><div><strong>${t.substantive}</strong><span>main judgments</span></div><div><strong>${t.responses.min}–${t.responses.max}</strong><span>question responses</span></div><div><strong>~${Math.round(estimatedMinutes.min)}–${Math.round(estimatedMinutes.max)} min</strong><span>illustrative estimate</span></div>`;
-    const summary='Both helpers see the need. Children choose who has to help and hear that no one helped. They rate each helper on a three-point scale and choose who was meaner.';
+    const summary='Both helpers see the need. Children choose who has to help. They hear that the left helper did not help, that the right helper did not help, and then that no one helped. They rate each helper on a three-point scale and choose who was meaner.';
     $('judgment-summary').textContent=summary;
     $('storyboard-summary').textContent=summary;
     $('timing-details').textContent=`${t.screens.min}–${t.screens.max} screens on a complete path. ${summary} ${usableTiming?'The recordings and programmed pauses total '+usableTiming.playbackMinutes.min.toFixed(1)+'–'+usableTiming.playbackMinutes.max.toFixed(1)+' minutes. The estimate adds 3–5 seconds per response.':'Timing assumes reading aloud at 110–130 words/minute plus 3–5 seconds per selection.'} The automatic story transitions add about ${Math.round(automaticAdvanceSeconds)} seconds, included in the illustrative session estimate. Breaks and navigation can add time.`;
@@ -693,7 +703,7 @@
     if(slidePreview && ['witness','meaner'].includes(target)) {
       const localId=target==='meaner'?'meaner-compare':'witness';
       configure({startOn:step=>step.localId===localId});
-    } else if(slidePreview && target==='outcome-summary') configure({startOn:step=>step.localId==='outcome-summary'});
+    } else if(slidePreview && ['outcome','outcome-summary'].includes(target)) configure({startOn:step=>step.localId==='outcome-summary'});
     else if(slidePreview && target==='individual-rating') configure({startOn:step=>step.measure==='Individual evaluation'});
     else if(launchAtChoice) configure({startOn:step=>step.questionPosition===1});
     else openIntroduction();

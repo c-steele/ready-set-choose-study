@@ -39,7 +39,8 @@
       if(!key) return null;
       return clips[preferred]?.src && spokenKey(clips[preferred].text)===key ? preferred : byWords.get(key) || null;
     };
-    return {prompt:match(step.text,prompt),reminder:null,
+    return {prompt:step.outcomeCueActors ? null : match(step.text,prompt),reminder:null,
+      ...(step.outcomeCueActors ? {promptSequence:step.outcomeCaptions.map(line=>match(line,prompt))} : {}),
       options:(step.choices || []).map((choice,i)=>match(choice,screen.options?.[i])),
       choiceQuestion:match(step.choiceQuestion,screen.choiceQuestion)};
   }

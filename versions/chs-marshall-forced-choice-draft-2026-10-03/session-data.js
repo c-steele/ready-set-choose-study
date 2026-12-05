@@ -31,7 +31,7 @@
     return next;
   }
 
-  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false, threePoint = false} = {}) {
+  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false, threePoint = false, helperOutcomes = false} = {}) {
     const result = [], p = copy(pairing);
     // Use one clear name for the child recipient in every prompt and cue.
     if (!p.recipient.isAdult) {
@@ -79,8 +79,18 @@
       ...pairOptions, text:earlyQuestions[localId], questionPosition:index+1
     }));
     const outcomeSummary = `No one helped ${recipient.description}.`;
-    add('outcome-summary', 'outcome-summary', {text:outcomeSummary, displayText:outcomeSummary, outcomeVisual:true,
-      ...(revisedEvaluations ? {note:'Both helpers saw the need. The outcome is the same whichever helper the child chose.'} : {})});
+    const outcomeCaptions = helpers.map(helper => `${upper(helper.description)} did NOT help ${recipient.description}.`).concat(outcomeSummary);
+    if (helperOutcomes) {
+      const helperIds = helpers.map(helper => helper.id);
+      add('outcome-summary', 'outcome-summary', {
+        text:outcomeCaptions.join(' '), displayText:outcomeCaptions[0], outcomeVisual:true,
+        outcomeCaptions, outcomeCueActors:[[helperIds[0]],[helperIds[1]],helperIds],
+        note:'Read from left to right, then refer to both helpers together.'
+      });
+    } else {
+      add('outcome-summary', 'outcome-summary', {text:outcomeSummary, displayText:outcomeSummary, outcomeVisual:true,
+        ...(revisedEvaluations ? {note:'Both helpers saw the need. The outcome is the same whichever helper the child chose.'} : {})});
+    }
     const ratingOrder = firstRatingSide === 'left' ? helpers : [...helpers].reverse();
     if (revisedEvaluations) {
       const middle = helpers.some(h => h.role === recipient.role) ? recipient.label + ' in the middle' : recipient.label;
@@ -99,7 +109,6 @@
         measure:'Forced-choice comparative meanness', nonhelpingScene:true});
       return result;
     }
-    const outcomeCaptions = helpers.map(helper=>`${upper(helper.description)} did NOT help ${recipient.description}.`).concat(outcomeSummary);
     const explicitOutcome = outcomeCaptions.join(' ');
     add('outcome', 'outcome', {text:explicitOutcome, displayText:outcomeCaptions[0], outcomeCaptions, outcomeVisual:true});
     add('recall-all', 'recall-all', {
@@ -275,13 +284,15 @@
       note:'Draft closing wording. This is the end of the selected preview.'});
     return {
       variant:'forced-choice', setId, setLabel:setId === 'all' ? 'All pairings · researcher review' : set.label,
-      plan, threePoint:Boolean(options.threePoint), storySeed, pairingOrder, storyOrderVersion:plan ? plan.version : storySeed === null ? 'catalog-v1' : 'shuffle-v1',
+      plan, threePoint:Boolean(options.threePoint), helperOutcomes:Boolean(options.helperOutcomes), storySeed, pairingOrder, storyOrderVersion:plan ? plan.version : storySeed === null ? 'catalog-v1' : 'shuffle-v1',
       firstRatingSide, revisedEvaluations:Boolean(options.revisedEvaluations), practiceMode, assignmentNumber:assignment.assignmentNumber, questionOrder:questionOrder.id, questionOrderLabel:questionOrder.label,
       care:assignment.care, careLabel:careLabels[assignment.care],
       firstQuestion:questionOrder.firstQuestion, counterbalanceCell:`${setId}:${assignment.care}:${questionOrder.id}`,
       isAllReview:setId === 'all', pairings:steps.filter(step => step.localId === 'group').map(step => step.pairing), steps, stats:statsFor(steps, pairings.length),
       notes:plan ? [
-        'Both helpers see the need. The child chooses who has to help, then hears once that no one helped.',
+        'Both helpers see the need. The child chooses who has to help.',
+        options.helperOutcomes ? 'The child hears that the person on the left did not help, that the person on the right did not help, and then that no one helped.' :
+          'The child hears once that no one helped.',
         'The child rates each helper individually (Not mean, A little mean, Very mean) and chooses who was meaner.',
         'The numbered assignment sets the six-story order, artwork, side roles and which helper is rated first. Helper choices are read from left to right.'
       ] : [
@@ -360,13 +371,13 @@
   function buildZoomStory(pairing, index, care, layout, options) {
     return storySteps(pairing, index, options?.threePoint ? obligationOnly : questionOrders[1], care, layout.firstRatingSide, options);
   }
-  function buildNumbered(plan, assignments) {
+  function buildNumbered(plan, assignments, {helperOutcomes = true} = {}) {
     const pairings = plan.stories.map(story => {
       const source = catalog.pairings.find(pairing => pairing.id === story.pairingId);
       return assignments.numberedPairing(source, story.trialId);
     });
     return build(plan.set, obligationOnly.id, plan.number, plan.care, null,
-      {plan,pairings,revisedEvaluations:true,threePoint:true});
+      {plan,pairings,revisedEvaluations:true,threePoint:true,helperOutcomes});
   }
   return {build, buildNumbered, buildZoomStory, parseStorySeed, resolveAssignment, toMarkdown, spokenWords, questionOrders};
 });

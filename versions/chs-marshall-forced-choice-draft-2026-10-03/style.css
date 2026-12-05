@@ -200,6 +200,10 @@
   box-shadow: 0 0 0 7px rgba(255,255,255,.82), 0 0 34px rgba(36,119,184,.74);
   animation: ksize-name-cue-bounce 620ms ease-in-out infinite;
 }
+.helper-outcome-picture .outcome-role-cue:not(.narration-actor-current) {
+  visibility: hidden;
+  animation: none;
+}
 .outcome-role-cue.narration-actor-current {
   opacity: 1;
   background: rgba(255,244,191,.16) !important;

@@ -1,7 +1,7 @@
 /* Isolated researcher review: parent keeps walkthrough responses in memory only. */
 (function (root) {
   'use strict';
-  const VERSION='marshall-chs-obligation-three-v3';
+  const VERSION='marshall-chs-obligation-helper-outcomes-v4';
   const params=new URLSearchParams(root.location.search);
   const embedded=root.parent!==root;
   let origin='';
@@ -12,6 +12,7 @@
   function emit(type,fields){if(embedded&&allowedParent)root.parent.postMessage(Object.assign({type,bridge_version:VERSION,session_id:sessionId},fields),origin);}
   function clone(value){return JSON.parse(JSON.stringify(value));}
   function orderFields(session){return {
+    outcome_version:session.helperOutcomes ? 'left-right-both' : 'earlier-outcome',
     care_context:session.care,question_order:session.questionOrder,first_question:session.firstQuestion,
     counterbalance_cell:session.counterbalanceCell,assignment_number:session.assignmentNumber,
     assignment_version:session.plan?.version || 'care-order-v1',question_order_version:session.plan ? 'has-to-only' : 'between_participant_order_v1',
