@@ -10,11 +10,11 @@ window.KShareSharing = (() => {
 
   function itemsFor(items, relationship) {
     if (relationship === 'strangers') return items;
-    const text = 'Here are two more kids. These three kids are all ' + relationship + '.';
+    const text = 'These three kids are all ' + relationship + '.';
     return items.map(item => {
       if (item.block !== 'Prop') return item;
       const frames = item.frames.slice();
-      frames[2] = {...frames[2], text, narrate: text};
+      frames[3] = {...frames[3], text, narrate: text};
       return {...item, frames};
     });
   }

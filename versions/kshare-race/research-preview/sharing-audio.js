@@ -3,15 +3,6 @@ Object.assign(window.KShareEvelynMap, {
   "Look! Here is a kid.": [
     "research-preview/audio/neutral-open.mp3"
   ],
-  "Here are two more kids. These three kids are all friends.": [
-    "research-preview/audio/neutral-friends.mp3"
-  ],
-  "Here are two more kids. These three kids are all family.": [
-    "research-preview/audio/neutral-family.mp3"
-  ],
-  "Here are two more kids. These three kids are all strangers.": [
-    "research-preview/audio/neutral-strangers.mp3"
-  ],
   "The kid at the top or the kid at the bottom?": [
     "research-preview/audio/neutral-choice.mp3"
   ],
@@ -206,5 +197,17 @@ Object.assign(window.KShareEvelynMap, {
   "Who did the kid let play with some of the blocks? The kid at the top or the kid at the bottom?": [
     "research-preview/audio/neutral-12-question.mp3",
     "research-preview/audio/neutral-choice.mp3"
+  ],
+  "Here are two more kids.": [
+    "research-preview/audio/neutral-introduce-two.mp3"
+  ],
+  "These three kids are all friends.": [
+    "research-preview/audio/neutral-trio-friends.mp3"
+  ],
+  "These three kids are all family.": [
+    "research-preview/audio/neutral-trio-family.mp3"
+  ],
+  "These three kids are all strangers.": [
+    "research-preview/audio/neutral-trio-strangers.mp3"
   ]
 });

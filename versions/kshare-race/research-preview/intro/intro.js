@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const introStyles = new URL('intro.css?v=pause-pair-6', document.currentScript.src).href;
+  const introStyles = new URL('intro.css?v=child-start-1', document.currentScript.src).href;
   const narration = [
   "Welcome, grown-ups! Thank you for helping your child take part. First, we’ll get the sound and screen ready. Then your child will listen to stories about sharing and choose pictures on the screen. You can help with the device, but please let your child choose the answers.",
   "Before you begin, use one screen and place it in front of your child. Turn the sound to a comfortable volume. Your child can point or click to choose. There are no right or wrong answers, and you and your child can stop at any time.",
@@ -270,18 +270,17 @@
               <span class="ksize-icon-symbol" aria-hidden="true">Ⅱ</span>
               <span class="ksize-icon-label">Pause</span>
             </button>
-            <button class="ksize-next-btn ksize-icon-btn" type="button" aria-label="Start">
+            <button class="ksize-next-btn ksize-icon-btn ksize-prompt-glow" type="button" aria-label="Start">
               <span class="ksize-icon-symbol" aria-hidden="true">➜</span>
               <span class="ksize-icon-label">Start</span>
             </button>
           </div>
-        <button class="kshare-decline" type="button">No, thank you</button>
         </section>
       </main>
     `
   ];
 
-  function mount(host, onStart, onDecline, {initialPage = 0, onPage} = {}) {
+  function mount(host, onStart, {initialPage = 0, onPage} = {}) {
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
@@ -332,12 +331,6 @@
           updatePauseLabel();
         };
       }
-      function setStartReady(ready) {
-        if (!childPage) return;
-        forward.disabled = !ready;
-        forward.classList.toggle('ksize-prompt-glow', ready);
-      }
-      setStartReady(false);
       const heading = screen.querySelector('h1');
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
@@ -354,7 +347,6 @@
           updatePauseLabel();
         }
         const request = ++playRequest;
-        setStartReady(false);
         if (pause) pause.disabled = !audio?.available(text);
         status.textContent = '';
         if (!audio?.available(text)) {
@@ -364,7 +356,6 @@
         audio.play(text).then(played => {
           if (request !== playRequest || page !== index || host.hidden) return;
           if (pause) pause.disabled = true;
-          setStartReady(played);
           if (played && parentAudio && index < 2 && !screen.querySelector('details[open]')) {
             showPage(index + 1);
           } else if (!played) {
@@ -377,9 +368,7 @@
         if (childPage) finish(onStart);
         else showPage(index + 1);
       });
-      if (childPage) {
-        screen.querySelector('.kshare-decline').addEventListener('click', () => finish(onDecline));
-      } else {
+      if (!childPage) {
         const toggle = screen.querySelector('.ksize-parent-narration-toggle');
         const transcript = screen.querySelector('.ksize-parent-transcript');
         transcript.querySelector('p').textContent = text;

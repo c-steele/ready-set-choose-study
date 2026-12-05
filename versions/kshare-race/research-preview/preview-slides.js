@@ -11,7 +11,7 @@ window.KShareSlideNavigator = (() => {
 
   function screensFor(items) {
     const screens = welcome.map(([caption, file]) => ({
-      group: 'Family welcome', caption, image: new URL(file + '.jpg', introThumbnails).href
+      group: 'Family welcome', caption, image: new URL(file === 'child' ? 'child.jpg?v=child-start-1' : file + '.jpg', introThumbnails).href
     }));
     for (const item of items) {
       const group = 'Story ' + item.number + ' · ' + item.item;

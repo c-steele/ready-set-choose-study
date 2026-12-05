@@ -40,9 +40,9 @@ window.KSharePropCaptions = (() => {
       class: 'ks-prop-captions', viewBox: '0 0 720 720',
       preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false'
     });
-    if (index >= 6) {
-      addStrip(layer, item.frames[5].text, false);
-      addStrip(layer, item.frames[6].narrate, true);
+    if (index >= item.frames.length - 2) {
+      addStrip(layer, item.frames.at(-3).text, false);
+      addStrip(layer, item.frames.at(-2).narrate, true);
     } else {
       addStrip(layer, frame.text, false);
     }

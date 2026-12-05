@@ -132,7 +132,7 @@
     introControl = KShareIntro.mount(intro, () => {
       introControl = null;
       start(0);
-    }, stopRun, {initialPage, onPage:updatePosition});
+    }, {initialPage, onPage:updatePosition});
   }
 
   function disposeRun() {

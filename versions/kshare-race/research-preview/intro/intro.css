@@ -1532,7 +1532,6 @@ h1:focus { outline: none; }
 .ksize-camera-examples-panel { grid-column: auto; }
 .ksize-camera-example-grid { grid-template-columns: 1fr; }
 .kshare-camera-status { margin: 14px 0 0; font-weight: 700; color: #38594e; }
-.kshare-decline { display: block; margin: 16px auto 0; padding: 8px 14px; background: transparent; color: #464054; border: 0; font-size: 16px; text-decoration: underline; }
 .kshare-audio-message { margin: 6px auto; text-align: center; color: #38536d; font-size: 15px; }
 .kshare-audio-message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) {
