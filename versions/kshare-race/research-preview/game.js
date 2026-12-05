@@ -16,6 +16,11 @@
   const response = options.get('response');
   const nonce = options.get('nonce');
   const rows = [];
+  let relationship = KShareSharing.fromUrl(new URL(location.href));
+  let items;
+  const relationshipControl = KShareSharing.select(relationship, changeRelationship);
+  relationshipControl.title = 'Relationship in sharing stories 1–12';
+  nav.append(relationshipControl);
   let form = embedded ? options.get('form') : search.get('form') || options.get('form');
   let authenticated = false;
   let inspection = false;
@@ -75,11 +80,33 @@
     skipButton.disabled = index === lastScreen;
   }
 
+  function refreshContent() {
+    items = KShareSharing.itemsFor(KSHARE_RACE_CONTENT[form], relationship);
+    if (researcher) {
+      screens = KShareSlideNavigator.screensFor(items);
+      lastScreen = screens.length - 1;
+    }
+  }
+
+  function changeRelationship(selected) {
+    relationship = selected;
+    relationshipControl.value = selected;
+    const url = new URL(location.href);
+    url.searchParams.set('relationship', selected);
+    history.replaceState(null, '', url);
+    if (!items) return;
+    refreshContent();
+    if (engine && screens[cursor].block === 'Prop') {
+      enterInspection();
+      disposeRun();
+      start(cursor - firstStory, true);
+    }
+  }
+
   function prepareForm(selected) {
     form = selected;
+    refreshContent();
     if (researcher) {
-      screens = KShareSlideNavigator.screensFor(KSHARE_RACE_CONTENT[form]);
-      lastScreen = screens.length - 1;
       document.body.classList.add('ks-staff-preview');
     }
     panel.hidden = true;
@@ -93,7 +120,7 @@
       return;
     }
     panel.hidden = false;
-    KShareReview.mount(panel, KSHARE_RACE_CONTENT, selected => {
+    KShareReview.mount(panel, KSHARE_RACE_CONTENT, relationship, changeRelationship, selected => {
       KShareReview.close(panel);
       prepareForm(selected);
     });
@@ -166,7 +193,7 @@
 
   function collect(data){
     if(data.row_type!=='child_choice'||typeof data.selected_id!=='string'||stopping||inspection)return;
-    const keys=['trial_number','selected_id','selected_position','main_id','top_id','bottom_id','construct','block','rt'];
+    const keys=['trial_number','selected_id','selected_position','main_id','top_id','bottom_id','construct','block','relationship','rt'];
     const row=Object.fromEntries(keys.map(k=>[k,data[k]]));
     if(row.trial_number!==rows.length+1)throw Error('The choice sequence is incomplete');
     rows.push(row);
@@ -211,6 +238,7 @@
     let firstFrame = index;
     let replayFrom = null;
     const playbackOptions = {
+      items, relationship,
       onFrame(frame) { if (run === runSequence) updatePosition(firstStory + frame.index); },
       onReplayStory(storyStart) {
         if (run !== runSequence || terminal || stopping) return;

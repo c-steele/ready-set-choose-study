@@ -18,7 +18,7 @@ window.KShareSlideNavigator = (() => {
       item.frames.forEach((frame, index) => {
         const isChoice = index === item.frames.length - 1;
         const caption = isChoice ? 'Picture choice · ' + frame.text : frame.narrate || frame.text;
-        screens.push({group, caption, image: frame.image});
+        screens.push({group, caption, image: frame.image, block:item.block, item, frame, index});
       });
     }
     screens.push({group: 'Ending', caption: 'Thank you for playing!', image: new URL('ending.jpg', introThumbnails).href});
@@ -37,6 +37,9 @@ window.KShareSlideNavigator = (() => {
     image.decoding = 'async';
     image.src = screen.image;
     thumb.append(image);
+    if (screen.block === 'Prop') {
+      thumb.append(KSharePropCaptions.create(screen.frame, screen.item, screen.index));
+    }
     const label = document.createElement('span');
     label.className = 'ks-slide-label';
     label.textContent = (index + 1) + '. ' + screen.caption;
