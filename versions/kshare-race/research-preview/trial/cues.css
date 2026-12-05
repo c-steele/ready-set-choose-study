@@ -55,6 +55,7 @@ body:has(.ks-slide-navigator[open]) .ks-cue { animation-play-state: paused; }
   box-shadow: 0 8px 18px rgba(36, 111, 184, .2);
   font: 900 14px/1 Arial, Helvetica, sans-serif;
 }
+.ks-playback-controls .ks-replay { width: auto; min-width: 104px; padding-inline: 14px; }
 .ks-replay:hover { background: #16538f; }
 .ks-playback-controls .ks-pause { background: #256760; }
 .ks-playback-controls .ks-pause:hover { background: #1b514c; }

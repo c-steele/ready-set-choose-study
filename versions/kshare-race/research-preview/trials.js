@@ -95,6 +95,8 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
         controls.className = 'ks-playback-controls';
         controls.innerHTML = '<button class="ks-replay" type="button"><span class="ks-replay-symbol" aria-hidden="true">▶</span><span>Replay</span></button><button class="ks-pause" type="button"><span class="ks-pause-symbol" aria-hidden="true"></span><span>Pause</span></button>';
         const replay = controls.querySelector('.ks-replay');
+        const replayLabel = options.onReplayStory ? 'Replay story' : 'Replay';
+        replay.lastElementChild.textContent = replayLabel;
         const pause = controls.querySelector('.ks-pause');
         const status = document.createElement('p');
         status.setAttribute('role', 'status');
@@ -136,7 +138,7 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
           } catch {
             if (active && attempt === nonce) {
               pictureFailed = true;
-              status.textContent = 'The picture could not load. Tap Replay to try again.';
+              status.textContent = 'The picture could not load. Tap ' + replayLabel + ' to try again.';
             }
             return;
           }
@@ -149,7 +151,7 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
             const ok = await audio.play(text, null, {onTime: audioTime, effect});
             if (!active || attempt !== nonce) return;
             if (!ok) {
-              status.textContent = 'Tap Replay to hear this page.';
+              status.textContent = options.onReplayStory ? 'Tap Replay story to hear the story again.' : 'Tap Replay to hear this page.';
               return;
             }
           }
@@ -176,7 +178,11 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
         };
         window.KShareTrialPlayback = controller;
         options.onFrame?.({index: position, slide: frame.slide, itemNumber: item.number, item: item.item, block: item.block, isChoice: test});
-        replay.onclick = () => play(frame.text);
+        replay.onclick = () => {
+          if (!active) return;
+          if (options.onReplayStory) options.onReplayStory(position - index);
+          else play(frame.text);
+        };
         play(frame.narrate || (test && options.readChoiceOnEntry && position === options.entryIndex ? frame.text : ''), true);
       },
       on_finish(data) {
