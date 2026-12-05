@@ -35,10 +35,15 @@ window.KShareSlideNavigator = (() => {
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
-    image.src = screen.image;
+    // Story test stills have highlighted answers baked into the original image.
+    // Show the same unboxed trio used by the player beneath the two test captions.
+    image.src = screen.block === 'Story' && screen.frame.stage === 'test'
+      ? screen.item.frames.find(frame => frame.stage === 'introduce').image
+      : screen.image;
     thumb.append(image);
-    if (screen.block === 'Prop') {
-      thumb.append(KSharePropCaptions.create(screen.frame, screen.item, screen.index));
+    if (screen.frame) {
+      const captions = KSharePropCaptions.create(screen.frame, screen.item, screen.index);
+      if (captions) thumb.append(captions);
     }
     const label = document.createElement('span');
     label.className = 'ks-slide-label';

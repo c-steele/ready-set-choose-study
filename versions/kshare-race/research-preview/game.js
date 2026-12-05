@@ -29,7 +29,7 @@
   let auditionProp = researcher && Number.isInteger(requestedProp) && requestedProp >= 1 && requestedProp <= 12
     ? requestedProp : 0;
   const relationshipControl = KShareSharing.select(relationship, changeRelationship);
-  relationshipControl.title = 'Relationship in sharing stories 1–12';
+  relationshipControl.title = 'Relationship in the sharing and third-person stories that introduce one';
   nav.insertBefore(relationshipControl, sound);
   let form = embedded ? options.get('form') : search.get('form') || options.get('form');
   if (!embedded && auditionProp && !forms.includes(form)) form = 'Girls B';
@@ -152,11 +152,21 @@
     url.searchParams.set('relationship', selected);
     history.replaceState(null, '', url);
     if (!items) return;
+    const previous = screens[cursor];
     refreshContent();
-    if (engine && screens[cursor].block === 'Prop') {
+    if (!previous?.item) {
+      if (previous?.group === 'Ending') updatePosition(lastScreen);
+      return;
+    }
+    const sameItem = screen => screen.item?.number === previous.item.number;
+    const sameStage = screen => previous.frame.stage
+      ? screen.frame.stage === previous.frame.stage : screen.index === previous.index;
+    let next = screens.findIndex(screen => sameItem(screen) && sameStage(screen));
+    if (next < 0) next = screens.findIndex(screen => sameItem(screen) && screen.frame.stage === 'test');
+    if (engine && next >= firstStory) {
       enterInspection();
       disposeRun();
-      start(cursor - firstStory, true);
+      start(next - firstStory, true);
     }
   }
 

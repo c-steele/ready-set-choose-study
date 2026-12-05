@@ -25,7 +25,7 @@ window.KShareReview = (() => {
         <div><strong>8</strong><span>First-person questions</span><small>The child’s own choices</small></div></section>
       <section class="review-controls" aria-label="Filter forms"><label><span>Character set</span><select aria-label="Character set" data-set><option>All sets</option><option>Girls</option><option>Boys</option></select></label>
         <label><span>Version</span><select aria-label="Version" data-plan><option>All versions</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
-        <label data-relationship><span>Relationship in stories 1–12</span></label>
+        <label data-relationship><span>Story relationship</span></label>
         <label class="review-check-filter"><input type="checkbox" data-unchecked><span>Only show unchecked</span></label></section>
       <p class="review-summary" aria-live="polite"></p><section class="review-grid" aria-label="Available forms"></section>`;
 
@@ -49,7 +49,7 @@ window.KShareReview = (() => {
           && (versionFilter.value === 'All versions' || versionFilter.value === version)
           && (!unchecked.checked || !reviewed.has(form));
       });
-      host.querySelector('.review-summary').textContent = (visible.length === 1 ? '1 form' : visible.length + ' forms') + ' shown · Sharing stories: ' + KShareSharing.names[relationship];
+      host.querySelector('.review-summary').textContent = (visible.length === 1 ? '1 form' : visible.length + ' forms') + ' shown · Story relationship: ' + KShareSharing.names[relationship];
       for (const card of grid.querySelectorAll('article')) {
         card.hidden = !visible.includes(card.dataset.form);
         card.classList.toggle('is-reviewed', reviewed.has(card.dataset.form));

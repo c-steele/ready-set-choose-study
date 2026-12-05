@@ -35,12 +35,17 @@ window.KSharePropCaptions = (() => {
   }
 
   function create(frame, item, index) {
-    if (item.block !== 'Prop') return null;
+    const sharing = item.block === 'Prop';
+    const relationshipStory = item.block === 'Story' && frame.stage;
+    if (!sharing && !relationshipStory) return null;
     const layer = svgElement('svg', {
       class: 'ks-prop-captions', viewBox: '0 0 720 720',
       preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false'
     });
-    if (index >= item.frames.length - 2) {
+    if (relationshipStory && frame.stage === 'test') {
+      addStrip(layer, frame.question, false);
+      addStrip(layer, frame.choicePrompt, true);
+    } else if (sharing && index >= item.frames.length - 2) {
       addStrip(layer, item.frames.at(-3).text, false);
       addStrip(layer, item.frames.at(-2).narrate, true);
     } else {
