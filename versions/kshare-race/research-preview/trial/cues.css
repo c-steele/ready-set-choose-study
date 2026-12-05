@@ -60,7 +60,7 @@ body:has(.ks-slide-navigator[open]) .ks-cue { animation-play-state: paused; }
 .ks-playback-controls .ks-pause { background: #256760; }
 .ks-playback-controls .ks-pause:hover { background: #1b514c; }
 .ks-playback-controls button:focus-visible { outline: 3px solid #16538f; outline-offset: 3px; }
-.ks-replay-symbol { font-size: 36px; line-height: .9; }
+.ks-replay-symbol { width: 29px; height: 29px; }
 .ks-pause-symbol {
   box-sizing: border-box;
   width: 22px;

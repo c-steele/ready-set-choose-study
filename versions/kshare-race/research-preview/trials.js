@@ -93,9 +93,16 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
         }
         const controls = document.createElement('div');
         controls.className = 'ks-playback-controls';
-        controls.innerHTML = '<button class="ks-replay" type="button"><span class="ks-replay-symbol" aria-hidden="true">▶</span><span>Replay</span></button><button class="ks-pause" type="button"><span class="ks-pause-symbol" aria-hidden="true"></span><span>Pause</span></button>';
+        controls.innerHTML = `
+          <button class="ks-replay" type="button">
+            <svg class="ks-replay-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>
+            </svg>
+            <span></span>
+          </button>
+          <button class="ks-pause" type="button"><span class="ks-pause-symbol" aria-hidden="true"></span><span>Pause</span></button>`;
         const replay = controls.querySelector('.ks-replay');
-        const replayLabel = options.onReplayStory ? 'Replay story' : 'Replay';
+        const replayLabel = options.onReplayStory ? 'Replay full story' : 'Replay';
         replay.lastElementChild.textContent = replayLabel;
         const pause = controls.querySelector('.ks-pause');
         const status = document.createElement('p');
@@ -151,7 +158,7 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
             const ok = await audio.play(text, null, {onTime: audioTime, effect});
             if (!active || attempt !== nonce) return;
             if (!ok) {
-              status.textContent = options.onReplayStory ? 'Tap Replay story to hear the story again.' : 'Tap Replay to hear this page.';
+              status.textContent = 'Tap ' + replayLabel + ' to try again.';
               return;
             }
           }
