@@ -58,7 +58,11 @@ window.KShareReview = (() => {
         url.hash = '';
         url.searchParams.set('form', card.dataset.form);
         url.searchParams.set('relationship', relationship);
-        card.querySelector('a').href = url.href;
+        url.searchParams.delete('action');
+        card.querySelector('.review-open').href = url.href;
+        url.searchParams.set('action', '1');
+        if (!url.searchParams.has('sound')) url.searchParams.set('sound', 'candidate');
+        card.querySelector('.review-sounds').href = url.href;
       }
       grid.querySelector('.review-empty').hidden = !!visible.length;
     }
@@ -71,7 +75,8 @@ window.KShareReview = (() => {
       card.innerHTML = `<div class="review-card-topline"><h2></h2><label class="review-done"><input type="checkbox"><span>Reviewed</span></label></div>
         <p class="review-card-context">First trio · Ice cream</p>
         <dl><div><dt>Main character</dt><dd></dd></div><div><dt>Upper choice</dt><dd></dd></div><div><dt>Lower choice</dt><dd></dd></div></dl>
-        <a class="review-open"><span>Open audio preview</span><span aria-hidden="true">↗</span></a>`;
+        <a class="review-open"><span>Open audio preview</span><span aria-hidden="true">↗</span></a>
+        <a class="review-sounds">Compare action sounds</a>`;
       card.querySelector('h2').textContent = form;
       const ids = [first.main, first.top, first.bottom];
       card.querySelectorAll('dd').forEach((el, index) => el.textContent = ids[index]);
@@ -84,7 +89,8 @@ window.KShareReview = (() => {
         try { localStorage.setItem(storageKey(relationship), JSON.stringify([...reviewed])); } catch {}
         render();
       };
-      const link = card.querySelector('a');
+      card.querySelector('.review-sounds').setAttribute('aria-label', 'Compare action sounds for ' + form);
+      const link = card.querySelector('.review-open');
       link.setAttribute('aria-label', 'Open ' + form + ' audio preview');
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

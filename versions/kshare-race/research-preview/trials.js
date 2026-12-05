@@ -106,7 +106,7 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
           </button>
           <button class="ks-pause" type="button"><span class="ks-pause-symbol" aria-hidden="true"></span><span>Pause</span></button>`;
         const replay = controls.querySelector('.ks-replay');
-        const replayLabel = options.onReplayStory ? 'Replay full story' : 'Replay';
+        const replayLabel = options.audition ? 'Play action' : options.onReplayStory ? 'Replay full story' : 'Replay';
         replay.lastElementChild.textContent = replayLabel;
         const pause = controls.querySelector('.ks-pause');
         const status = document.createElement('p');
@@ -140,15 +140,19 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
           audio.stop();
           choicesReady = false;
           if (!autoplay) setPaused(false);
+          pause.disabled = false;
           clearCues();
           status.textContent = '';
           updateChoices();
           try {
             if (pictureFailed) pictures.forEach(pic => { pic.src = pic.getAttribute('src'); });
-            await Promise.all(pictures.map(pic => pic.decode()));
+            if (!stage.classList.contains('ks-ready') || pictureFailed) {
+              await Promise.all(pictures.map(pic => pic.decode()));
+            }
           } catch {
             if (active && attempt === nonce) {
               pictureFailed = true;
+              pause.disabled = true;
               status.textContent = 'The picture could not load. Tap ' + replayLabel + ' to try again.';
             }
             return;
@@ -161,13 +165,23 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
             // Effects are keyed to the original slide. The two relationship steps
             // share one source picture and each receive their own narration.
             const sourceIndex = item.block === 'Prop' ? frame.slide - item.frames[0].slide : index;
-            const effect = window.KShareEffects.pathFor(item, sourceIndex);
+            let effect = window.KShareEffects.pathFor(item, sourceIndex);
+            if (effect && options.soundMode) {
+              const mode = options.soundMode();
+              if (mode === 'none') effect = null;
+              if (mode === 'candidate') effect = 'research-preview/sounds/' + String(item.number).padStart(2, '0') + '.mp3';
+            }
             const ok = await audio.play(text, null, {onTime: audioTime, effect});
             if (!active || attempt !== nonce) return;
             if (!ok) {
+              pause.disabled = true;
               status.textContent = 'Tap ' + replayLabel + ' to try again.';
               return;
             }
+          }
+          if (options.audition) {
+            pause.disabled = true;
+            return;
           }
           if (test) {
             choicesReady = true;
@@ -176,6 +190,9 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
           else if (await audio.delay(400, signal) && active && attempt === nonce) finish(null);
         }
         controller = {
+          replayAction() {
+            if (active && options.audition) play(frame.narrate);
+          },
           stop() {
             if (!active) return;
             active = false;
@@ -194,7 +211,8 @@ function kshareRaceTrials(form, jsPsych, responseId, options = {}) {
         options.onFrame?.({index: position, slide: frame.slide, itemNumber: item.number, item: item.item, block: item.block, isChoice: test});
         replay.onclick = () => {
           if (!active) return;
-          if (options.onReplayStory) options.onReplayStory(position - index);
+          if (options.audition) controller.replayAction();
+          else if (options.onReplayStory) options.onReplayStory(position - index);
           else play(frame.text);
         };
         play(frame.narrate || (test && options.readChoiceOnEntry && position === options.entryIndex ? frame.text : ''), true);

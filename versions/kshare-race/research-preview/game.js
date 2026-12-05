@@ -18,10 +18,21 @@
   const rows = [];
   let relationship = KShareSharing.fromUrl(new URL(location.href));
   let items;
+  const sound = document.getElementById('nav-sound');
+  const compare = document.getElementById('nav-compare');
+  const propSelector = document.getElementById('nav-prop');
+  const actionTools = document.getElementById('action-tools');
+  const requestedSound = researcher ? search.get('sound') : null;
+  sound.value = requestedSound === 'candidate' ? 'candidate'
+    : ['none', 'evelyn'].includes(requestedSound) ? 'none' : 'current';
+  const requestedProp = Number(search.get('action'));
+  let auditionProp = researcher && Number.isInteger(requestedProp) && requestedProp >= 1 && requestedProp <= 12
+    ? requestedProp : 0;
   const relationshipControl = KShareSharing.select(relationship, changeRelationship);
   relationshipControl.title = 'Relationship in sharing stories 1–12';
-  nav.append(relationshipControl);
+  nav.insertBefore(relationshipControl, sound);
   let form = embedded ? options.get('form') : search.get('form') || options.get('form');
+  if (!embedded && auditionProp && !forms.includes(form)) form = 'Girls B';
   let authenticated = false;
   let inspection = false;
   let runSequence = 0;
@@ -72,6 +83,52 @@
     });
     readyTimer=setInterval(notify,1500); notify();
   }
+  new ResizeObserver(() => {
+    if (!nav.hidden) document.body.style.setProperty('--ks-nav-height', nav.offsetHeight + 'px');
+  }).observe(nav);
+
+  function reviewUrl() {
+    const url = new URL(location.href);
+    if (auditionProp) url.searchParams.set('action', auditionProp);
+    else url.searchParams.delete('action');
+    url.searchParams.set('sound', sound.value);
+    history.replaceState(null, '', url);
+  }
+
+  function setAudition(number) {
+    auditionProp = number;
+    actionTools.hidden = !number;
+    compare.textContent = number ? 'Return to story' : 'Compare sounds';
+    if (number) propSelector.value = String(number);
+    reviewUrl();
+  }
+
+  function openAction(number) {
+    const index = screens.findIndex(screen => screen.block === 'Prop'
+      && screen.item.number === number && screen.frame.slide - screen.item.frames[0].slide === 3);
+    if (index < firstStory) return;
+    enterInspection();
+    setAudition(number);
+    disposeRun();
+    start(index - firstStory);
+  }
+
+  compare.onclick = () => {
+    if (auditionProp) {
+      setAudition(0);
+      disposeRun();
+      start(cursor - firstStory);
+    } else {
+      const current = screens[cursor];
+      openAction(current?.block === 'Prop' ? current.item.number : 1);
+    }
+  };
+  propSelector.onchange = () => openAction(Number(propSelector.value));
+  sound.onchange = () => {
+    reviewUrl();
+    if (auditionProp) window.KShareTrialPlayback?.replayAction?.();
+  };
+
   function updatePosition(index) {
     cursor = index;
     if (!researcher) return;
@@ -107,11 +164,15 @@
     form = selected;
     refreshContent();
     if (researcher) {
+      for (const item of items.filter(item => item.block === 'Prop')) {
+        propSelector.add(new Option(item.number + ' · ' + item.item, item.number));
+      }
       document.body.classList.add('ks-staff-preview');
     }
     panel.hidden = true;
     window.scrollTo(0, 0);
-    beginIntro(0);
+    if (auditionProp) openAction(auditionProp);
+    else beginIntro(0);
   }
 
   function invite() {
@@ -167,6 +228,7 @@
   function jump(index) {
     if (!researcher || terminal || index === cursor || index < 0 || index > lastScreen) return;
     enterInspection();
+    if (auditionProp) setAudition(0);
     if (index < firstStory && introControl) {
       introControl.show(index);
       return;
@@ -217,6 +279,7 @@
         const url = new URL(location.href);
         url.hash = '';
         url.searchParams.delete('form');
+        url.searchParams.delete('action');
         location.assign(url.href);
       },true);
     }
@@ -239,6 +302,8 @@
     let replayFrom = null;
     const playbackOptions = {
       items, relationship,
+      audition: Boolean(auditionProp),
+      soundMode: () => sound.value,
       onFrame(frame) { if (run === runSequence) updatePosition(firstStory + frame.index); },
       onReplayStory(storyStart) {
         if (run !== runSequence || terminal || stopping) return;
