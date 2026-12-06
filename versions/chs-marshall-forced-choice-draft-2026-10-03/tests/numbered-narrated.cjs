@@ -22,6 +22,7 @@ function verifyClip(id, text, step) {
 for (let n = 1; n <= 216; n++) {
   const plan = assignments.forNumber(n), session = buildNumbered(plan, assignments);
   assert.equal(session.questionOrder, 'has-to-only');
+  assert.equal(session.outcomeVersion, 'both-left-right');
   assert.equal(session.stats.substantive, 24);
   assert.equal(session.stats.individualEvaluationResponses, 12);
   for (const [i, layout] of plan.stories.entries()) {
@@ -38,9 +39,9 @@ for (let n = 1; n <= 216; n++) {
     const helperLine = helper => helper.description[0].toUpperCase() + helper.description.slice(1) +
       ' did NOT help ' + recipient + '.';
     assert.deepEqual(outcome.outcomeCaptions, [
-      helperLine(left), helperLine(right), 'No one helped ' + recipient + '.'
+      'No one helped ' + recipient + '.', helperLine(left), helperLine(right)
     ]);
-    assert.deepEqual(outcome.outcomeCueActors, [[left.id], [right.id], [left.id, right.id]]);
+    assert.deepEqual(outcome.outcomeCueActors, [[left.id, right.id], [left.id], [right.id]]);
     assert.equal(outcome.displayText, outcome.outcomeCaptions[0]);
     assert.equal(outcome.text, outcome.outcomeCaptions.join(' '));
     assert.equal(comparison.localId, 'meaner-compare');
@@ -68,5 +69,17 @@ for (let n = 1; n <= 216; n++) {
     else (step.choices || []).forEach((label,i) => verifyClip(mapped.options[i],label,step));
   }
 }
+// A saved Zoom pilot may resume between sentences of the outcome.
+const previousPlan = assignments.forNumber(6);
+const previousSession = buildNumbered(previousPlan, assignments, {helperOutcomes:true, summaryFirst:false});
+const previousOutcome = previousSession.steps.find(step => step.localId === 'outcome-summary');
+assert.equal(previousSession.outcomeVersion, 'left-right-both');
+assert.equal(previousOutcome.outcomeCaptions[2], 'No one helped the kid in the middle.');
+assert.deepEqual(previousOutcome.outcomeCueActors.map(actors => actors.length), [1, 1, 2]);
+const olderSession = buildNumbered(previousPlan, assignments, {helperOutcomes:false});
+const olderOutcome = olderSession.steps.find(step => step.localId === 'outcome-summary');
+assert.equal(olderOutcome.text, 'No one helped the kid in the middle.');
+assert.equal(olderOutcome.outcomeCaptions, undefined);
+
 for (const file of files) assert.ok(fs.statSync(path.resolve(directory,file)).size > 0, file);
 console.log('Verified 216 numbered narrated assignments, screen wording, media, left-to-right outcome captions and recordings, physical choice order and three-point ratings.');
