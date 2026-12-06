@@ -40,7 +40,7 @@
     if (run.assignmentNumber) {
       const plan = ZoomAssignment.forNumber(run.assignmentNumber);
       if (run.version >= 7) {
-        session = ObligationSession.buildNumbered(plan, ZoomAssignment, {helperOutcomes:run.version >= 8, summaryFirst:run.version >= 9});
+        session = ObligationSession.buildNumbered(plan, ZoomAssignment, {helperOutcomes:run.version >= 8, summaryFirst:run.version >= 9, repeatSummary:run.version >= 10});
         steps = session.steps.filter(step => step.pairing);
         return;
       }
@@ -102,7 +102,7 @@
     const plan = ZoomAssignment.forNumber(number);
     run = {
       id: Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(16).padStart(8,'0')).join(''),
-      version:9, assignmentNumber:plan.number, rehearsal:isRehearsal,
+      version:10, assignmentNumber:plan.number, rehearsal:isRehearsal,
       set:plan.set, care:plan.care, count:6, index:firstSlide, line:0, trail:[], ended:false
     };
     reconstruct();

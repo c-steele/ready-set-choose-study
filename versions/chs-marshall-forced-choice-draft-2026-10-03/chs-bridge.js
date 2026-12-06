@@ -1,7 +1,7 @@
 /* Isolated researcher review: parent keeps walkthrough responses in memory only. */
 (function (root) {
   'use strict';
-  const VERSION='marshall-chs-obligation-outcome-first-v5';
+  const VERSION='marshall-chs-obligation-outcome-repeat-v6';
   const params=new URLSearchParams(root.location.search);
   const embedded=root.parent!==root;
   let origin='';

@@ -31,7 +31,7 @@
     return next;
   }
 
-  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false, threePoint = false, helperOutcomes = false, summaryFirst = true} = {}) {
+  function storySteps(pairing, storyIndex, questionOrder, care, firstRatingSide, {revisedEvaluations = false, threePoint = false, helperOutcomes = false, summaryFirst = true, repeatSummary = summaryFirst} = {}) {
     const result = [], p = copy(pairing);
     // Use one clear name for the child recipient in every prompt and cue.
     if (!p.recipient.isAdult) {
@@ -81,14 +81,16 @@
     const outcomeSummary = `No one helped ${recipient.description}.`;
     const helperLines = helpers.map(helper => `${upper(helper.description)} did NOT help ${recipient.description}.`);
     if (helperOutcomes) {
-      const individualLines = helpers.map((helper, i) => ({text:helperLines[i], actors:[helper.id]}));
-      const groupLine = {text:outcomeSummary, actors:helpers.map(helper => helper.id)};
+      const individualLines = helpers.map((helper, i) => ({text:helperLines[i], actors:[helper.id], side:helper.side}));
+      const groupLine = {text:outcomeSummary, actors:helpers.map(helper => helper.id), side:'both'};
       const lines = summaryFirst ? [groupLine, ...individualLines] : [...individualLines, groupLine];
+      if (summaryFirst && repeatSummary) lines.push(groupLine);
       const outcomeCaptions = lines.map(line => line.text);
       add('outcome-summary', 'outcome-summary', {
         text:outcomeCaptions.join(' '), displayText:outcomeCaptions[0], outcomeVisual:true,
         outcomeCaptions, outcomeCueActors:lines.map(line => line.actors),
-        note:summaryFirst ? 'Start with both helpers, then name them from left to right.' : 'Read from left to right, then refer to both helpers together.'
+        outcomeVersion:lines.map(line => line.side).join('-'),
+        note:'Follow the highlighted helpers as you read each sentence.'
       });
     } else {
       add('outcome-summary', 'outcome-summary', {text:outcomeSummary, displayText:outcomeSummary, outcomeVisual:true,
@@ -289,7 +291,7 @@
     return {
       variant:'forced-choice', setId, setLabel:setId === 'all' ? 'All pairings · researcher review' : set.label,
       plan, threePoint:Boolean(options.threePoint), helperOutcomes:Boolean(options.helperOutcomes),
-      outcomeVersion:options.helperOutcomes ? (options.summaryFirst === false ? 'left-right-both' : 'both-left-right') : 'earlier-outcome',
+      outcomeVersion:steps.find(step => step.localId === 'outcome-summary')?.outcomeVersion || 'earlier-outcome',
       storySeed, pairingOrder, storyOrderVersion:plan ? plan.version : storySeed === null ? 'catalog-v1' : 'shuffle-v1',
       firstRatingSide, revisedEvaluations:Boolean(options.revisedEvaluations), practiceMode, assignmentNumber:assignment.assignmentNumber, questionOrder:questionOrder.id, questionOrderLabel:questionOrder.label,
       care:assignment.care, careLabel:careLabels[assignment.care],
@@ -297,9 +299,7 @@
       isAllReview:setId === 'all', pairings:steps.filter(step => step.localId === 'group').map(step => step.pairing), steps, stats:statsFor(steps, pairings.length),
       notes:plan ? [
         'Both helpers see the need. The child chooses who has to help.',
-        options.helperOutcomes ? (options.summaryFirst === false
-          ? 'The child hears the two individual outcomes from left to right, then hears that no one helped.'
-          : 'The child first hears that no one helped, then hears the two individual outcomes from left to right.') :
+        options.helperOutcomes ? 'The child hears the group outcome and each helper’s individual outcome in the order shown in the script.' :
           'The child hears once that no one helped.',
         'The child rates each helper individually (Not mean, A little mean, Very mean) and chooses who was meaner.',
         'The numbered assignment sets the six-story order, artwork, side roles and which helper is rated first. Helper choices are read from left to right.'
@@ -379,13 +379,13 @@
   function buildZoomStory(pairing, index, care, layout, options) {
     return storySteps(pairing, index, options?.threePoint ? obligationOnly : questionOrders[1], care, layout.firstRatingSide, options);
   }
-  function buildNumbered(plan, assignments, {helperOutcomes = true, summaryFirst = true} = {}) {
+  function buildNumbered(plan, assignments, {helperOutcomes = true, summaryFirst = true, repeatSummary = summaryFirst} = {}) {
     const pairings = plan.stories.map(story => {
       const source = catalog.pairings.find(pairing => pairing.id === story.pairingId);
       return assignments.numberedPairing(source, story.trialId);
     });
     return build(plan.set, obligationOnly.id, plan.number, plan.care, null,
-      {plan,pairings,revisedEvaluations:true,threePoint:true,helperOutcomes,summaryFirst});
+      {plan,pairings,revisedEvaluations:true,threePoint:true,helperOutcomes,summaryFirst,repeatSummary});
   }
   return {build, buildNumbered, buildZoomStory, parseStorySeed, resolveAssignment, toMarkdown, spokenWords, questionOrders};
 });

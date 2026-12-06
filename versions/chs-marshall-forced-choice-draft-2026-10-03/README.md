@@ -8,7 +8,7 @@ In this six-story study, children decide which of two people has to help someone
 
 1. The child meets the characters in their assigned stories. Two potential helpers stand on either side of the recipient. The recipient is an adult in three of the six family-set stories.
 2. The recipient is sad, is hungry, or drops a heavy box. Both helpers see what happened. The child chooses who **has to** give a hug, give strawberries, or help pick up the box.
-3. The narrator first says that no one helped the recipient. The narrator then names the person on the left who did not help, followed by the person on the right.
+3. The narrator first says that no one helped the recipient. The narrator then names the person on the left who did not help, followed by the person on the right, and closes by repeating that no one helped the recipient.
 4. The child rates each helper on the same three-point scale — **Not mean**, **A little mean**, or **Very mean**. Both people can receive the same rating.
 5. The child chooses who was meaner for failing to help.
 

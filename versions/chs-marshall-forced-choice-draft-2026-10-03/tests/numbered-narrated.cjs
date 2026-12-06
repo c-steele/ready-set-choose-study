@@ -22,7 +22,7 @@ function verifyClip(id, text, step) {
 for (let n = 1; n <= 216; n++) {
   const plan = assignments.forNumber(n), session = buildNumbered(plan, assignments);
   assert.equal(session.questionOrder, 'has-to-only');
-  assert.equal(session.outcomeVersion, 'both-left-right');
+  assert.equal(session.outcomeVersion, 'both-left-right-both');
   assert.equal(session.stats.substantive, 24);
   assert.equal(session.stats.individualEvaluationResponses, 12);
   for (const [i, layout] of plan.stories.entries()) {
@@ -39,9 +39,9 @@ for (let n = 1; n <= 216; n++) {
     const helperLine = helper => helper.description[0].toUpperCase() + helper.description.slice(1) +
       ' did NOT help ' + recipient + '.';
     assert.deepEqual(outcome.outcomeCaptions, [
-      'No one helped ' + recipient + '.', helperLine(left), helperLine(right)
+      'No one helped ' + recipient + '.', helperLine(left), helperLine(right), 'No one helped ' + recipient + '.'
     ]);
-    assert.deepEqual(outcome.outcomeCueActors, [[left.id, right.id], [left.id], [right.id]]);
+    assert.deepEqual(outcome.outcomeCueActors, [[left.id, right.id], [left.id], [right.id], [left.id, right.id]]);
     assert.equal(outcome.displayText, outcome.outcomeCaptions[0]);
     assert.equal(outcome.text, outcome.outcomeCaptions.join(' '));
     assert.equal(comparison.localId, 'meaner-compare');
@@ -71,6 +71,10 @@ for (let n = 1; n <= 216; n++) {
 }
 // A saved Zoom pilot may resume between sentences of the outcome.
 const previousPlan = assignments.forNumber(6);
+const openingOnlySession = buildNumbered(previousPlan, assignments, {repeatSummary:false});
+const openingOnly = openingOnlySession.steps.find(step => step.localId === 'outcome-summary');
+assert.equal(openingOnlySession.outcomeVersion, 'both-left-right');
+assert.deepEqual(openingOnly.outcomeCueActors.map(actors => actors.length), [2, 1, 1]);
 const previousSession = buildNumbered(previousPlan, assignments, {helperOutcomes:true, summaryFirst:false});
 const previousOutcome = previousSession.steps.find(step => step.localId === 'outcome-summary');
 assert.equal(previousSession.outcomeVersion, 'left-right-both');
