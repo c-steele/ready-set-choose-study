@@ -1,6 +1,6 @@
 'use strict';
 window.KShareReview = (() => {
-  const storageKey = relationship => 'kshare-race.neutral.' + relationship + '.reviewed.v1';
+  const storageKey = relationship => 'kshare-race.neutral.' + relationship + '.reviewed.v2';
 
   function mount(host, content, relationship, onRelationship, onOpen) {
     const forms = Object.keys(content);
@@ -22,10 +22,10 @@ window.KShareReview = (() => {
       </header>
       <section class="review-breakdown" aria-label="Questions in each form"><div><strong>12</strong><span>Sharing stories</span><small>Snacks, toys, and turns</small></div>
         <div><strong>8</strong><span>Questions about the kids</span><small>Friendship, family, and more</small></div>
-        <div><strong>8</strong><span>First-person questions</span><small>The child’s own choices</small></div></section>
+        <div><strong>9</strong><span>First-person questions</span><small>Includes exploratory family question</small></div></section>
       <section class="review-controls" aria-label="Filter forms"><label><span>Character set</span><select aria-label="Character set" data-set><option>All sets</option><option>Girls</option><option>Boys</option></select></label>
         <label><span>Version</span><select aria-label="Version" data-plan><option>All versions</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
-        <label data-relationship><span>Story relationship</span></label>
+        <label data-relationship><span>Sharing-story relationship</span></label>
         <label class="review-check-filter"><input type="checkbox" data-unchecked><span>Only show unchecked</span></label></section>
       <p class="review-summary" aria-live="polite"></p><section class="review-grid" aria-label="Available forms"></section>`;
 

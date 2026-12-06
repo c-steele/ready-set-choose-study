@@ -26,13 +26,15 @@
   sound.value = requestedSound === 'candidate' ? 'candidate'
     : ['none', 'evelyn'].includes(requestedSound) ? 'none' : 'current';
   const requestedProp = Number(search.get('action'));
+  const requestedTrial = !embedded ? Number(search.get('trial')) : 0;
+  const reviewTrial = Number.isInteger(requestedTrial) && requestedTrial >= 1 && requestedTrial <= 29 ? requestedTrial : 0;
   let auditionProp = researcher && Number.isInteger(requestedProp) && requestedProp >= 1 && requestedProp <= 12
     ? requestedProp : 0;
   const relationshipControl = KShareSharing.select(relationship, changeRelationship);
-  relationshipControl.title = 'Relationship in the sharing and third-person stories that introduce one';
+  relationshipControl.title = 'Relationship in sharing stories 1–12';
   nav.insertBefore(relationshipControl, sound);
   let form = embedded ? options.get('form') : search.get('form') || options.get('form');
-  if (!embedded && auditionProp && !forms.includes(form)) form = 'Girls B';
+  if (!embedded && (auditionProp || reviewTrial) && !forms.includes(form)) form = 'Girls B';
   let authenticated = false;
   let inspection = false;
   let runSequence = 0;
@@ -182,6 +184,7 @@
     panel.hidden = true;
     window.scrollTo(0, 0);
     if (auditionProp) openAction(auditionProp);
+    else if (reviewTrial) jump(screens.findIndex(screen => screen.item?.number === reviewTrial));
     else beginIntro(0);
   }
 
@@ -277,19 +280,20 @@
     document.body.classList.remove('ks-staff-preview');
     nav.hidden=true;intro.hidden=true;task.hidden=true;panel.hidden=false;
     window.KShareEvelyn?.stop();
-    const complete=!stopping && !inspection && rows.length===28;
+    const complete=!stopping && !inspection && rows.length===items.length;
     terminal=complete?'KSHARE_COMPLETE':'KSHARE_EXIT';
     if(embedded){
       const report=()=>send(terminal,{rows:rows.slice(),completedCount:rows.length,inspection});
       panelText(complete?'All done!':'The game has stopped.','Returning to Children Helping Science…');
       resendTimer=setInterval(report,1500);report();
     }else{
-      panelText(inspection?'Researcher review ended':complete?'Form complete':'Preview ended',form+' · '+rows.length+' of 28 choices.');
+      panelText(inspection?'Researcher review ended':complete?'Form complete':'Preview ended',form+' · '+rows.length+' of '+items.length+' choices.');
       action('Review all 8 forms',() => {
         const url = new URL(location.href);
         url.hash = '';
         url.searchParams.delete('form');
         url.searchParams.delete('action');
+        url.searchParams.delete('trial');
         location.assign(url.href);
       },true);
     }

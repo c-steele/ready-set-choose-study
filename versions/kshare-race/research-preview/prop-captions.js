@@ -11,7 +11,7 @@ window.KSharePropCaptions = (() => {
     return element;
   }
 
-  function addStrip(layer, line, bottom) {
+  function addStrip(layer, line, bottom, centered = false) {
     const y = bottom ? 680 : 0;
     layer.append(svgElement('rect', {
       x: 1, y: y + 1, width: 718, height: 38,
@@ -26,9 +26,9 @@ window.KSharePropCaptions = (() => {
     const size = Math.min(maxSize, maxSize * 706 / Math.max(1, width));
     const text = svgElement('text', {
       class: bottom ? 'ks-caption-bottom' : 'ks-caption-top',
-      x: 5, y: y + 20 + 0.35 * size, fill: '#000',
+      x: centered ? 360 : 5, y: y + 20 + 0.35 * size, fill: '#000',
       'font-size': size, 'font-family': font, 'font-weight': 'normal',
-      'text-anchor': 'start'
+      'text-anchor': centered ? 'middle' : 'start'
     });
     text.textContent = line;
     layer.append(text);
@@ -37,7 +37,8 @@ window.KSharePropCaptions = (() => {
   function create(frame, item, index) {
     const sharing = item.block === 'Prop';
     const relationshipStory = item.block === 'Story' && frame.stage;
-    if (!sharing && !relationshipStory) return null;
+    const headshot = item.block === 'Headshot' && frame.stage;
+    if (!sharing && !relationshipStory && !headshot) return null;
     const layer = svgElement('svg', {
       class: 'ks-prop-captions', viewBox: '0 0 720 720',
       preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', focusable: 'false'
@@ -49,7 +50,7 @@ window.KSharePropCaptions = (() => {
       addStrip(layer, item.frames.at(-3).text, false);
       addStrip(layer, item.frames.at(-2).narrate, true);
     } else {
-      addStrip(layer, frame.text, false);
+      addStrip(layer, frame.text, false, headshot);
     }
     return layer;
   }
