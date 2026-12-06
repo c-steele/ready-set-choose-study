@@ -83,8 +83,7 @@
     "revisedEvaluationScreens": 72,
     "revisedEvaluationRecordingCount": 87,
     "numberedHasToNewRecordings": 60,
-    "individualOutcomeSentenceRecordings": 15,
-    "pacedHeavyBoxWitnessRecordings": 28
+    "individualOutcomeSentenceRecordings": 15
   },
   "notes": [
     "This is the separate forced-choice adaptation. Each story has one prediction, one obligation, and one comparative evaluation choice between its two helpers.",
@@ -24970,11 +24969,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_d15f45a2d89bf2-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_d15f45a2d89bf2.mp3",
       "status": "native-recording",
-      "sha256": "ffd38dc50f108e7da1becee9bf52c8fa0ca8b09f97264fb08a42f22cf6bf8c36",
-      "bytes": 248729,
-      "durationSeconds": 6.19102,
+      "sha256": "771de25101094e73c98bc9bd335ce374e9db074cacd2289c5e3fbb89339917c6",
+      "bytes": 241416,
+      "durationSeconds": 6.034275,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -24983,15 +24982,6 @@
         "sourceFile": "56.The_kid’s_teacher_and_the_kid’.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_d15f45a2d89bf2.mp3",
-        "sourceSha256": "771de25101094e73c98bc9bd335ce374e9db074cacd2289c5e3fbb89339917c6",
-        "startSeconds": 1.78,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25193,11 +25183,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_65ace4a4101437-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_65ace4a4101437.mp3",
       "status": "native-recording",
-      "sha256": "4a0c31b2bec809ec470533b270d5123e169cdb9dd3d0626ad2236dbd59baacca",
-      "bytes": 249774,
-      "durationSeconds": 6.217143,
+      "sha256": "19bd77b22c4c21a99df73c933d444aad96d931b191f3bfefc8d9eae0ec9c0056",
+      "bytes": 242461,
+      "durationSeconds": 6.0604,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25206,15 +25196,6 @@
         "sourceFile": "60.The_kid’s_sister_and_the_kid’s.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_65ace4a4101437.mp3",
-        "sourceSha256": "19bd77b22c4c21a99df73c933d444aad96d931b191f3bfefc8d9eae0ec9c0056",
-        "startSeconds": 1.82,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25320,11 +25301,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_dd3e0ca1ff0aa6-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_dd3e0ca1ff0aa6.mp3",
       "status": "native-recording",
-      "sha256": "f0f0d98f8450abb4040feef311a2519eaf9cb5cae5058f905156b89fd0f2b641",
-      "bytes": 262313,
-      "durationSeconds": 6.530612,
+      "sha256": "75556620c5702228d4f1c4f48182733740ee2ddc8eb55f07f5c71aaa05447af3",
+      "bytes": 255000,
+      "durationSeconds": 6.373875,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25333,15 +25314,6 @@
         "sourceFile": "63.The_kid’s_friend_and_the_kid’s.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_dd3e0ca1ff0aa6.mp3",
-        "sourceSha256": "75556620c5702228d4f1c4f48182733740ee2ddc8eb55f07f5c71aaa05447af3",
-        "startSeconds": 2.16,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25391,11 +25363,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_1da5fbf74e3d7b-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_1da5fbf74e3d7b.mp3",
       "status": "native-recording",
-      "sha256": "15983abd506865a14ea63c81e9bce8982f3640df6df70ef6998bd8e1a7618c09",
-      "bytes": 247685,
-      "durationSeconds": 6.164898,
+      "sha256": "e0b41938d93606547069ee01ba154d8afa0269dfc0501fc77780d0d306c0de84",
+      "bytes": 240371,
+      "durationSeconds": 6.00815,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25404,15 +25376,6 @@
         "sourceFile": "65.The_kid’s_teacher_and_the_kid’.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_1da5fbf74e3d7b.mp3",
-        "sourceSha256": "e0b41938d93606547069ee01ba154d8afa0269dfc0501fc77780d0d306c0de84",
-        "startSeconds": 1.8,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25426,11 +25389,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_72c7fcba5cdf4d-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_72c7fcba5cdf4d.mp3",
       "status": "native-recording",
-      "sha256": "216c2405335ad63cd002a2f6fce46a31cbee637afcc6a2680482abb893565ad7",
-      "bytes": 253954,
-      "durationSeconds": 6.321633,
+      "sha256": "094b0d0282fceae0dfb838e660465b83a40d2d6510a830a67e9f7527c83a1238",
+      "bytes": 246641,
+      "durationSeconds": 6.1649,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25439,15 +25402,6 @@
         "sourceFile": "66.The_kid’s_mom_and_the_kid’s_si.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_72c7fcba5cdf4d.mp3",
-        "sourceSha256": "094b0d0282fceae0dfb838e660465b83a40d2d6510a830a67e9f7527c83a1238",
-        "startSeconds": 1.88,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25471,11 +25425,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_763283c9fc56e0-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_763283c9fc56e0.mp3",
       "status": "native-recording",
-      "sha256": "bf080b25de652293708aa0a172917d1fd1cc1455ec86320d22981f98caf6e1f9",
-      "bytes": 261268,
-      "durationSeconds": 6.50449,
+      "sha256": "6b2f660b4804c431e432e1e2b59f00b03d63446c7ceab5a24e71da5de901c2c6",
+      "bytes": 253955,
+      "durationSeconds": 6.34775,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25484,15 +25438,6 @@
         "sourceFile": "67.The_kid’s_classmate_and_the_ki.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_763283c9fc56e0.mp3",
-        "sourceSha256": "6b2f660b4804c431e432e1e2b59f00b03d63446c7ceab5a24e71da5de901c2c6",
-        "startSeconds": 2.0,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25542,11 +25487,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_fb1f40e21f3011-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_fb1f40e21f3011.mp3",
       "status": "native-recording",
-      "sha256": "ff8d3809f8bd7693cb33b0ca5bc31441a87af12a6714b7795a66558efd666a1d",
-      "bytes": 246640,
-      "durationSeconds": 6.138776,
+      "sha256": "dc26e2741d89a4a82318bcda6cdf55a36b88d6163e5183a17110e7dc45e438f8",
+      "bytes": 239326,
+      "durationSeconds": 5.982025,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25555,15 +25500,6 @@
         "sourceFile": "69.The_kid’s_teacher_and_the_kid’.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_fb1f40e21f3011.mp3",
-        "sourceSha256": "dc26e2741d89a4a82318bcda6cdf55a36b88d6163e5183a17110e7dc45e438f8",
-        "startSeconds": 1.84,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25613,11 +25549,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_d950889dfe65fc-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_d950889dfe65fc.mp3",
       "status": "native-recording",
-      "sha256": "4054003187cc26d6ed6f5b5338b12239711b08e58d0be934780fcad4f48a3f99",
-      "bytes": 249774,
-      "durationSeconds": 6.217143,
+      "sha256": "b36728f680eae7bdfa3557f4e453ba9f608591b52da9c4a6900743c6324cebf5",
+      "bytes": 242461,
+      "durationSeconds": 6.0604,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25626,15 +25562,6 @@
         "sourceFile": "71.The_kid’s_brother_and_the_kid’.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_d950889dfe65fc.mp3",
-        "sourceSha256": "b36728f680eae7bdfa3557f4e453ba9f608591b52da9c4a6900743c6324cebf5",
-        "startSeconds": 1.78,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25684,11 +25611,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_c74a02e4270c81-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_c74a02e4270c81.mp3",
       "status": "native-recording",
-      "sha256": "0e3addd10ebaf18a0d6af9722e1996785a26eae35b1edf44554bba37adff5e94",
-      "bytes": 252909,
-      "durationSeconds": 6.29551,
+      "sha256": "560a9382f81c923f79697c782b9020ec19ad1021f6e0b242feb87d0a6d632397",
+      "bytes": 245596,
+      "durationSeconds": 6.138775,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25697,15 +25624,6 @@
         "sourceFile": "73.The_kid’s_dad_and_the_kid’s_br.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_c74a02e4270c81.mp3",
-        "sourceSha256": "560a9382f81c923f79697c782b9020ec19ad1021f6e0b242feb87d0a6d632397",
-        "startSeconds": 1.82,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25719,11 +25637,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_eef1697c12ae7b-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_eef1697c12ae7b.mp3",
       "status": "native-recording",
-      "sha256": "bfcb266727edfc70359e3589c31df79d87a27b11fa4ec386144950716bcef89f",
-      "bytes": 247685,
-      "durationSeconds": 6.164898,
+      "sha256": "dda8a2a7b45e17ae8f461fc1b974a353e379e3bb9094a02217b8be7bdb32f6a4",
+      "bytes": 239326,
+      "durationSeconds": 5.982025,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25732,15 +25650,6 @@
         "sourceFile": "74.The_kid’s_dad_and_the_kid’s_mo.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_eef1697c12ae7b.mp3",
-        "sourceSha256": "dda8a2a7b45e17ae8f461fc1b974a353e379e3bb9094a02217b8be7bdb32f6a4",
-        "startSeconds": 1.76,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25754,11 +25663,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_d7def6fb22030c-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_d7def6fb22030c.mp3",
       "status": "native-recording",
-      "sha256": "d68d2a4cca255dee8f10218823f6520060698bfcc5aa9e3527610ffb3b82268c",
-      "bytes": 251864,
-      "durationSeconds": 6.269388,
+      "sha256": "acef937c39641947a69cef338babe7783e2032369346400fff700495794fa913",
+      "bytes": 244551,
+      "durationSeconds": 6.11265,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25767,15 +25676,6 @@
         "sourceFile": "75.The_kid’s_sister_and_the_kid’s.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_d7def6fb22030c.mp3",
-        "sourceSha256": "acef937c39641947a69cef338babe7783e2032369346400fff700495794fa913",
-        "startSeconds": 1.86,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25789,11 +25689,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_76c2b2b00dc32b-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_76c2b2b00dc32b.mp3",
       "status": "native-recording",
-      "sha256": "7776bb72a06c41cf77548c91af895020adedf9bc64a3874f7ff149da58541bae",
-      "bytes": 241415,
-      "durationSeconds": 6.008163,
+      "sha256": "014a82bca3d39b29d8922b7e05e475477df89513d173a506749071051feee2f3",
+      "bytes": 234102,
+      "durationSeconds": 5.851425,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25802,15 +25702,6 @@
         "sourceFile": "76.The_kid’s_dad_and_the_kid_both.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_76c2b2b00dc32b.mp3",
-        "sourceSha256": "014a82bca3d39b29d8922b7e05e475477df89513d173a506749071051feee2f3",
-        "startSeconds": 1.52,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -25902,11 +25793,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_b4fa8906161a8b-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_b4fa8906161a8b.mp3",
       "status": "native-recording",
-      "sha256": "eda288c18c7e9e8c2a9f8d889a6b04d9a742818ce0a96b4023a614ee9ac62181",
-      "bytes": 240370,
-      "durationSeconds": 5.982041,
+      "sha256": "b2af6b61c90c593e19a8ce35ce94ba016ac94df05e901176a163789481dfb2b5",
+      "bytes": 232012,
+      "durationSeconds": 5.799175,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -25915,15 +25806,6 @@
         "sourceFile": "80.The_kid_and_the_kid’s_mom_both.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_b4fa8906161a8b.mp3",
-        "sourceSha256": "b2af6b61c90c593e19a8ce35ce94ba016ac94df05e901176a163789481dfb2b5",
-        "startSeconds": 1.46,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -26015,11 +25897,11 @@
           "care": "help"
         }
       ],
-      "src": "assets/narration/evelyn_evaluation_r74_838a8f988c77d1-paced-box.mp3",
+      "src": "assets/narration/evelyn_evaluation_r74_838a8f988c77d1.mp3",
       "status": "native-recording",
-      "sha256": "edcdaac27ad3af78d267f5a5657d409723a6a0cec5092c58850cd1ad891e9c7e",
-      "bytes": 256044,
-      "durationSeconds": 6.373878,
+      "sha256": "c3ed17528eb662e3f47f3621e11609ba08a28f712b43dc81f917c7cb65efcb79",
+      "bytes": 247685,
+      "durationSeconds": 6.191,
       "provenance": {
         "voice": "NaturalReaders Commercial, Evelyn Soft",
         "speed": 0.9,
@@ -26028,15 +25910,6 @@
         "sourceFile": "84.The_teacher_on_the_left_and_th.mp3",
         "sourceArchiveSha256": "ab7fcd39157df1ee0d566dacc31cf0dc4d894413cbd6d6ac539e823387bebc04",
         "method": "Complete paragraph exported directly by NaturalReaders Commercial as a separate MP3; copied without re-encoding."
-      },
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_evaluation_r74_838a8f988c77d1.mp3",
-        "sourceSha256": "c3ed17528eb662e3f47f3621e11609ba08a28f712b43dc81f917c7cb65efcb79",
-        "startSeconds": 1.76,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
       }
     },
     {
@@ -26154,21 +26027,12 @@
       "id": "evelyn_numbered_e1d9efc59ebdc8",
       "text": "The kid’s mom and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_e1d9efc59ebdc8-paced-box.mp3",
-      "sha256": "27cdb825842b2aea93028bb2edbde5f1c1610fe3191c164c6febce3fe608cbb0",
-      "durationSeconds": 6.321633,
-      "bytes": 253954,
+      "src": "assets/narration/evelyn_numbered_e1d9efc59ebdc8.mp3",
+      "sha256": "6f77dbaae8d22bd854851a8619003177d92291d5f8f71587fc5c9001202a7269",
+      "durationSeconds": 6.1649,
+      "bytes": 246641,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_e1d9efc59ebdc8.mp3",
-        "sourceSha256": "6f77dbaae8d22bd854851a8619003177d92291d5f8f71587fc5c9001202a7269",
-        "startSeconds": 1.76,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_dab16068a02bea",
@@ -26207,21 +26071,12 @@
       "id": "evelyn_numbered_51bbafaa418075",
       "text": "The kid’s friend and the kid’s sister both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_51bbafaa418075-paced-box.mp3",
-      "sha256": "22f03cf99659546220f0f74040f00d39ac4a8cbbaf52e047c108814a72da9431",
-      "durationSeconds": 6.269388,
-      "bytes": 251864,
+      "src": "assets/narration/evelyn_numbered_51bbafaa418075.mp3",
+      "sha256": "387fc8ce9f4d3651b6ff7b048ba547523e3d78edb69046e6a6e2b027c0a3d3cc",
+      "durationSeconds": 6.11265,
+      "bytes": 244551,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_51bbafaa418075.mp3",
-        "sourceSha256": "387fc8ce9f4d3651b6ff7b048ba547523e3d78edb69046e6a6e2b027c0a3d3cc",
-        "startSeconds": 1.86,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_28aef72d142846",
@@ -26260,21 +26115,12 @@
       "id": "evelyn_numbered_617b4530b167e6",
       "text": "The kid’s best friend and the kid’s friend both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_617b4530b167e6-paced-box.mp3",
-      "sha256": "b307bcfa6d77fdee90cd5c876126e0afdd8fe72a44c436027a70d4ea6f908bfd",
-      "durationSeconds": 6.478367,
-      "bytes": 260223,
+      "src": "assets/narration/evelyn_numbered_617b4530b167e6.mp3",
+      "sha256": "665fa0946bb32f5bd1ca25b10525479dd0dcdbd2c55c90f63ef3eba28c8aa5ae",
+      "durationSeconds": 6.321625,
+      "bytes": 252910,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_617b4530b167e6.mp3",
-        "sourceSha256": "665fa0946bb32f5bd1ca25b10525479dd0dcdbd2c55c90f63ef3eba28c8aa5ae",
-        "startSeconds": 2.1,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_cd39533d6adb09",
@@ -26313,21 +26159,12 @@
       "id": "evelyn_numbered_935dd47d341b29",
       "text": "The kid’s friend and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_935dd47d341b29-paced-box.mp3",
-      "sha256": "83f599b25314125bc677d4852cc06dc96804bff2ef525edc0f7432c5111a4349",
-      "durationSeconds": 6.29551,
-      "bytes": 252909,
+      "src": "assets/narration/evelyn_numbered_935dd47d341b29.mp3",
+      "sha256": "c3b61663fe37af2d97740b314f109f87a141badabdd0a1c6a9154f3bd392b4ad",
+      "durationSeconds": 6.138775,
+      "bytes": 245596,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_935dd47d341b29.mp3",
-        "sourceSha256": "c3b61663fe37af2d97740b314f109f87a141badabdd0a1c6a9154f3bd392b4ad",
-        "startSeconds": 1.78,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_364976c91da2b4",
@@ -26366,21 +26203,12 @@
       "id": "evelyn_numbered_556df3e538fe91",
       "text": "The kid’s sister and the kid’s mom both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_556df3e538fe91-paced-box.mp3",
-      "sha256": "34209c13354d0aedb18c90e5c22327b24265a7793ba6673d580d43c6d78270df",
-      "durationSeconds": 6.19102,
-      "bytes": 248729,
+      "src": "assets/narration/evelyn_numbered_556df3e538fe91.mp3",
+      "sha256": "4ffe5fc4b251cc2b56c7a11aa6f7448b0198e4ea6a115c992c4d1b769a7348d6",
+      "durationSeconds": 6.034275,
+      "bytes": 241416,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_556df3e538fe91.mp3",
-        "sourceSha256": "4ffe5fc4b251cc2b56c7a11aa6f7448b0198e4ea6a115c992c4d1b769a7348d6",
-        "startSeconds": 1.78,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_6709b4c82624f7",
@@ -26419,21 +26247,12 @@
       "id": "evelyn_numbered_d409c639ec080e",
       "text": "The kid’s teacher and the kid’s classmate both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_d409c639ec080e-paced-box.mp3",
-      "sha256": "aee9195158431e48a806c29ca266bb619271f23c14c6955f5808d9a87fbfb9ef",
-      "durationSeconds": 6.452245,
-      "bytes": 259178,
+      "src": "assets/narration/evelyn_numbered_d409c639ec080e.mp3",
+      "sha256": "d31f830d0ca6c8dbc8e22beef47940c17b9a89fd78471c60cb20158c85b7b4e4",
+      "durationSeconds": 6.269375,
+      "bytes": 250820,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_d409c639ec080e.mp3",
-        "sourceSha256": "d31f830d0ca6c8dbc8e22beef47940c17b9a89fd78471c60cb20158c85b7b4e4",
-        "startSeconds": 1.88,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_9d7e4b8fff1081",
@@ -26472,21 +26291,12 @@
       "id": "evelyn_numbered_a2734f63c6ac24",
       "text": "The kid’s dad and the kid’s teacher both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_a2734f63c6ac24-paced-box.mp3",
-      "sha256": "5a502aa4c7739316acbb92aafee0d57d10c4a933947b7a08615bff42505cfb31",
-      "durationSeconds": 6.269388,
-      "bytes": 251864,
+      "src": "assets/narration/evelyn_numbered_a2734f63c6ac24.mp3",
+      "sha256": "834e19028a096a9763a2ad8dfd7bad705db79df2eba277b8ac5b7b977ba14cfb",
+      "durationSeconds": 6.11265,
+      "bytes": 244551,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_a2734f63c6ac24.mp3",
-        "sourceSha256": "834e19028a096a9763a2ad8dfd7bad705db79df2eba277b8ac5b7b977ba14cfb",
-        "startSeconds": 1.78,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_25c5209c493461",
@@ -26525,21 +26335,12 @@
       "id": "evelyn_numbered_c3fede9f6f0867",
       "text": "The kid’s friend and the kid’s brother both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_c3fede9f6f0867-paced-box.mp3",
-      "sha256": "48629d3ea06bf070e0f4d4a1a9feffe3f4034241ec986d5bbede524231d89bd5",
-      "durationSeconds": 6.243265,
-      "bytes": 250819,
+      "src": "assets/narration/evelyn_numbered_c3fede9f6f0867.mp3",
+      "sha256": "6d71cf4539baf643841a4f34465b6cedd3d63f1f9ce94d2876f3bd57192f51e7",
+      "durationSeconds": 6.086525,
+      "bytes": 243506,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_c3fede9f6f0867.mp3",
-        "sourceSha256": "6d71cf4539baf643841a4f34465b6cedd3d63f1f9ce94d2876f3bd57192f51e7",
-        "startSeconds": 1.78,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_7cf9152daa11df",
@@ -26578,21 +26379,12 @@
       "id": "evelyn_numbered_08928f02674360",
       "text": "The kid’s brother and the kid’s dad both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_08928f02674360-paced-box.mp3",
-      "sha256": "b4cdbb1347bf0b08faf1d6553e78c7b8eb6fafcc5d170d816709873c3a03dafa",
-      "durationSeconds": 6.19102,
-      "bytes": 248729,
+      "src": "assets/narration/evelyn_numbered_08928f02674360.mp3",
+      "sha256": "5ea9b6cd88e14e2c307305ab463bf7334b9299736124e208c76024320b4ce69f",
+      "durationSeconds": 6.034275,
+      "bytes": 241416,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_08928f02674360.mp3",
-        "sourceSha256": "5ea9b6cd88e14e2c307305ab463bf7334b9299736124e208c76024320b4ce69f",
-        "startSeconds": 1.8,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_50ca24af00a829",
@@ -26631,21 +26423,12 @@
       "id": "evelyn_numbered_c649a93e4e7937",
       "text": "The kid’s mom and the kid’s dad both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_c649a93e4e7937-paced-box.mp3",
-      "sha256": "f94c49a0ef0e2dc03f752557ac948c1997fd31151b03c740c5adbda99f503a57",
-      "durationSeconds": 6.19102,
-      "bytes": 248729,
+      "src": "assets/narration/evelyn_numbered_c649a93e4e7937.mp3",
+      "sha256": "4c274f3ac14e2c50ff3caaa90b0f8364b8519669b1b88c13b4ced32fbfb8160a",
+      "durationSeconds": 6.034275,
+      "bytes": 241416,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_c649a93e4e7937.mp3",
-        "sourceSha256": "4c274f3ac14e2c50ff3caaa90b0f8364b8519669b1b88c13b4ced32fbfb8160a",
-        "startSeconds": 1.82,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_ea528b92f0808a",
@@ -26684,21 +26467,12 @@
       "id": "evelyn_numbered_efe0aae6d2be89",
       "text": "The kid’s brother and the kid’s sister both see that the kid in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_efe0aae6d2be89-paced-box.mp3",
-      "sha256": "284e481f519572ce9e10dd7c643506872de5abcd82bebc090a8c28a4bafae106",
-      "durationSeconds": 6.29551,
-      "bytes": 252909,
+      "src": "assets/narration/evelyn_numbered_efe0aae6d2be89.mp3",
+      "sha256": "be1d5163071960b345f5edd8847c4a37041cef131720541ae7c77c2ca7f57089",
+      "durationSeconds": 6.138775,
+      "bytes": 245596,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_efe0aae6d2be89.mp3",
-        "sourceSha256": "be1d5163071960b345f5edd8847c4a37041cef131720541ae7c77c2ca7f57089",
-        "startSeconds": 1.88,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_feccbdc438d0a1",
@@ -26737,21 +26511,12 @@
       "id": "evelyn_numbered_a1dd58d8119de6",
       "text": "The kid and the kid’s dad both see that the mom in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_a1dd58d8119de6-paced-box.mp3",
-      "sha256": "70472f9f5339a19db1a0540bcea1dad99aa2892876f4ea36a450b01fe9b662ce",
-      "durationSeconds": 5.982041,
-      "bytes": 240370,
+      "src": "assets/narration/evelyn_numbered_a1dd58d8119de6.mp3",
+      "sha256": "62c06c71d752836988737cc7505213b8772c897cc14a470b31ea858b9e83c6f5",
+      "durationSeconds": 5.799175,
+      "bytes": 232012,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_a1dd58d8119de6.mp3",
-        "sourceSha256": "62c06c71d752836988737cc7505213b8772c897cc14a470b31ea858b9e83c6f5",
-        "startSeconds": 1.52,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_f0ecb3fd3d995d",
@@ -26790,21 +26555,12 @@
       "id": "evelyn_numbered_6cf8598719ccb2",
       "text": "The kid’s mom and the kid both see that the dad in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_6cf8598719ccb2-paced-box.mp3",
-      "sha256": "5e73c7b534630dca0463e0e945a5bda8bdf76121601f3b6e9cf64395a78b6567",
-      "durationSeconds": 6.034286,
-      "bytes": 242460,
+      "src": "assets/narration/evelyn_numbered_6cf8598719ccb2.mp3",
+      "sha256": "36b3babac20abbdd1e8f2b8651c618ec3eddc6745c17cf5ecb522788ccde3003",
+      "durationSeconds": 5.851425,
+      "bytes": 234102,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_6cf8598719ccb2.mp3",
-        "sourceSha256": "36b3babac20abbdd1e8f2b8651c618ec3eddc6745c17cf5ecb522788ccde3003",
-        "startSeconds": 1.48,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_4448804d86bf49",
@@ -26876,21 +26632,12 @@
       "id": "evelyn_numbered_6c96b5889a3646",
       "text": "The kid and the teacher on the right both see that the teacher in the middle needs help picking up the heavy box.",
       "kind": "prompt",
-      "src": "assets/narration/evelyn_numbered_6c96b5889a3646-paced-box.mp3",
-      "sha256": "f7a70f9950c0c3373c3d32929d0299210fbff3d71f77eacc72b99ade183ce998",
-      "durationSeconds": 6.243265,
-      "bytes": 250819,
+      "src": "assets/narration/evelyn_numbered_6c96b5889a3646.mp3",
+      "sha256": "21a61233a34460d72b3550ec3831fc0a4c9b4a3bbd67ca4115d9be07a9294f65",
+      "durationSeconds": 6.086525,
+      "bytes": 243506,
       "status": "verified-source-recording",
-      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study.",
-      "audioTreatment": {
-        "kind": "slower-heavy-box-witness-clause",
-        "source": "assets/narration/evelyn_numbered_6c96b5889a3646.mp3",
-        "sourceSha256": "21a61233a34460d72b3550ec3831fc0a4c9b4a3bbd67ca4115d9be07a9294f65",
-        "startSeconds": 1.7,
-        "tempo": 0.96,
-        "tempoRampSeconds": 0.35,
-        "preservesPitch": true
-      }
+      "provenance": "Complete NaturalReaders Commercial recording, Evelyn Soft at 0.90x, exported for the numbered HAS TO study."
     },
     {
       "id": "evelyn_numbered_d3a637acadc755",
