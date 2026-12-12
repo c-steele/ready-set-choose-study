@@ -461,7 +461,10 @@ async function speakCurrentPage() {
     if (mayAdvance(s)) {
       advanceTimer = setTimeout(() => {
         advanceTimer = null;
-        if (generation === narrationGeneration && !document.hidden && !reviewNav.isOpen) move(1);
+        if (generation === narrationGeneration && !document.hidden && !reviewNav.isOpen) {
+          index++;
+          render(true);
+        }
       }, afterNarrationMs);
     }
   } catch {
@@ -510,17 +513,20 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function move(delta){if(performance.now()-lastMove<170)return;lastMove=performance.now();index=Math.max(0,index+delta);if(index>=screens.length)index=0;render(delta===1)}
-app.addEventListener('click', e => {
-  const button = e.target.closest('button[data-move]');
-  if (!button) return;
+function stepForward() {
   if (narrated && voice && screens[index].kind === 'start' && !welcomeStarted && !welcomeHeard) {
     welcomeStarted = true;
-    button.textContent = 'Next ➜';
+    app.querySelector('.next').textContent = 'Next ➜';
     if (!speaking) speakCurrentPage();
-    return;
+  } else {
+    move(1);
   }
-  move(Number(button.dataset.move));
+}
+app.addEventListener('click', e => {
+  const button = e.target.closest('button[data-move]');
+  if (button?.dataset.move === '1') stepForward();
+  else if (button?.dataset.move === '-1') move(-1);
 });
-window.addEventListener('keydown',e=>{if(e.defaultPrevented||reviewNav.isOpen||e.target.closest("#tools")||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;const s=screens[index];if(e.key==='ArrowLeft'&&index){e.preventDefault();move(-1)}else if(s.part!=='choice'&&(e.key==='ArrowRight'||(e.key===' '&&e.target===document.body))){e.preventDefault();move(1)}});
+window.addEventListener('keydown',e=>{if(e.defaultPrevented||reviewNav.isOpen||e.target.closest("#tools")||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;const s=screens[index];if(e.key==='ArrowLeft'&&index){e.preventDefault();move(-1)}else if(s.part!=='choice'&&(e.key==='ArrowRight'||(e.key===' '&&e.target===document.body))){e.preventDefault();stepForward()}});
 init();
 </script></html>
