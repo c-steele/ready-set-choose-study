@@ -36,13 +36,54 @@ const recordings = {
   ]
 };
 // Per-slide recordings. Reuse the audio element so one tap can start a whole slide on mobile.
-window.createStudyNarrator = function createStudyNarrator({onStatus = () => {}} = {}) {
+window.createStudyNarrator = function createStudyNarrator({onStatus = () => {}, onChoiceCue = () => {}} = {}) {
   const audio = new Audio();
   audio.preload = 'auto';
+  // Seconds in each options recording: first name starts, second name starts, second name ends.
+  // The options are always spoken in the same left-to-right order as the displayed helpers.
+  const nameCues = {
+    'the-kids-mom-or-the-kids-teacher.mp3': [0.50, 1.50, 2.44],
+    'the-kids-teacher-or-the-kids-mom.mp3': [0.68, 1.84, 2.52],
+    'the-kids-teacher-or-the-kids-coach.mp3': [0.46, 1.62, 2.72],
+    'the-kids-coach-or-the-kids-teacher.mp3': [0.46, 1.50, 2.50],
+    'the-kids-sister-or-the-kids-classmate.mp3': [0.60, 1.78, 2.92],
+    'the-kids-classmate-or-the-kids-sister.mp3': [0.58, 1.86, 2.74]
+  };
   let active = null;
+  let cues = null;
+  let frame = 0;
+  let currentSide = null;
+
+  function showSide(side) {
+    if (side === currentSide) return;
+    currentSide = side;
+    onChoiceCue(side);
+  }
+  function clearHighlight() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    showSide(null);
+  }
+  function followNames() {
+    frame = 0;
+    if (!cues || !active || audio.paused || audio.ended) return showSide(null);
+    const [first, second, end] = cues;
+    const time = audio.currentTime;
+    if (time < first || time >= end) showSide(null);
+    else showSide(time < second ? 'left' : 'right');
+    if (time < end) frame = requestAnimationFrame(followNames);
+  }
+  audio.addEventListener('playing', () => {
+    if (cues && !frame) followNames();
+  });
+  for (const event of ['pause', 'waiting', 'seeking']) {
+    audio.addEventListener(event, clearHighlight);
+  }
   function stop() {
     const request = active;
     active = null;
+    cues = null;
+    clearHighlight();
     audio.onended = null;
     audio.onerror = null;
     audio.pause();
@@ -66,6 +107,8 @@ window.createStudyNarrator = function createStudyNarrator({onStatus = () => {}} 
       function finish(success, status) {
         if (active !== request) return;
         active = null;
+        cues = null;
+        clearHighlight();
         audio.onended = null;
         audio.onerror = null;
         onStatus(status);
@@ -75,6 +118,8 @@ window.createStudyNarrator = function createStudyNarrator({onStatus = () => {}} 
         if (active !== request) return;
         if (request.next === sources.length) return finish(true, 'Replay available');
         const url = sources[request.next++];
+        clearHighlight();
+        cues = nameCues[url.split('/').pop()] || null;
         audio.onended = next;
         audio.onerror = () => finish(false, 'Recording unavailable');
         audio.src = url;
