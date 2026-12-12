@@ -377,7 +377,9 @@ function setupNavigator() {
 }
 
 const audioStatus = document.getElementById('audioStatus');
-const narrator = isLive ? null : createStudyNarrator({onStatus: message => { audioStatus.textContent = message; }});
+const narrator = isLive ? null : createStudyNarrator({onStatus: message => {
+  audioStatus.textContent = message === 'Tap Play narration' ? 'Tap Replay to listen' : message;
+}});
 const cue = (key, text) => ({key, text});
 function choiceOptions(s) {
   const {left, right} = displayRoles(s.pair);
@@ -403,13 +405,55 @@ function narrationFor(s) {
   if (s.part === 'need') return [cue('need-' + s.act + (s.act === 'help' ? '-' + s.place : ''), text)];
   return [cue('kid', text)];
 }
-function playCurrentSlide() {
-  if (narrator) return narrator.play(narrationFor(screens[index]));
+const slidePauseMs = 450;
+let readingGeneration = 0;
+let advanceTimer = null;
+let readingActive = false;
+let interruptedSlide = null;
+let entranceFinished = Promise.resolve(true);
+let welcomeStarted = false;
+let welcomeHeard = false;
+
+function stopReading() {
+  readingGeneration++;
+  clearTimeout(advanceTimer);
+  advanceTimer = null;
+  readingActive = false;
+  narrator?.stop();
 }
-function stopReading() {narrator?.stop();}
+async function playCurrentSlide() {
+  if (!narrator || document.hidden || reviewNav.isOpen) return;
+  stopReading();
+  const generation = readingGeneration;
+  const slide = screens[index];
+  readingActive = true;
+  const finished = await narrator.play(narrationFor(slide));
+  if (generation !== readingGeneration) return;
+  if (finished && slide.kind === 'start') welcomeHeard = true;
+  if (!finished || slide.part === 'choice' || slide.kind === 'end' ||
+      (slide.kind === 'start' && !welcomeStarted)) {
+    readingActive = false;
+    return;
+  }
+  // Keep both the door animation and its recording visible through completion.
+  const shown = await entranceFinished;
+  if (!shown || generation !== readingGeneration) return;
+  advanceTimer = setTimeout(() => {
+    if (generation === readingGeneration && !document.hidden && !reviewNav.isOpen) move(1);
+  }, slidePauseMs);
+}
+function syncReading() {
+  if (document.hidden || reviewNav.isOpen) {
+    if (readingActive) interruptedSlide = index;
+    stopReading();
+  } else if (interruptedSlide === index) {
+    interruptedSlide = null;
+    playCurrentSlide();
+  }
+}
 window.addEventListener('pagehide', stopReading);
-document.addEventListener('visibilitychange', () => {if (document.hidden) stopReading();});
-document.getElementById('picker').addEventListener('toggle', () => {if (reviewNav.isOpen) stopReading();});
+document.addEventListener('visibilitychange', syncReading);
+document.getElementById('picker').addEventListener('toggle', syncReading);
 function nextLabel(text) {return '<button class="next" data-move="1">' + text + ' &nbsp;➜</button>';}
 const backButton = '<button class="back" data-move="-1">← Back</button>';
 const placeLabel = place => place === 'home' ? 'At home' : 'At school';
@@ -421,13 +465,17 @@ function card(stamp, title, words, caption) {
 }
 function render(enter = false) {
   stopReading();
+  interruptedSlide = null;
   if (entrance) {entrance.destroy(); entrance = null;}
+  entranceFinished = Promise.resolve(true);
   const s = screens[index];
   const {kind, place, act, pair, count, part} = s;
   const isChoice = part === 'choice';
   audioStatus.textContent = isLive ? 'Researcher reads aloud' : '';
   let view;
   if (kind === 'start') {
+    welcomeStarted = false;
+    welcomeHeard = false;
     view = card('Ready?', welcomeTitle, welcomeInstruction, 'Start');
   } else if (kind === 'end') {
     view = card(totalStories + ' stories', 'All done!', 'Thank you for playing!', 'Play again');
@@ -479,19 +527,30 @@ function render(enter = false) {
     replay.type = 'button';
     replay.className = 'replay';
     replay.id = 'playNarration';
-    replay.textContent = '▶ Play narration';
+    replay.textContent = '↻ Replay';
+    replay.setAttribute('aria-label', 'Play or replay this slide’s narration');
     replay.onclick = playCurrentSlide;
     app.querySelector('.foot').append(replay);
-    playCurrentSlide();
   }
   const layer = app.querySelector('.ksize-entry-layers');
   if (layer) {
     // Keep the room caption in sync with its narration while the doors open.
     const controller = entrance = entranceController(layer, place.toUpperCase());
-    controller.play().then(finished => {
+    entranceFinished = controller.play().then(finished => {
       if (finished && entrance === controller) layer.remove();
+      return finished;
     });
   }
+  if (narrator && kind !== 'start') playCurrentSlide();
+}
+function nextOrStart() {
+  if (!narrator || screens[index].kind !== 'start' || welcomeStarted || welcomeHeard) {
+    move(1);
+    return;
+  }
+  welcomeStarted = true;
+  app.querySelector('.next').textContent = 'Next ➜';
+  if (!readingActive) playCurrentSlide();
 }
 function move(delta) {
   if (performance.now() - lastMove < 170) return;
@@ -502,12 +561,14 @@ function move(delta) {
 }
 app.addEventListener('click', e => {
   const b = e.target.closest('button[data-move]');
-  if (b) move(Number(b.dataset.move));
+  if (!b) return;
+  if (b.dataset.move === '1') nextOrStart();
+  else move(-1);
 });
 window.addEventListener('keydown', e => {
   if (e.defaultPrevented || reviewNav.isOpen || e.target.closest('#tools') || e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
   if (screens[index].part !== 'choice' && e.key === ' ' && e.target === document.body) {
-    e.preventDefault(); move(1);
+    e.preventDefault(); nextOrStart();
   }
 });
 setupNavigator();
