@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Helps Where? · Study previews</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#29313b;background:#f7f5f8;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;padding:0 32px;margin:auto}
+header{margin-top:34px}
+header p,figure,p,h1,h2{margin:0}
+.eyebrow{font-size:13px;font-weight:750;color:#744779;letter-spacing:.07em;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.055em;margin:8px 0 12px}
+.intro{font-size:18px;line-height:1.5;max-width:680px}
+main{padding-bottom:34px}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 24px}
+.scene{border-radius:14px;overflow:hidden;background:#e8e7e3;position:relative;aspect-ratio:3.3/1}
+.scene img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 46%}
+.scene figcaption{position:absolute;bottom:8px;left:10px;background:#fffc;color:#33303c;font-size:13px;font-weight:750;padding:4px 10px;border-radius:6px}
+h2{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.orders{padding:21px 24px;background:#fff;border:1px solid #ded8df;border-radius:14px}
+.orders h2{margin-bottom:12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 7px;text-align:left;vertical-align:middle;border-bottom:1px solid #e8e4e9}
+th{color:#55555e;font-size:13px;font-weight:700}
+td:first-child,th:first-child{padding-left:0}
+td:last-child{text-align:right;padding-right:0}
+tbody tr:last-child td{border-bottom:0}
+.pairlist{font-size:14px;line-height:1.5;color:#414750;margin:2px 0 11px}
+a{color:#65316f;font-weight:680}
+.go{padding:5px 12px;border:1px solid #d3c6d5;border-radius:7px;text-decoration:none;background:#fbf7fc;white-space:nowrap;display:inline-block}
+.go:hover{border-color:#805484;background:#f1e8f3}
+a:focus-visible{outline:3px solid #156caa;outline-offset:2px}
+.bottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:15px;border-top:1px solid #e8e4e9;padding-top:17px}
+.random{background:#643c70;color:white;border-radius:8px;display:inline-block;text-decoration:none;padding:10px 14px}
+.bottom p{max-width:480px;color:#4d5056;font-size:14px;line-height:1.45}
+details{margin:17px 1px;color:#464750;line-height:1.5;font-size:14px}
+summary{cursor:pointer;font-weight:675;color:#57355e}
+details p{max-width:760px;margin-top:7px}
+@media(max-width:580px){header,main{padding-inline:15px}header{margin-top:22px}.intro{font-size:16px}.orders{padding:15px 12px}.scenes{gap:7px;margin:16px 0}.scene{aspect-ratio:1.8}.scene figcaption{bottom:5px;left:5px}.tablewrap th,.tablewrap td{font-size:13px;padding:8px 3px}.go{padding:6px}.bottom{gap:10px}}
+.modes{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end}.zoom{background:#fff;color:#444952;border-color:#d3d5d9}
+@media(max-width:720px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block}.tablewrap th{display:none}.tablewrap tr{border-block-end:1px solid #e8e4e9;padding:9px 0}.tablewrap td{display:inline-block;border:0;padding:2px 0;font-size:14px}.tablewrap td:nth-child(1)::after{content:" → "} .tablewrap td:nth-child(3)::before{content:" · "}.tablewrap td:last-child{display:block}.modes{justify-content:flex-start;margin-top:4px}.tablewrap tr:last-child{border:0}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Researcher preview</p>
+<h1>Who Helps Where?</h1>
+<p class="intro">Each child hears six stories at home and six at school. In each place, they see all three pairs for a hug and all three for help with a heavy box.</p>
+</header>
+<main>
+<div class="scenes">
+<figure class="scene"><img src="assets/house-exterior.webp" alt="Exterior of the house in the study"><figcaption>Home</figcaption></figure>
+<figure class="scene"><img src="assets/school-exterior.webp" alt="Exterior of the school in the study"><figcaption>School</figcaption></figure>
+</div>
+<section class="orders" aria-labelledby="orders">
+<h2 id="orders">Preview a session</h2>
+<p class="pairlist">Choose <strong>Narrated</strong> to hear each page, or <strong>Researcher reads (Zoom)</strong> to read the captions aloud. Both have Back, Skip, and a slide navigator.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">First block</th><th scope="col">Second block</th><th scope="col">Care acts in both blocks</th><th scope="col">Preview mode</th></tr></thead>
+<tbody>
+<tr><td>Home</td><td>School</td><td>Hug → Heavy box</td><td><div class="modes"><a class="go" href="player.html?order=home-hug&amp;pairOrder=msc&amp;sides=0&amp;mode=narrated" aria-label="Narrated · Home first, Hug first">Narrated</a><a class="go zoom" href="player.html?order=home-hug&amp;pairOrder=msc&amp;sides=0&amp;mode=live" aria-label="Researcher reads (Zoom) · Home first, Hug first">Researcher reads (Zoom)</a></div></td></tr>
+<tr><td>Home</td><td>School</td><td>Heavy box → Hug</td><td><div class="modes"><a class="go" href="player.html?order=home-help&amp;pairOrder=msc&amp;sides=0&amp;mode=narrated" aria-label="Narrated · Home first, Heavy box first">Narrated</a><a class="go zoom" href="player.html?order=home-help&amp;pairOrder=msc&amp;sides=0&amp;mode=live" aria-label="Researcher reads (Zoom) · Home first, Heavy box first">Researcher reads (Zoom)</a></div></td></tr>
+<tr><td>School</td><td>Home</td><td>Hug → Heavy box</td><td><div class="modes"><a class="go" href="player.html?order=school-hug&amp;pairOrder=msc&amp;sides=0&amp;mode=narrated" aria-label="Narrated · School first, Hug first">Narrated</a><a class="go zoom" href="player.html?order=school-hug&amp;pairOrder=msc&amp;sides=0&amp;mode=live" aria-label="Researcher reads (Zoom) · School first, Hug first">Researcher reads (Zoom)</a></div></td></tr>
+<tr><td>School</td><td>Home</td><td>Heavy box → Hug</td><td><div class="modes"><a class="go" href="player.html?order=school-help&amp;pairOrder=msc&amp;sides=0&amp;mode=narrated" aria-label="Narrated · School first, Heavy box first">Narrated</a><a class="go zoom" href="player.html?order=school-help&amp;pairOrder=msc&amp;sides=0&amp;mode=live" aria-label="Researcher reads (Zoom) · School first, Heavy box first">Researcher reads (Zoom)</a></div></td></tr>
+</tbody></table></div>
+<div class="bottom">
+<div class="modes"><a class="random" href="player.html?mode=narrated">Randomized · Narrated</a><a class="go zoom" href="player.html?mode=live">Randomized · Researcher reads (Zoom)</a></div>
+<p>Randomizes the block order, care-act order, pairing order, and helpers’ left–right positions. You can share the resulting link to replay that version.</p>
+</div>
+</section>
+<details><summary>Pairings and order</summary><p>In the four examples, each set of three stories uses Mom–Teacher, Sister–Classmate, then Teacher–Coach. The randomized preview draws a pairing order once per child and repeats it across care acts and contexts. Each pair also keeps its left–right positions throughout the session.</p>
+<p>The full house or school entrance plays once at the start of its block. This preview records no participant responses.</p></details>
+</main>
+</body>
+</html>
