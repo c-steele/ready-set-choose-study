@@ -14,6 +14,7 @@ h1,p{margin:0;text-wrap:pretty}
 .caption,.choices{background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.022em;text-align:center;line-height:1.12;padding:0 1.5cqw;font-size:2.76cqw;height:7.1cqw}
 .choices{height:4.95cqw;font-size:2.8cqw}.choices.blank{background:white;color:#35566d;font-size:1.95cqw;font-weight:650}
 .scene{position:relative;aspect-ratio:2.14;isolation:isolate;overflow:hidden;background:#fff}.room,.people{position:absolute;width:100%;pointer-events:none;left:0}.room{height:100%;object-fit:cover;object-position:50% 57%;opacity:.83}.people{height:auto;top:-12.9%;clip-path:inset(10% 0 22.95%);z-index:1}
+.people.food{clip-path:inset(10% 0 13%)}
 .people.mirrored{transform:scaleX(-1)}
 .tag{position:absolute;top:82.4%;height:9.4%;width:21.2%;z-index:3;font-size:2.43cqw;letter-spacing:-.025em;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;transform:translateX(-50%);font-weight:850;border-radius:3px}
 .l{left:17.8%}.m{left:50%}.r{left:82.2%}
@@ -496,7 +497,7 @@ function render(enter = false) {
     const {left, right, accent, mirrored} = displayRoles(pair);
     const kidPair = pair === 'sister';
     const state = part === 'need' || isChoice ? act : 'intro';
-    const imageSrc = state === 'food' ? 'assets/' + pair + '-food.png' : art[pair + state];
+    const imageSrc = state === 'food' ? 'assets/' + pair + '-food.png?v=2' : art[pair + state];
     const label = (pos, word) => '<div class="tag ' + pos + '">' + word.toUpperCase() + '</div>';
     const target = (pos, word) => {
       const cls = 'target ' + pos + (kidPair ? ' kids' : '');
@@ -510,7 +511,7 @@ function render(enter = false) {
     view = '<div class="head"><span class="pill">Story ' + count + ' of ' + totalStories +
       '</span><span class="pill">' + placeLabel(place) + '</span></div><section class="board" style="--accent:' +
       accent + '"><h1 class="caption">' + phrasesFor(s)[part] + '</h1><div class="scene"><img class="room" src="' +
-      art[pair + place] + '" alt=""><img class="people' + (mirrored ? ' mirrored' : '') + '" src="' + imageSrc +
+      art[pair + place] + '" alt=""><img class="people' + (state === 'food' ? ' food' : '') + (mirrored ? ' mirrored' : '') + '" src="' + imageSrc +
       '" alt="Three characters with a kid in the middle">' + labels + cue + '</div><div class="choices ' +
       (isChoice ? '' : 'blank') + '">' + (isChoice ? choiceOptions(s) : 'Look at the picture.') +
       '</div><div class="foot">' + backButton + (isChoice ?
