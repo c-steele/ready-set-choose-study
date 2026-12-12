@@ -1,5 +1,6 @@
 (() => {
 const recordings = {
+  "oh no the kid in the middle is hungry now": "narration/oh-no-the-kid-in-the-middle-is-hungry-now.mp3",
   "this little one is a kid": "narration/this-little-one-is-a-kid.mp3",
   "this big one is this kids mom": "narration/this-big-one-is-this-kids-mom.mp3",
   "this little one is this kids sister": "narration/this-little-one-is-this-kids-sister.mp3",

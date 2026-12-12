@@ -52,8 +52,15 @@ td,th{text-align:left}td:last-child{text-align:left}.tablewrap th:last-child{wid
 #modes{display:flex;flex-wrap:wrap;gap:8px 16px;border:0;border-top:1px solid #e8e4e9;margin:14px 0 8px;padding:6px 0}
 #modes legend{font-size:14px;font-weight:700;padding-right:8px}#modes label{display:flex;gap:5px;align-items:center;font-size:14px;cursor:pointer}#modes input{accent-color:#744779}
 @media(max-width:620px){.starts{grid-template-columns:1fr;gap:8px}.start-mode{padding:11px 13px}}
+.wordings{border:0;padding:0;margin:18px 0 4px;display:flex;gap:8px;flex-wrap:wrap}
+.wordings legend{font-size:15px;font-weight:700;margin-bottom:6px}
+.wordings label{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #baa3c1;border-radius:7px;background:white;font-size:15px;cursor:pointer}
+.wordings label:has(:checked){background:#643c70;border-color:#643c70;color:white}.wordings input{accent-color:#744779;margin:0}
 </style></head>
 <body><header><p class="eyebrow">Who Helps Where? · Researcher preview</p><h1>Who HAS TO help?</h1>
+<fieldset class="wordings"><legend>Question wording</legend>
+<label><input type="radio" name="wording" value="specific" checked> Specific action</label>
+<label><input type="radio" name="wording" value="general"> General help</label></fieldset>
 <p class="intro">Who has to give a hug, give strawberries, or help lift a heavy box? Each child sees three pairs of helpers for each kind of care, at home and at school. Each child hears nine stories at home and nine at school, for 18 in all.</p>
 <nav class="starts" aria-label="Start an example session">
 <a class="start-mode" href="player.html?mode=narrated&amp;contextOrder=home&amp;acts=hug%2Cfood%2Chelp&amp;pairOrder=msc&amp;sides=0"><strong>▶ Fully narrated preview</strong><span>Hear the story, the HAS TO question, and both choices.</span></a>
@@ -73,6 +80,52 @@ td,th{text-align:left}td:last-child{text-align:left}.tablewrap th:last-child{wid
 <details><summary>Randomization and preview controls</summary><p>The randomized session draws the context order, care act order, pair order, and helpers’ left–right positions. In that session the same pair order and sides are used in both places. The URL saves the assigned order for review.</p><p>Use Back or Skip to move between slides. The researcher preview does not save participant responses.</p></details>
 </main><script>
 const modes = document.getElementById('modes');
+const words = document.querySelector('.wordings');
+const intro = document.querySelector('.intro');
+const exampleIntro = document.querySelector('.pairlist');
+const specificIntro = intro.textContent;
+const specificExampleIntro = exampleIntro.textContent;
+const query = new URL(location.href).searchParams;
+function updateQuery(key, value) {
+  const url = new URL(location.href);
+  url.searchParams.set(key, value);
+  try { history.replaceState(null, '', url); } catch {}
+}
+function applyWording(wording) {
+  const general = wording === 'general';
+  words.querySelector('[value="' + (general ? 'general' : 'specific') + '"]').checked = true;
+  intro.textContent = general
+    ? 'Who has to help the kid in the middle when they’re sad, hungry, or have dropped a heavy box? Each child hears nine stories at home and nine at school, for 18 in all.'
+    : specificIntro;
+  exampleIntro.textContent = specificExampleIntro + (general ? ' Each story opens outside the house or school, then moves inside.' : '');
+  for (const link of document.querySelectorAll('.starts a, .orders a')) {
+    const url = new URL(link.href);
+    if (general) url.searchParams.set('wording', 'general');
+    else url.searchParams.delete('wording');
+    link.href = url;
+  }
+  document.querySelector('.tablewrap th[scope=col]').textContent = general ? 'Need order' : 'Care act order';
+  const needNames = {hug: 'Sad', food: 'Hungry', help: 'Dropped a heavy box'};
+  const actionNames = {hug: 'Hug', food: 'Strawberries', help: 'Heavy box'};
+  const names = general ? needNames : actionNames;
+  for (const row of document.querySelectorAll('tbody tr')) {
+    const acts = new URL(row.querySelector('a').href).searchParams.get('acts').split(',');
+    const order = acts.map(act => names[act]).join(' → ');
+    row.querySelector('th').textContent = order;
+    for (const link of row.querySelectorAll('a')) link.setAttribute('aria-label', 'Preview ' + order + ', ' + link.textContent.toLowerCase());
+  }
+  document.getElementById('audio-heading').textContent = general ? 'Listen to the three house questions' : 'Listen to the three questions';
+  for (const [act,slug] of Object.entries({hug:'sad',food:'hungry',help:'box'})) {
+    const audio = document.getElementById('audio-' + act);
+    const label = general ? needNames[act] : actionNames[act];
+    const src = general ? 'general-audio/has-to-house-' + slug + '.mp3' : 'audio/' + act + '.mp3';
+    if (audio.getAttribute('src') !== src) {audio.pause(); audio.src = src;}
+    document.querySelector('label[for="audio-' + act + '"]').textContent = label;
+    audio.setAttribute('aria-label', label + ' HAS TO question');
+  }
+}
+applyWording(query.get('wording'));
+words.addEventListener('change', e => {applyWording(e.target.value); updateQuery('wording', e.target.value);});
 function applyMode(mode) {
   const selected = mode === 'zoom' || mode === 'live' ? 'live' : 'narrated';
   modes.querySelector('[value="' + selected + '"]').checked = true;
@@ -82,11 +135,9 @@ function applyMode(mode) {
     link.href = url;
   }
 }
-applyMode(new URL(location.href).searchParams.get('mode'));
+applyMode(query.get('mode'));
 modes.addEventListener('change', e => {
   applyMode(e.target.value);
-  const url = new URL(location.href);
-  url.searchParams.set('mode', e.target.value);
-  try { history.replaceState(null, '', url); } catch {}
+  updateQuery('mode', e.target.value);
 });
 document.addEventListener('play',function(event){if(event.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==event.target)a.pause()})},true);</script></body></html>

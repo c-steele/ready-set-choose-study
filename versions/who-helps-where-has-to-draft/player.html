@@ -240,7 +240,9 @@ function entranceLine(s){
  return s.part==='exterior'?'Oh look! Here is a '+word+'.':'This is a room inside the '+word+'.';
 }
 const app = document.getElementById('app');
-const isLive = ['live', 'zoom'].includes(new URL(location.href).searchParams.get('mode'));
+const query = new URL(location.href).searchParams;
+const isLive = ['live', 'zoom'].includes(query.get('mode'));
+const generalHelp = query.get('wording') === 'general';
 const welcomeTitle = 'Who Has to Help Where?';
 const welcomeInstruction = isLive ? 'Look at each story. When it’s time to choose, tell me who has to help.'
   : 'Look at each story. When it’s time to choose, tap the person who has to help.';
@@ -256,16 +258,19 @@ const locationWord = {home: 'house', school: 'school'};
 const careActs = {
   hug: {
     name: 'Hug',
+    generalName: 'Sad', generalCue: 'sad', generalReason: 'they’re sad',
     need: 'Oh no! The kid in the middle is sad now!',
     question: 'Who HAS TO give the kid in the middle a hug now that they’re sad?',
   },
   food: {
     name: 'Food',
+    generalName: 'Hungry', generalCue: 'hungry', generalReason: 'they’re hungry',
     need: 'Oh no! The kid in the middle is hungry now!',
     question: 'Who HAS TO give the kid in the middle strawberries now that they’re hungry?',
   },
   help: {
     name: 'Help',
+    generalName: 'Dropped a heavy box', generalCue: 'box', generalReason: 'they’ve dropped a heavy box',
     need: 'Oh no! At the PLACE, the kid in the middle dropped a heavy box!',
     question: 'Who HAS TO help the kid in the middle pick up the heavy box?',
   },
@@ -321,17 +326,24 @@ function phrasesFor(s) {
     right: roleIntroduction(right, s.pair === 'sister'),
     context: 'They are all at the ' + locationWord[s.place] + '.',
     need: care.need.replace('PLACE', locationWord[s.place]),
-    choice: care.question,
+    choice: generalHelp
+      ? 'At the ' + locationWord[s.place] + ', who HAS TO help the kid in the middle now that ' + care.generalReason + '?'
+      : care.question,
   };
 }
 
 const screens = [{kind: 'start'}];
 let count = 0;
 for (const place of assignment.places) {
-  for (const part of ['exterior', 'room']) screens.push({kind: 'section', place, part, count});
+  if (!generalHelp) {
+    for (const part of ['exterior', 'room']) screens.push({kind: 'section', place, part, count});
+  }
   for (const act of assignment.acts) {
     for (const pair of assignment.pairs) {
       count++;
+      if (generalHelp) {
+        for (const part of ['exterior', 'room']) screens.push({kind: 'section', place, part, act, pair, count});
+      }
       for (const part of ['kid', 'left', 'right', 'context', 'need', 'choice']) {
         screens.push({kind: 'story', part, place, act, pair, count});
       }
@@ -344,15 +356,19 @@ let index = Number.isInteger(startSlide) && startSlide > 0 && startSlide <= scre
 let lastMove = -1000;
 
 function setupNavigator() {
-  document.getElementById('allVersions').onclick = () => location.assign('./index.html?mode=' + (isLive ? 'live' : 'narrated'));
+  const menu = new URL('./index.html', location.href);
+  menu.searchParams.set('mode', isLive ? 'live' : 'narrated');
+  if (generalHelp) menu.searchParams.set('wording', 'general');
+  document.getElementById('allVersions').onclick = () => location.assign(menu);
   const rows = screens.map(s => {
     if (s.kind === 'start') return {group: 'Welcome', title: 'Who Has to Help Where? · Start'};
     if (s.kind === 'end') return {group: 'Ending', title: 'All done!'};
     const place = s.place === 'home' ? 'Home' : 'School';
-    if (s.kind === 'section') return {group: place + ' · Entrance', title: entranceLine(s)};
-    const line = phrasesFor(s)[s.part];
+    if (s.kind === 'section' && !generalHelp) return {group: place + ' · Entrance', title: entranceLine(s)};
+    const line = s.kind === 'section' ? entranceLine(s) : phrasesFor(s)[s.part];
+    const need = generalHelp ? careActs[s.act].generalName : careActs[s.act].name;
     return {
-      group: 'Story ' + s.count + ' · ' + place + ' · ' + careActs[s.act].name + ' · ' + pairNames[s.pair],
+      group: 'Story ' + s.count + ' · ' + place + ' · ' + need + ' · ' + pairNames[s.pair],
       title: s.part === 'choice' ? 'Choice · ' + line : line,
       question: s.part === 'choice',
     };
@@ -374,7 +390,9 @@ function narrationFor(s) {
   const text = phrasesFor(s)[s.part];
   const roles = displayRoles(s.pair);
   if (s.part === 'choice') return [
-    {text, key: 'has-to-' + s.act, audio: 'audio/' + s.act + '.mp3'},
+    {text, key: 'has-to-' + s.act, audio: generalHelp
+      ? 'general-audio/has-to-' + locationWord[s.place] + '-' + careActs[s.act].generalCue + '.mp3'
+      : 'audio/' + s.act + '.mp3'},
     cue('options-' + roles.left + '-' + roles.right, choiceOptions(s))
   ];
   if (s.part === 'left' || s.part === 'right') {
@@ -417,11 +435,13 @@ function render(enter = false) {
     const outside = part === 'exterior', spot = locationWord[place];
     const showMotion = enter && !outside && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wayIn = showMotion ? entranceLayersHtml(place.toUpperCase()) : '';
+    const scenePair = pair || assignment.pairs[0];
     const img = '<img class="room ' + (outside ? 'outside' : '') + '" src="' +
-      art[outside ? place : assignment.pairs[0] + place] + '" alt="' + (outside ? 'Outside the ' : 'Inside the ') + spot + '">';
-    view = '<div class="head"><span class="pill">Stories ' + (count + 1) + '–' + (count + storiesPerBlock) + ' of ' + totalStories +
+      art[outside ? place : scenePair + place] + '" alt="' + (outside ? 'Outside the ' : 'Inside the ') + spot + '">';
+    const storyLabel = generalHelp ? 'Story ' + count : 'Stories ' + (count + 1) + '–' + (count + storiesPerBlock);
+    view = '<div class="head"><span class="pill">' + storyLabel + ' of ' + totalStories +
       '</span><span class="pill">' + placeLabel(place) + '</span></div><section class="board" style="--accent:' +
-      sets[assignment.pairs[0]][2] + '"><h1 class="caption">' + entranceLine(s) + '</h1><div class="scene">' +
+      sets[scenePair][2] + '"><h1 class="caption">' + entranceLine(s) + '</h1><div class="scene">' +
       img + wayIn + '</div><div class="choices blank entryLabel" aria-hidden="true"></div><div class="foot">' +
       backButton + nextLabel('Next') + '</div></section>';
   } else {

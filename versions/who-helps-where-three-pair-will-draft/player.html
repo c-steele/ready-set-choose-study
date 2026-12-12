@@ -243,6 +243,24 @@ const app=document.querySelector('#app');
 const sets={mom:['mom','teacher','#397820'],sister:['sister','classmate','#203fc4'],coach:['teacher','coach','#526273']};
 const locationWord={home:'house',school:'school'};
 const orders = ['home-hug', 'home-help', 'school-hug', 'school-help'];
+const generalHelp = new URLSearchParams(location.search).get('wording') === 'general';
+const threeActOrders = ['hug,food,help','hug,help,food','food,hug,help','food,help,hug','help,hug,food','help,food,hug'];
+const careLabels = {hug:'Hug', food:'Food', help:'Heavy box'};
+const needs = {hug:'sad', food:'hungry', help:'box'};
+
+function needCaption(act, place) {
+  if (act === 'help') return 'Oh no! At the ' + locationWord[place] + ', the kid in the middle dropped a heavy box!';
+  return 'Oh no! The kid in the middle is ' + needs[act] + ' now!';
+}
+
+function questionCaption(act, place) {
+  const lead = 'At the ' + locationWord[place] + ', who will ';
+  if (generalHelp) {
+    const need = act === 'help' ? 'they’ve dropped a heavy box' : 'they’re ' + needs[act];
+    return lead + 'help the kid in the middle now that ' + need + '?';
+  }
+  return lead + (act === 'hug' ? 'give the kid in the middle a hug now that they’re sad?' : 'help the kid in the middle pick up the heavy box?');
+}
 const pairOrders = ['mcs', 'msc', 'cms', 'csm', 'smc', 'scm'];
 const pairCodes = {m: 'mom', s: 'sister', c: 'coach'};
 const sideFlags = {mom: 1, sister: 2, coach: 4};
@@ -257,7 +275,11 @@ function generateAssignment() {
     params.set(name, selected);
     return selected;
   }
-  const order = pick('order', orders);
+  const order = generalHelp ? null : pick('order', orders);
+  const firstPlace = generalHelp ? pick('contextOrder', ['home','school']) : order.split('-')[0];
+  const places = [firstPlace, firstPlace === 'home' ? 'school' : 'home'];
+  const acts = generalHelp ? pick('acts', threeActOrders).split(',') :
+    (order.endsWith('help') ? ['help','hug'] : ['hug','help']);
   const pairOrder = pick('pairOrder', pairOrders);
   const sides = Number(pick('sides', ['0', '1', '2', '3', '4', '5', '6', '7']));
   if (url.href !== location.href) {
@@ -268,10 +290,12 @@ function generateAssignment() {
       location.replace(url.href);
     }
   }
-  return {order, pairs: Array.from(pairOrder, code => pairCodes[code]), sides};
+  return {places, acts, pairs: Array.from(pairOrder, code => pairCodes[code]), sides};
 }
 
 const assignment = generateAssignment();
+const storiesPerPlace = assignment.acts.length * assignment.pairs.length;
+const totalStories = storiesPerPlace * assignment.places.length;
 
 function displayRoles(pair) {
   const [first, second, accent] = sets[pair];
@@ -285,28 +309,41 @@ function roleIntroduction(role, kidPair) {
 
 let screens=[],index=0,lastMove=-1000;
 function init(){
- const flag=assignment.order,places=flag.startsWith('school')?['school','home']:['home','school'],acts=flag.endsWith('help')?['help','hug']:['hug','help'];
  screens=[{kind:'start'}];index=0;let count=0;
- for(const place of places)for(const act of acts){
-  if(count%6===0)for(const part of ['exterior','room'])screens.push({kind:'section',place,act,part,count});
-  for(const pair of assignment.pairs){
-   count++;
-   for(const part of ['kid','left','right','context','need','choice'])screens.push({kind:'story',part,place,act,pair,count});
+ const entryParts = ['exterior','room'];
+ const storyParts = ['kid','left','right','context','need','choice'];
+ for (const place of assignment.places) {
+  if (!generalHelp) {
+   for (const part of entryParts) screens.push({kind:'section',place,part,count});
+  }
+  for (const act of assignment.acts) {
+   for (const pair of assignment.pairs) {
+    count++;
+    if (generalHelp) {
+     for (const part of entryParts) screens.push({kind:'section',place,act,pair,part,count});
+    }
+    for (const part of storyParts) screens.push({kind:'story',place,act,pair,part,count});
+   }
   }
  }
  screens.push({kind:'end'});setupNavigator();const startSlide=Number(new URLSearchParams(location.search).get('slide'));if(Number.isInteger(startSlide)&&startSlide>0&&startSlide<=screens.length)index=startSlide-1;render();
 }
 function setupNavigator(){
- document.getElementById('allVersions').onclick=()=>location.assign('./index.html');
+ document.getElementById('allVersions').onclick=()=>location.assign(generalHelp ? './index.html?wording=general' : './index.html');
  const pairNames={mom:'Mom–Teacher',coach:'Teacher–Coach',sister:'Sister–Classmate'};
  const titles=screens.map(s=>{
   if(s.kind==='start')return {group:'Welcome',title:'Who Helps Where? · Start'};
   if(s.kind==='end')return {group:'Ending',title:'All done!'};
-  const setting=s.place==='home'?'Home':'School',care=s.act==='hug'?'Hug':'Heavy box';
-  if(s.kind==='section')return {group:setting+' · Entrance',title:entranceLine(s)};
-  const {left:a,right:b}=displayRoles(s.pair),who=word=>word[0].toUpperCase()+word.slice(1);
-  const title={kid:'Meet the kid in the middle',left:who(a)+' · Left character',right:who(b)+' · Right character',context:'They are all at the '+locationWord[s.place]+'.',need:s.act==='hug'?'The kid is sad.':'The kid dropped a heavy box.',choice:s.act==='hug'?'Choice · Who will give the kid a hug?':'Choice · Who will help pick up the heavy box?'}[s.part];
-  return {group:'Story '+s.count+' · '+setting+' · '+care+' · '+pairNames[s.pair],title,question:s.part==='choice'};
+  const setting = s.place === 'home' ? 'Home' : 'School';
+  if (s.kind === 'section' && !generalHelp) return {group:setting+' · Entrance',title:entranceLine(s)};
+  const care = generalHelp ? {hug:'Sad child', food:'Hungry child', help:'Dropped box'}[s.act] : careLabels[s.act];
+  const group = 'Story '+s.count+' · '+setting+' · '+care+' · '+pairNames[s.pair];
+  if (s.kind === 'section') return {group,title:entranceLine(s)};
+  const {left, right} = displayRoles(s.pair);
+  const name = word => word[0].toUpperCase() + word.slice(1);
+  const title = {kid:'Meet the kid in the middle',left:name(left)+' · Left character',right:name(right)+' · Right character',
+    context:'They are all at the '+locationWord[s.place]+'.',need:needCaption(s.act,s.place),choice:'Choice · '+questionCaption(s.act,s.place)}[s.part];
+  return {group,title,question:s.part==='choice'};
  });
  reviewNav.configure(titles,i=>{index=i;lastMove=-1000;render()});
 }
@@ -321,21 +358,24 @@ function render(enter=false){
  const s=screens[index],{kind,place,act,pair,count,part}=s;
  let view;
  if(kind==='start')view=card('Ready?','Who Helps Where?','Look at each story. When it’s time to choose, tap the person you think will help.',['home','school'],'Start');
- else if(kind==='end')view=card('12 stories','All done!','Thank you for playing!',['home','school'],'Play again');
+ else if(kind==='end')view=card(totalStories+' stories','All done!','Thank you for playing!',['home','school'],'Play again');
  else if(kind==='section'){
   const outside=part==='exterior',spot=locationWord[place],showMotion=enter&&!outside&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const entrancePair = pair || assignment.pairs[0];
+  const progress = generalHelp ? 'Story '+count+' of '+totalStories : 'Stories '+(count+1)+'–'+(count+storiesPerPlace)+' of '+totalStories;
   const wayIn=showMotion?entranceLayersHtml(place.toUpperCase()):'';
-  const img='<img class="room '+(outside?'outside':'')+'" src="'+art[outside?place:assignment.pairs[0]+place]+'" alt="'+(outside?'Outside the ':'Inside the ')+spot+'">';
-  view='<div class="head"><span class="pill">Stories '+(count+1)+'–'+(count+6)+' of 12</span><span class="pill">'+(place==='home'?'At home':'At school')+'</span></div><section class="board" style="--accent:'+sets[assignment.pairs[0]][2]+'"><h1 class="caption">'+entranceLine(s)+'</h1><div class="scene">'+img+wayIn+'</div><div class="choices blank entryLabel" aria-hidden="true"></div><div class="foot"><button class="back" data-move="-1">← Back</button>'+nextLabel('Next')+'</div></section>';
+  const img='<img class="room '+(outside?'outside':'')+'" src="'+art[outside?place:entrancePair+place]+'" alt="'+(outside?'Outside the ':'Inside the ')+spot+'">';
+  view='<div class="head"><span class="pill">'+progress+'</span><span class="pill">'+(place==='home'?'At home':'At school')+'</span></div><section class="board" style="--accent:'+sets[entrancePair][2]+'"><h1 class="caption">'+entranceLine(s)+'</h1><div class="scene">'+img+wayIn+'</div><div class="choices blank entryLabel" aria-hidden="true"></div><div class="foot"><button class="back" data-move="-1">← Back</button>'+nextLabel('Next')+'</div></section>';
  }else{
-  const {left:l,right:r,accent,mirrored}=displayRoles(pair),kidPair=pair==='sister',hug=act==='hug',where='at the '+locationWord[place],isChoice=part==='choice';
-  const phrases={kid:'This little one is a kid.',left:roleIntroduction(l,kidPair),right:roleIntroduction(r,kidPair),context:'They are all '+where+'.',need:hug?'Oh no! The kid in the middle is sad now!':'Oh no! At the '+locationWord[place]+', the kid in the middle dropped a heavy box!',choice:'At the '+locationWord[place]+', who will '+(hug?'give the kid in the middle a hug now that they’re sad?':'help the kid in the middle pick up the heavy box?')};
+  const {left:l,right:r,accent,mirrored}=displayRoles(pair),kidPair=pair==='sister',where='at the '+locationWord[place],isChoice=part==='choice';
+  const phrases={kid:'This little one is a kid.',left:roleIntroduction(l,kidPair),right:roleIntroduction(r,kidPair),context:'They are all '+where+'.',need:needCaption(act,place),choice:questionCaption(act,place)};
   const state=part==='need'||isChoice?act:'intro';
+  const peopleSrc = state === 'food' ? 'assets/'+pair+'-food.png' : art[pair+state];
   const label=(pos,word)=>'<div class="tag '+pos+'">'+word.toUpperCase()+'</div>';
   const target=(pos,word)=>isChoice?'<button class="target '+pos+(kidPair?' kids':'')+'" aria-label="Choose the '+word+'" data-move="1"></button>':'<div class="target '+pos+(kidPair?' kids':'')+'" aria-hidden="true"></div>';
   const cue=part==='kid'?target('m','kid'):part==='left'?target('l',l):part==='right'?target('r',r):isChoice?target('l',l)+target('r',r):'';
   const labels=label('m','kid')+(part==='kid'?'':label('l',l))+(['left','kid'].includes(part)?'':label('r',r));
-  view='<div class="head"><span class="pill">Story '+count+' of 12</span><span class="pill">'+(place==='home'?'At home':'At school')+'</span></div><section class="board" style="--accent:'+accent+'"><h1 class="caption">'+phrases[part]+'</h1><div class="scene"><img class="room" src="'+art[pair+place]+'" alt=""><img class="people'+(mirrored?' mirrored':'')+'" src="'+art[pair+state]+'" alt="Three characters with a kid in the middle">'+labels+cue+'</div><div class="choices '+(isChoice?'':'blank')+'">'+(isChoice?'The kid’s '+l+' or the kid’s '+r+'?':'Look at the picture.')+'</div><div class="foot"><button class="back" data-move="-1">← Back</button>'+(isChoice?'<b>Tap a person!</b>':nextLabel('Next'))+'</div></section>';
+  view='<div class="head"><span class="pill">Story '+count+' of '+totalStories+'</span><span class="pill">'+(place==='home'?'At home':'At school')+'</span></div><section class="board" style="--accent:'+accent+'"><h1 class="caption">'+phrases[part]+'</h1><div class="scene"><img class="room" src="'+art[pair+place]+'" alt=""><img class="people'+(mirrored?' mirrored':'')+'" src="'+peopleSrc+'" alt="Three characters with a kid in the middle">'+labels+cue+'</div><div class="choices '+(isChoice?'':'blank')+'">'+(isChoice?'The kid’s '+l+' or the kid’s '+r+'?':'Look at the picture.')+'</div><div class="foot"><button class="back" data-move="-1">← Back</button>'+(isChoice?'<b>Tap a person!</b>':nextLabel('Next'))+'</div></section>';
  }
  app.innerHTML=view;reviewNav.mark(index);
  // The room description begins when the entrance animation reveals the room.
@@ -370,7 +410,9 @@ function linesForSlide(s) {
   const {left, right} = displayRoles(s.pair);
   const caption = app.querySelector('.caption').textContent;
   if (s.part === 'choice') return [
-    line('will.' + s.act + '.' + place, caption),
+    generalHelp
+      ? {text:caption, audio:'general-audio/will-'+place+'-'+needs[s.act]+'.mp3'}
+      : line('will.' + s.act + '.' + place, caption),
     line('options.' + left + '.' + right, app.querySelector('.choices').textContent),
   ];
   if (s.part === 'left' || s.part === 'right') {
@@ -378,7 +420,7 @@ function linesForSlide(s) {
     return [line('role.' + role, caption)];
   }
   const key = s.part === 'kid' ? 'kid' : s.part === 'context' ? 'context.' + place :
-    (s.act === 'hug' ? 'need.hug' : 'need.help.' + place);
+    (s.act === 'help' ? 'need.help.' + place : 'need.' + s.act);
   return [line(key, caption)];
 }
 function silence() {
